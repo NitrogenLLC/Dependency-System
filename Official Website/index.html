@@ -181,6 +181,22 @@ summary{font-size:clamp(18px,1.5vw,40px);padding-block:2.2vh}details p{font-size
 .cd .im .lg{position:absolute;top:50%;left:50%;translate:-50% -50%;width:auto;height:70%;aspect-ratio:1;max-width:none}
 .cd .im::before{top:50%;left:50%;translate:-50% -50%}
 @media(min-width:1000px) and (min-aspect-ratio:3/2){#products .cd .im .lg{height:78%}}
+#standards .cd{padding:3vh 0;background:var(--k2)}#standards .cd p{margin-bottom:0}
+@media(min-width:1000px) and (min-aspect-ratio:3/2){#standards h2{font-size:clamp(34px,4vw,110px);margin-bottom:3vh}#standards .cards{gap:.8vw}#standards .cd h3{font-size:clamp(20px,1.6vw,46px)}#standards .cd p{font-size:clamp(14px,1.05vw,28px)}#standards .cd{padding:3.5vh 0;min-height:30vh}}
+#projects .cd{padding:3vh 0}#projects .cd p{margin-bottom:0}
+@media(min-width:1000px) and (min-aspect-ratio:3/2){
+#products .cards{grid-template-columns:repeat(4,1fr)}#products .cd .im{aspect-ratio:16/4.4}
+#products .cd p{font-size:clamp(12px,.85vw,24px)}#products .cd h3{font-size:clamp(16px,1.3vw,38px)}
+.pj{grid-template-columns:repeat(5,1fr)}
+#projects{padding-block:6vh}#projects h2{font-size:clamp(34px,4vw,110px);margin-bottom:3vh}#projects .cards{gap:.8vw}
+#projects .cd{padding:3.5vh 0;min-height:34vh}#projects .cd h3{font-size:clamp(18px,1.4vw,40px)}#projects .cd p{font-size:clamp(13px,.95vw,26px)}
+}
+button.btn{border:0;cursor:pointer;font-family:inherit}body.lock{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.93);backdrop-filter:blur(18px);display:flex;padding:5vh clamp(16px,3vw,48px);overflow-y:auto;opacity:0;transition:opacity .35s}
+.modal.open{opacity:1}.modal[hidden]{display:none}.modal .in{max-width:1600px;margin:auto}.modal .rv{opacity:1;transform:none}
+.modal .x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);right:clamp(16px,3vw,40px);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.6);color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:2}.modal .x:hover{background:#fff;color:#000}
+.cd h3{overflow-wrap:anywhere;hyphens:auto}
+#standards .cd h3{font-stretch:108%;font-size:clamp(17px,1.3vw,38px);line-height:1.1}
 .rv{opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
@@ -190,7 +206,7 @@ summary{font-size:clamp(18px,1.5vw,40px);padding-block:2.2vh}details p{font-size
 <div class="promo">Honor God, Defend Freedom · Proudly made in the USA</div>
 <header class="nav">
   <a class="logo" href="#top">Nitrogen<i>.</i></a>
-  <nav><a href="#technology">Technology</a><a href="#privacy">Privacy &amp; Security</a><a href="#solutions">Solutions</a><a href="#compare">Compare</a><a href="https://github.com/NitrogenLLC" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav><a href="#launcher">Launcher</a><a href="#technology">Technology</a><a href="#privacy">Privacy &amp; Security</a><a href="#solutions">Solutions</a><a href="#compare">Compare</a><a href="https://github.com/NitrogenLLC" target="_blank" rel="noopener">GitHub</a></nav>
   <a class="btn s" href="https://www.youtube.com/@NitrogenLLC" target="_blank" rel="noopener">YouTube</a>
 </header>
 
@@ -205,7 +221,7 @@ summary{font-size:clamp(18px,1.5vw,40px);padding-block:2.2vh}details p{font-size
   <div class="hud"><i></i><i></i><i></i><i></i><em id="tc">REC 00:00:00:00</em><em class="r">8K · OPEN GATE · NITROGEN</em><em class="b">TECHNOLOGY / PRIVACY &amp; SECURITY / SOLUTIONS</em></div><div class="sc"></div>
 </section>
 
-<div class="sub"><b>Nitrogen</b><a href="#overview">Overview</a><a href="#branches">Branches</a><a href="#products">Products</a><a href="#compare">Compare</a><a href="#faq">FAQs</a><a class="btn s" href="https://www.youtube.com/@NitrogenLLC" target="_blank" rel="noopener">Watch</a></div>
+<div class="sub"><b>Nitrogen</b><a href="#overview">Overview</a><a href="#launcher">Launcher</a><a href="#branches">Branches</a><a href="#products">Products</a><a href="#compare">Compare</a><a href="#faq">FAQs</a><a class="btn s" href="https://www.youtube.com/@NitrogenLLC" target="_blank" rel="noopener">Watch</a></div>
 
 <section class="pad" id="overview"><div class="in">
   <p class="eb rv">Made for the people</p>
@@ -231,6 +247,26 @@ summary{font-size:clamp(18px,1.5vw,40px);padding-block:2.2vh}details p{font-size
   </div>
 </div></section>
 
+<section class="fb" id="launcher" style="--h:150" data-g="N"><div class="in rv">
+  <p class="eb">Our flagship</p><h2>Nitrogen Launcher</h2>
+  <p>Nitrogen is here, the new “best in class” gaming store, library, and launcher. Lightweight AF, No BS, and just what you need. Sync your libraries all to Nitrogen with minimal hassle and just play.</p>
+  <p>Nitrogen is intended to replace shitty mainstream launchers and stores like Steam, and replacing just plain bad ones like GOG or Epic Games Launcher.</p>
+  <p>Nitrogen will provide the high-quality gaming store, library, and launcher that true gamers deserve — a really good experience!</p>
+  <button class="btn" type="button" data-open="standards">Learn the standards</button>
+</div></section>
+
+<div class="modal" id="standards" role="dialog" aria-modal="true" aria-label="Our standards" hidden><button class="x" type="button" data-close aria-label="Close">×</button><div class="in">
+  <p class="eb rv">Our standards</p><h2 class="rv">No BS. Ever.</h2>
+  <div class="cards">
+    <article class="cd rv"><div class="tag">01</div><h3>High Quality Games Only</h3><p>RDR2, Bodycam, Battlefield 6, and other quality experiences.</p></article>
+    <article class="cd rv"><div class="tag">02</div><h3>No BS, Ever</h3><p>No sponsored games taking up most of the screen. No AI slop, no asset flips, no badware, no shit.</p></article>
+    <article class="cd rv"><div class="tag">03</div><h3>Limited Microtransactions</h3><p>All games must have no more than $2,000 or 20 microtransactions per month.</p></article>
+    <article class="cd rv"><div class="tag">04</div><h3>Leading Explicit Content Filtering</h3><p>Nitrogen and Real_EpicGamer have collaborated to create AntiNSFW and NoNSFW. Real filtering that works for real. Always light-years better than Steam’s non-existent filtering or child safety.</p></article>
+    <article class="cd rv"><div class="tag">05</div><h3>Class Leading Payouts</h3><p>80%/20% (Dev/Nitrogen) for games with microtransactions and/or that use NitrogenH, Nitrogen’s Game Server Hosting Service. 85%/15% (Dev/Nitrogen) for games that use their own server and have no microtransactions.</p></article>
+    <article class="cd rv"><div class="tag">06</div><h3>Best In Class App</h3><p>Low RAM usage, low storage size, low CPU/GPU usage. Nitrogen’s app is lightweight AF and barely affects any PC.</p></article>
+  </div>
+</div></div>
+
 <section class="pad" id="branches"><div class="in">
   <p class="eb rv">The Nitrogen family</p>
   <h2 class="rv">Three branches.<br>One mission.</h2>
@@ -251,6 +287,8 @@ summary{font-size:clamp(18px,1.5vw,40px);padding-block:2.2vh}details p{font-size
     <article class="cd rv" style="--h:285"><div class="im"><span>Magician</span></div><div class="tag">PRIVACY &amp; SECURITY</div><h3>Magician</h3><p>A privacy-first Cloudflare alternative: local, with a small cloud trace. Protects sites from SQL injection, hackers and probes.</p><a class="btn" href="https://sites.google.com/view/nitrogen-official/our-projects/magic-by-nitrogen" target="_blank" rel="noopener">Learn More</a></article>
     <article class="cd rv" style="--h:195"><div class="im"><span>Snowball</span></div><div class="tag">PRIVACY &amp; SECURITY</div><h3>Snowball</h3><p>Compounds data trails to find traitors and dangerous people. For investigators and licensed professionals.</p><a class="btn" href="#privacy">Learn More</a></article>
     <article class="cd rv" style="--h:320"><div class="im"><span>Neon</span></div><div class="tag">SOLUTIONS</div><h3>Neon</h3><p>Airborne drone protection in Sleek and United versions, sharing ScoutOS and a part-by-part repairable design. Purchase requires government approval.</p><a class="btn" href="#solutions">Learn More</a></article>
+    <article class="cd rv" style="--h:150;order:-1"><div class="im"><span>Launcher</span></div><div class="tag">FLAGSHIP</div><h3>Nitrogen Launcher</h3><p>Our flagship gaming store, library and launcher. Lightweight, no BS, and just what you need.</p><a class="btn" href="#launcher">Learn More</a></article>
+    <article class="cd rv" style="--h:210"><div class="im"><span>+5</span></div><div class="tag">MORE</div><h3>Smaller projects</h3><p>gamester.gg, mousetrap, festival, permafrost and Better Studio Code.</p><a class="btn" href="#projects">See Projects</a></article>
     
   </div>
 </div></section>
@@ -260,6 +298,17 @@ summary{font-size:clamp(18px,1.5vw,40px);padding-block:2.2vh}details p{font-size
   <div class="sp">
     <div class="t rv" style="--h:170"><h3>Local AI. Private by design.</h3><p>LightFilter runs its AI on your device, with built-in anti-tracking and ad blocking.</p></div>
     <div class="t rv" style="--h:215"><h3>Works nearly everywhere</h3><p>Windows 11 (ARM and x86_64), Android, iOS, macOS (Apple Silicon), Android TV, TizenOS, Apple TV, watchOS and WearOS.</p></div>
+  </div>
+</div></section>
+
+<section class="pad" id="projects" style="background:var(--k2)"><div class="in">
+  <p class="eb rv">Smaller projects</p><h2 class="rv">More from Nitrogen</h2>
+  <div class="cards pj">
+    <article class="cd rv"><div class="tag">PROJECT</div><h3>gamester.gg</h3><p>Our efficient, full-stack, cloud-based gaming for kiosks, phones, anyone! Built-in protections prevent use from school IPs and school addresses.</p></article>
+    <article class="cd rv"><div class="tag">MAGICIAN EXTENSION</div><h3>mousetrap</h3><p>A client-side tool that detects proxies, bad IPs, anonymizers and other harmful activity like DDoS on important infrastructure.</p></article>
+    <article class="cd rv"><div class="tag">MAGICIAN EXTENSION</div><h3>festival</h3><p>A unified API system. The most optimized way to access files, code, scripts, data, and much, much more.</p></article>
+    <article class="cd rv"><div class="tag">FOR SCHOOLS</div><h3>permafrost</h3><p>A managing tool for Project Permafrost, a school-exclusive project that uses cookies to store evidence of electronic misconduct on devices.</p></article>
+    <article class="cd rv"><div class="tag">DEVELOPER TOOLS</div><h3>Better Studio Code</h3><p>HTML/JS/CSS, Block, Lua/Luau and BASH (terminal) coding sandboxes that run and render locally on even the worst hardware.</p></article>
   </div>
 </div></section>
 
@@ -286,7 +335,7 @@ summary{font-size:clamp(18px,1.5vw,40px);padding-block:2.2vh}details p{font-size
   <div class="stats">
     <div class="st rv"><b data-to="2019" data-f="1">0</b><span>Year founded</span></div>
     <div class="st rv"><b data-to="3">0</b><span>Branches</span></div>
-    <div class="st rv"><b data-to="6">0</b><span>Products</span></div>
+    <div class="st rv"><b data-to="7">0</b><span>Products</span></div>
     <div class="st rv"><b>USA</b><span>Every product, made here</span></div>
     <div class="st rv"><b data-to="9">0</b><span>LightFilter platforms</span></div>
     <div class="st rv"><b data-to="1">0</b><span>Independent journalism company</span></div>
@@ -331,6 +380,13 @@ document.querySelectorAll('[data-to]').forEach(n=>co.observe(n));
 const hc=document.querySelector('.hero>div:first-child'),tc=document.getElementById('tc'),t0=Date.now();
 addEventListener('scroll',()=>{const p=Math.min(scrollY/innerHeight,1);hc.style.transition='none';hc.style.opacity=1-p*1.3;hc.style.transform='scale('+(1-p*.25)+') translateY('+(p*-40)+'px)'},{passive:true});
 setInterval(()=>{const s=(Date.now()-t0)/1000|0,f=n=>String(n).padStart(2,'0');tc.textContent='REC '+f(s/3600|0)+':'+f(s/60%60|0)+':'+f(s%60)+':'+f((Date.now()-t0)%1000/40|0)},40);
+const md=document.getElementById('standards');
+const op=()=>{md.hidden=false;document.body.classList.add('lock');requestAnimationFrame(()=>md.classList.add('open'));md.querySelector('[data-close]').focus()};
+const cl=()=>{md.classList.remove('open');document.body.classList.remove('lock');setTimeout(()=>{if(!md.classList.contains('open'))md.hidden=true},350)};
+document.querySelectorAll('[data-open="standards"]').forEach(b=>b.addEventListener('click',op));
+md.querySelector('[data-close]').addEventListener('click',cl);
+md.addEventListener('click',e=>{if(e.target===md)cl()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!md.hidden)cl()});
 </script>
 </body>
 </html>
