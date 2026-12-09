@@ -222,6 +222,8 @@ body.lyp .stage{padding-bottom:6rem}
 .lyr pre{font:inherit;white-space:pre-wrap;color:rgba(255,255,255,.85)}
 .lyclosen{position:absolute;top:1rem;right:1rem;z-index:2}
 @media(max-width:760px){#lyp{left:0;bottom:4.6rem;padding:.8rem .8rem .6rem}#lyvol,#lytime,#lylike,#lyrep{display:none}.lynw{grid-template-columns:1fr;gap:1.4rem;padding:4rem 1.4rem 2rem}.lyr{max-height:none;font-size:1.25rem}.lyhead .lyart{width:8rem}}
+.legal{white-space:pre-wrap;font-family:inherit;font-size:.8rem;line-height:1.55;max-height:45vh;overflow:auto;background:#0f1116;border-radius:.8rem;padding:1rem;margin:0 0 .8rem;color:rgba(255,255,255,.85)}
+.cred p{margin:.9rem 0;line-height:1.5}.cred{margin-top:1rem}
 </style>
 </head>
 <body>
@@ -247,7 +249,8 @@ body.lyp .stage{padding-bottom:6rem}
 </div>
 
 <dialog id="dset">
-  <h3>Settings</h3>
+  <h3 id="sh">Settings</h3>
+  <div id="sMain">
   <details class="dd" id="ddf"><summary>Connected folders<small id="cf"></small></summary><div id="fl"></div></details>
   <details class="dd" id="ddv"><summary>Connected videos<small id="cvn"></small></summary><div id="fv"></div><div id="ll"></div></details>
   <details class="dd" id="ddc"><summary>Connected services</summary><div>
@@ -267,12 +270,30 @@ body.lyp .stage{padding-bottom:6rem}
     <div class="f"><span>Enable "Lyrica" in Cinema<small class="sub">Nitrogen's music service at your fingertips.</small></span><label class="sw"><input type="checkbox" id="xly" aria-label="Enable Lyrica"><span></span></label></div>
     <div class="f"><span>Enable "BigTV" in Cinema<small class="sub">Live TV, through our partnership with BigTV.</small></span><label class="sw"><input type="checkbox" id="xbt" aria-label="Enable BigTV"><span></span></label></div>
   </div></details>
+  <details class="dd" id="ddl"><summary>Legal</summary><div id="lgt"></div></details>
+  <div class="f"><span>Credits</span><button class="btn g" id="scr">Open</button></div>
   <details class="dd" id="dda"><summary>Add or Remove Media</summary><div>
     <div class="f"><span>Add media</span><span><button class="btn g" id="addf">Add folder</button> <button class="btn g" id="addfi">Add files</button></span></div>
     <div class="f" style="flex-wrap:wrap"><span>Add a link</span><input id="lk" placeholder="YouTube or other link" style="flex:1 1 100%;max-width:none"><input id="lt" placeholder="Title (optional)" style="flex:1;max-width:none"><button class="btn g" id="la">Add</button></div>
   </div></details>
   <div class="f"><button class="btn g" id="rl">Reload cloud and reviews</button><button class="btn" id="dc">Done</button></div>
   <p class="note">Cinema is made by Nitrogen LLC.</p>
+  </div>
+  <div id="sLegal" hidden>
+    <button class="btn g" id="slb">Back to settings</button>
+    <pre class="legal" id="lgv" style="max-height:60vh;margin-top:1rem"></pre>
+    <a class="btn g" id="lgo" target="_blank" rel="noopener">Open in a new tab</a>
+  </div>
+  <div id="sCred" hidden>
+    <button class="btn g" id="scb">Back to settings</button>
+    <div class="cred">
+      <p>Cinema is made by Nitrogen LLC.</p>
+      <p>Lyrica is an open-source project of Nitrogen LLC.</p>
+      <p>BigTV is an open-source project used in Cinema to connect Live TV.</p>
+      <p>Copyright (C) 2026 Nitrogen LLC., All Rights Reserved</p>
+      <p>All media, that being video, audio, etc, is owned by the respective creators.</p>
+    </div>
+  </div>
 </dialog>
 <dialog id="dpaste"><h3>Paste subtitles (SRT, VTT or ASS)</h3><textarea id="pt"></textarea><div class="f"><button class="btn g" id="pc">Cancel</button><button class="btn" id="pa">Apply</button></div></dialog>
 <input type="file" id="fin" hidden multiple accept="video/*,image/*,.mkv,.srt,.vtt,.ass,.ssa">
@@ -362,11 +383,12 @@ const io=new IntersectionObserver(async(e,o)=>{if(!e[0].isIntersecting)return;o.
 const rowOf=(t,sub,items,empty)=>{const f=document.createDocumentFragment();const h=document.createElement('h2');h.innerHTML=`${t}<small>${sub}</small>`;f.append(h);if(!items.length){const e=document.createElement('div');e.className='empty';e.innerHTML=empty;f.append(e)}else{const r=document.createElement('div');r.className='row';items.forEach(i=>r.append(card(i)));f.append(r)}return f};
 const RO=['TV-MA','NC-17','R','TV-14','PG-13','TV-PG','PG','TV-Y7','TV-G','G','TV-Y'];
 const rrank=x=>{const i=RO.indexOf((x||'').toUpperCase());return i<0?99:i};
-function revList(home){if(!home&&S.rg!=='all'&&!S.reviews.some(r=>(r.genres||[]).includes(S.rg)))S.rg='all';const f=S.filter,a=S.reviews.filter(r=>(!f||r.title.toLowerCase().includes(f))&&(home||S.rf==='all'||(r.rated||'NR').toUpperCase()===S.rf)&&(home||S.rt==='all'||r.type===S.rt)&&(home||S.rv==='all'||r.svc===S.rv)&&(home||S.rg==='all'||(r.genres||[]).includes(S.rg))),k=home?'rating':S.rs;
-return a.sort(k==='rating'?(x,y)=>rrank(x.rated)-rrank(y.rated)||(y.n||0)-(x.n||0):k==='year'?(x,y)=>(parseInt(y.year)||0)-(parseInt(x.year)||0):k==='n'?(x,y)=>(y.n||0)-(x.n||0):k==='i'?(x,y)=>(y.i||0)-(x.i||0):(x,y)=>x.title.localeCompare(y.title))}
+const rk=r=>{let h=(hashStr(r.title)^Math.imul(S.bseed|0,0x9E3779B1))>>>0;h=Math.imul(h^h>>>16,0x85EBCA6B);h=Math.imul(h^h>>>13,0xC2B2AE35);h^=h>>>16;return h>>>0};
+function revList(home){if(!home&&S.rg!=='all'&&!S.reviews.some(r=>(r.genres||[]).includes(S.rg)))S.rg='all';const f=S.filter,a=S.reviews.filter(r=>(!f||r.title.toLowerCase().includes(f))&&(home||S.rf==='all'||(r.rated||'NR').toUpperCase()===S.rf)&&(home||S.rt==='all'||r.type===S.rt)&&(home||S.rv==='all'||r.svc===S.rv)&&(home||S.rg==='all'||(r.genres||[]).includes(S.rg))),k=home?'rand':S.rs;
+return a.sort(k==='rating'?(x,y)=>rrank(x.rated)-rrank(y.rated)||rk(x)-rk(y):k==='rand'?(x,y)=>rk(x)-rk(y):k==='year'?(x,y)=>(parseInt(y.year)||0)-(parseInt(x.year)||0):k==='n'?(x,y)=>(y.n||0)-(x.n||0):k==='i'?(x,y)=>(y.i||0)-(x.i||0):(x,y)=>x.title.localeCompare(y.title))}
 const ctlRow=(d,lab,opts,key)=>{const r=document.createElement('div');r.className='rrow';r.innerHTML='<b>'+esc(lab)+'</b>';opts.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k=key+':'+v;b.setAttribute('aria-pressed',S[key]===v);b.onclick=()=>{S[key]=v;saveUI();S.fk=b.dataset.k;render()};r.append(b)});d.append(r)};
 function revControls(){const d=document.createElement('div');d.className='rctl';
-ctlRow(d,'Sort',[['rating','TV-MA to PG'],['n','Nitrogen'],['i','IMDb'],['year','Newest'],['title','A to Z']],'rs');
+ctlRow(d,'Sort',[['rating','TV-MA to PG'],['rand','Random'],['n','Nitrogen'],['i','IMDb'],['year','Newest'],['title','A to Z']],'rs');
 ctlRow(d,'Type',[['all','All'],...['Movie','Show','Other'].filter(x=>S.reviews.some(r=>r.type===x)).map(x=>[x,x])],'rt');
 const have=[...new Set(S.reviews.map(r=>(r.rated||'NR').toUpperCase()))].sort((a,b)=>rrank(a)-rrank(b));
 ctlRow(d,'Rating',[['all','All'],...have.map(x=>[x,x])],'rf');const sv=[...new Set(S.reviews.map(r=>r.svc).filter(Boolean))].sort();if(sv.length)ctlRow(d,'Service',[['all','All'],...sv.map(x=>[x,x])],'rv');{const go=genreOpts(S.reviews);if(go.length>1)ctlRow(d,'Genre',go,'rg')}return d}
@@ -423,7 +445,7 @@ const nv=vgrp.reduce((a,[g])=>a+g.items.filter(x=>x.type!=='sub').length,0)+S.li
 $('#cf').textContent=fold.length+fpend.length?'('+(fold.length+fpend.length)+')':'';$('#cvn').textContent=nv?'('+nv+')':'';
 if(!vrows&&!S.links.length)$('#fv').innerHTML='<p class="note">No videos connected. Use Add files, or add a link below.</p>'}
 document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.folders.splice(+b.dataset.rm,1);saveFolders();render()});document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{S.pending.splice(+b.dataset.rp,1);saveFolders();render()});document.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{const[gi,ii]=b.dataset.rf.split(':').map(Number),g=S.folders[gi],it=g.items[ii];g.items.splice(ii,1);if(g.fh)g.fh=g.fh.filter(h=>h!==it.src);if(!g.items.some(x=>x.type!=='sub'))S.folders.splice(gi,1);saveFolders();render()});renderLinks();if(S.fk){const b=document.querySelector('[data-k="'+S.fk+'"]');S.fk=null;if(b)b.focus({preventScroll:true})}ensureDur()}
-function tab(t){if(t==='lyrica'&&!S.lyrica)t='home';if(t==='browse'&&S.ready){S.bseed=Math.random()*2**31|0;S.tab=t;render()}S.tab=t;LS.s('tab',t);if(t==='lyrica')lyEnsure();const st=document.querySelector('.stage');if(st)st.scrollTop=0;TABS.forEach(x=>{$('#'+x).hidden=x!==t});document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));try{if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}catch{}}
+function tab(t){if(t==='lyrica'&&!S.lyrica)t='home';if((t==='browse'||t==='reviews'||t==='home')&&S.ready){S.bseed=Math.random()*2**31|0;S.tab=t;render()}S.tab=t;LS.s('tab',t);if(t==='lyrica')lyEnsure();const st=document.querySelector('.stage');if(st)st.scrollTop=0;TABS.forEach(x=>{$('#'+x).hidden=x!==t});document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));try{if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}catch{}}
 
 $('#q').oninput=e=>{S.filter=e.target.value.trim().toLowerCase();render();if(S.lyrica&&LY.loaded)lyRender()};
 
@@ -534,13 +556,13 @@ $('#pc').onclick=()=>$('#dpaste').close();$('#pa').onclick=()=>{parseSubs($('#pt
 
 /* ---------- genres ---------- */
 const GENRES=['Adventure','Action','Comedy','Drama','Horror','Thriller','Science Fiction','Fantasy','Romance','Mystery','Crime','Documentary','Reality','Gaming','Lets Play','Tutorial','Satire Humor','Musical'];
-const GALIAS={'sci-fi':'Science Fiction','scifi':'Science Fiction','sci fi':'Science Fiction','documentry':'Documentary','docu':'Documentary',"let's play":'Lets Play','letsplay':'Lets Play','satire':'Satire Humor','satirical':'Satire Humor','satire humour':'Satire Humor','humor':'Comedy','humour':'Comedy','music':'Musical','how to':'Tutorial','how-to':'Tutorial','game':'Gaming','games':'Gaming'};
+const GALIAS={'sci-fi':'Science Fiction','scifi':'Science Fiction','sci fi':'Science Fiction','documentry':'Documentary','docu':'Documentary',"let's play":'Lets Play','letsplay':'Lets Play','satire':'Satire Humor','satirical':'Satire Humor','satire humour':'Satire Humor','humor':'Comedy','humour':'Comedy','music':'Musical','how to':'Tutorial','computer education':'Tutorial','how-to':'Tutorial','game':'Gaming','games':'Gaming'};
 function normGenres(v,sat){const parts=(Array.isArray(v)?v:String(v||'').split(/[,;\/|]+/)).map(x=>String(x).trim().toLowerCase()).filter(Boolean),out=[];
-parts.forEach(p=>{const g=GALIAS[p]||GENRES.find(x=>x.toLowerCase()===p);if(g&&!out.includes(g))out.push(g)});
+parts.forEach(p=>{const g=GALIAS[p]||GENRES.find(x=>x.toLowerCase()===p)||p.replace(/\b\w/g,c=>c.toUpperCase());if(!out.includes(g))out.push(g)});
 if(/^(y|yes|true|1)$/i.test(String(sat||''))&&!out.includes('Satire Humor'))out.push('Satire Humor');
-if(parts.length&&!out.length)out.push('Other');return out}
+return out}
 const gset=o=>{const raw=o.genre||o.genres||'',g=normGenres(raw,o.satirical||o.satire);return{genres:g,genre:(!g.length||g[0]==='Other')?(Array.isArray(raw)?raw.join(', '):String(raw)):g.join(', ')}};
-const genreOpts=items=>{const o=GENRES.concat(['Other']).filter(g=>items.some(i=>(i.genres||[]).includes(g)));return o.length?[['all','All'],...o.map(g=>[g,g])]:[]};
+const genreOpts=items=>{const set=new Set();items.forEach(i=>(i.genres||[]).forEach(g=>set.add(g)));const o=GENRES.filter(g=>set.has(g)).concat([...set].filter(g=>!GENRES.includes(g)).sort());return o.length?[['all','All'],...o.map(g=>[g,g])]:[]};
 const byGenre=(items,key)=>S[key]==='all'?items:items.filter(i=>(i.genres||[]).includes(S[key]));
 /* ---------- length, type and service helpers ---------- */
 const kindOf=(t,rated)=>{t=(t||'').toLowerCase().trim();if(/movie|film/.test(t))return'Movie';if(/show|series|tv|episod/.test(t))return'Show';if(t)return'Other';return/^TV-/i.test(rated)?'Show':'Movie'};
@@ -571,15 +593,19 @@ const parseGh=u=>{const m=String(u).match(/github\.com\/([^\/]+)\/([^\/]+)\/tree
 S.ghLinks=LS.g('gh',[GH_DEFAULT]);S.ghItems=S.ghItems||[];S.cRelay=S.cRelay||[];S.links=[];S.ytItems=[];S.ytMap={};
 const ytId=i=>((i.embed||'').match(/embed\/([\w-]{11})/)||[])[1];
 function mergeCloud(){const seen=new Set();S.cloud=[...S.cRelay,...S.ghItems,...S.ytItems,...S.links].filter(i=>!seen.has(i.id)&&seen.add(i.id));
-S.cloud.forEach(i=>{const m=ytId(i)&&S.ytMap[ytId(i)];if(m){if(m.title)i.title=m.title;if(m.creator)i.creator=m.creator;if(m.genre){i.genre=m.genre;i.genres=m.genres}i.satire=m.satire;i.needTitle=0}})}
+S.cloud.forEach(i=>{const m=ytId(i)&&S.ytMap[ytId(i)];if(m){if(m.title)i.title=m.title;if(m.creator)i.creator=m.creator;if(m.genre){i.genre=m.genre;i.genres=m.genres}i.satire=m.satire;if(m.title)i.needTitle=0}})}
 const YT_CSV='https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Cinema/youtube_embeds.csv';
 S.ytLink=LS.g('ytl',YT_CSV);
-async function loadYtList(){S.ytItems=[];S.ytMap={};S.err.yt=0;const u=(S.ytLink||'').trim();if(!u){mergeCloud();render();return}
-try{const rows=csv(await(await fetch(u,{cache:'no-cache'})).text()).filter(r=>r.some(x=>x.trim()));const h=rows.shift().map(x=>x.toLowerCase().trim()),ix=f=>h.findIndex(f),
+const YT_HYPER='https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Cinema/youtube-linker_hyper3.csv',YT_DEFAULT=YT_CSV+' '+YT_HYPER;
+if((S.ytLink||'').trim()===YT_CSV)S.ytLink=YT_DEFAULT;
+async function loadYtList(){S.ytItems=[];S.ytMap={};S.err.yt=0;const urls=(S.ytLink||'').split(/[\s,]+/).filter(u=>/^https?:\/\//i.test(u));if(!urls.length){mergeCloud();render();return}
+let n=0;for(const u of urls){try{const rows=csv(await(await fetch(u,{cache:'no-cache'})).text()).filter(r=>r.some(x=>x.trim()));const h=rows.shift().map(x=>x.toLowerCase().trim()),ix=f=>h.findIndex(f),
 ni=ix(x=>/name|title/.test(x)&&!/creator|channel|author/.test(x)),ci=ix(x=>/creator|channel|author/.test(x)),li=ix(x=>/link|url/.test(x)),gi=ix(x=>x.includes('genre')),si=ix(x=>x.includes('satir')),g=(r,i)=>i>=0?(r[i]||'').trim():'';
-rows.forEach(r=>{const link=g(r,li);if(!link)return;const o={youtube:link,title:g(r,ni),creator:g(r,ci),service:'YouTube'},[it]=cloudFromJSON([o],'https://example.invalid/');if(!it)return;
-{const raw=g(r,gi),gs=normGenres(raw,g(r,si));it.genres=gs;it.genre=(gs.length&&gs[0]!=='Other')?gs.join(', '):raw}it.satire=/^(y|yes|true|1)$/i.test(g(r,si));S.ytItems.push(it);S.ytMap[it.id.slice(2)]={title:o.title,creator:o.creator,genre:it.genre,genres:it.genres,satire:it.satire}})}catch{S.err.yt=1}
-mergeCloud();render()}
+rows.forEach(r=>{const link=g(r,li);if(!link)return;const ttl=g(r,ni),cre=g(r,ci),o={youtube:link,title:ttl,creator:cre,service:'YouTube'},[it]=cloudFromJSON([o],'https://example.invalid/');if(!it)return;const id=it.id.slice(2);
+const raw=g(r,gi),gs=normGenres(raw,g(r,si));it.genres=gs;it.genre=gs.join(', ')||raw;it.satire=/^(y|yes|true|1)$/i.test(g(r,si));
+if(!ttl){if(YT[id])it.title=YT[id];else{it.title='YouTube video '+(++n);it.needTitle=1}}if(!cre&&YA[id])it.creator=YA[id];
+S.ytItems.push(it);if(!S.ytMap[id])S.ytMap[id]={title:ttl,creator:cre,genre:it.genre,genres:it.genres,satire:it.satire}})}catch{S.err.yt=1}}
+mergeCloud();render();fillTitles()}
 $('#dyt').value=S.ytLink;$('#dyt').onchange=e=>{S.ytLink=e.target.value.trim();LS.s('ytl',S.ytLink);loadYtList()};
 async function ghTree(g,force){const key=g.o+'/'+g.r+'@'+g.ref+':'+g.path,all=LS.g('ghc',{}),c=all[key];if(!force&&c&&Date.now()-c.t<6e5)return c.p;
 try{const r=await fetch('https://api.github.com/repos/'+g.o+'/'+g.r+'/git/trees/'+encodeURIComponent(g.ref)+'?recursive=1');if(!r.ok)throw new Error('http '+r.status);const j=await r.json(),pre=g.path+'/';const p=j.tree.filter(x=>x.type==='blob'&&x.path.startsWith(pre)).map(x=>x.path);all[key]={t:Date.now(),p};LS.s('ghc',all);return p}catch(e){if(c)return c.p;throw e}}
@@ -615,7 +641,7 @@ rows.forEach(r=>{const u=(r[ui]||'').trim();if(!u)return;const ttl=ti>=0?(r[ti]|
 const[it]=cloudFromJSON([o],'https://example.invalid/');if(!it)return;
 if(!it.creator&&YA[it.id.slice(2)])it.creator=YA[it.id.slice(2)];if(!ttl){const c=YT[it.id.slice(2)];if(c)it.title=c;else{it.title=service+' video '+(out.length+1);it.needTitle=1}}
 if(ci>=0&&r[ci])it.creator=it.studio=r[ci].trim();if(di>=0&&r[di]){const y=(r[di].match(/\d{4}/)||[])[0];if(y)it.year=y}if(ei>=0&&r[ei])it.desc=r[ei].trim().slice(0,600);out.push(it)});return out}
-async function fillTitles(){const todo=S.ghItems.filter(i=>i.needTitle&&!i.titled);let fails=0,done=0;
+async function fillTitles(){const todo=S.cloud.filter(i=>i.needTitle&&!i.titled);let fails=0,done=0;
 const run=async()=>{while(todo.length&&fails<3){const it=todo.shift(),id=it.id.slice(2);try{const c=new AbortController();setTimeout(()=>c.abort(),5000);const j=await(await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id),{signal:c.signal})).json();if(j.title){it.title=j.title;YT[id]=j.title;it.titled=1;done++}if(j.author_name){YA[id]=j.author_name;if(!it.creator)it.creator=j.author_name;done++}}catch{fails++}}};
 await Promise.all([run(),run(),run()]);if(done){LS.s('ytt',YT);LS.s('yta',YA);render()}}
 async function loadGithub(force){S.err.gh=0;const items=[];for(const link of S.ghLinks){const g=parseGh(link);if(!g){S.err.gh=1;continue}try{items.push(...await ghItems(g,await ghTree(g,force)))}catch{S.err.gh=1}}
@@ -680,7 +706,7 @@ genres https://github.com/TruStoreOfficial/trickster.music/tree/main/localhost
 songs https://github.com/TruStoreOfficial/trickster.music.library/tree/main/Songs
 tracks https://github.com/NitrogenLLC/Dependency-System/tree/main/Lyrical/Music
 lyrics https://github.com/NitrogenLLC/Dependency-System/tree/main/Lyrical/Lyrics`;
-const audioRe=/\.(mp3|m4a|wav|flac|ogg|opus|aac|mp4)$/i,imgRe=/\.(jpe?g|png|webp|gif)$/i,lrcRe=/\.(lrc|txt|md)$/i;
+const audioRe=/\.(mp3|m4a|m4b|wav|flac|ogg|oga|opus|aac|mp4|webm|weba|aif|aiff|mp2)$/i,imgRe=/\.(jpe?g|png|webp|gif)$/i,lrcRe=/\.(lrc|txt|md)$/i;
 const lyNm=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),natural=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
 const lyRaw=g=>p=>'https://raw.githubusercontent.com/'+g.o+'/'+g.r+'/'+g.ref+'/'+p.split('/').map(encodeURIComponent).join('/');
 const LY={loaded:false,loading:false,err:0,genres:{},albums:{},playlists:{},songs:[],nitro:[],all:[],view:'home',detail:null,q:[],qi:-1,rep:0,shuf:false,likes:LS.g('lyl',{liked:[],disliked:[]}),cues:null,plain:'',seed:Math.random()*2**31|0,open:{}};
@@ -701,7 +727,9 @@ for(const s of lines){if(!s.p||s.k==='lyrics')continue;const raw=lyRaw(s.g),pre=
 if(s.k==='tracks'){s.p.filter(p=>audioRe.test(p)).sort(natural).forEach(p=>{const t=lyTrack(p,s.p,raw,'Nitrogen Music','',lyr,id);t.tags=true;LY.nitro.push(t)});continue}
 const grp={};s.p.forEach(p=>{const rel=p.slice(pre.length),i=rel.indexOf('/');if(i>0)(grp[rel.slice(0,i)]=grp[rel.slice(0,i)]||[]).push(p)});
 for(const[name,files]of Object.entries(grp)){const aud=files.filter(f=>audioRe.test(f)).sort(natural);if(!aud.length)continue;const imgs=files.filter(f=>imgRe.test(f)),cv=imgs.find(f=>/cover|folder|front|album|art|thumb/i.test(baseName(f)))||imgs[0],cover=cv?raw(cv):'',tr=aud.map(p=>lyTrack(p,files,raw,name,cover,lyr,id));
-if(s.k==='albums')add(LY.albums,name,cover,tr);else if(s.k==='playlists')add(LY.playlists,name,cover,tr);else if(s.k==='genres')add(LY.genres,name,cover,tr);else if(s.k==='songs')LY.songs.push(...tr)}}
+if(s.k==='albums')add(LY.albums,name,cover,tr);else if(s.k==='playlists')add(LY.playlists,name,cover,tr);else if(s.k==='genres')add(LY.genres,name,cover,tr);else if(s.k==='songs'){if(aud.length===1){const m=name.match(/^(.+?)\s+-\s+(.+)$/);tr[0].title=(m?m[2]:name).replace(/_+/g,' ').trim();if(m)tr[0].artist=m[1].trim()}LY.songs.push(...tr)}}
+const root=s.p.filter(p=>p.slice(pre.length).indexOf('/')<0&&audioRe.test(p)).sort(natural);
+if(root.length&&(s.k==='songs'||s.k==='genres')){const tr=root.map(p=>lyTrack(p,s.p,raw,s.k==='songs'?'Songs':'Unsorted','',lyr,id));if(s.k==='songs')LY.songs.push(...tr);else add(LY.genres,'Unsorted','',tr)}}
 const seen=new Set();[...LY.nitro,...LY.songs,...Object.values(LY.genres).flatMap(c=>c.tracks),...Object.values(LY.albums).flatMap(c=>c.tracks),...Object.values(LY.playlists).flatMap(c=>c.tracks)].forEach(t=>{if(!seen.has(t.id)){seen.add(t.id);LY.all.push(t)}});
 LY.loading=false;LY.loaded=true;lyRender()}
 function lyEnsure(force){if(!S.lyrica||LY.loading)return;if(LY.loaded&&!force){lyRender();return}lyLoad(force)}
@@ -713,7 +741,7 @@ function lyColl(c,kind){const b=document.createElement('button');b.className='lc
 function lyRender(){const d=$('#lyrica');if(!d||!S.lyrica)return;d.replaceChildren();
 d.append(Object.assign(document.createElement('h2'),{innerHTML:"Lyrica<small>Nitrogen's music service</small>"}));
 const nav=document.createElement('div');nav.className='rctl';const r=document.createElement('div');r.className='rrow';
-[['home','Home'],['explore','Explore'],['albums','Albums'],['playlists','Playlists'],['liked','Liked Songs']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k='lyv:'+v;b.setAttribute('aria-pressed',LY.view===v&&!LY.detail);b.onclick=()=>{LY.view=v;LY.detail=null;if(v==='explore')LY.seed=Math.random()*2**31|0;LY.fk='lyv:'+v;lyRender()};r.append(b)});nav.append(r);d.append(nav);
+[['home','Home'],['explore','Explore'],['songs','Songs'],['albums','Albums'],['playlists','Playlists'],['liked','Liked Songs']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k='lyv:'+v;b.setAttribute('aria-pressed',LY.view===v&&!LY.detail);b.onclick=()=>{LY.view=v;LY.detail=null;if(v==='explore')LY.seed=Math.random()*2**31|0;LY.fk='lyv:'+v;lyRender()};r.append(b)});nav.append(r);d.append(nav);
 const fin=()=>{const k=LY.fk;LY.fk=null;if(k){const b=d.querySelector('[data-k="'+k+'"]');if(b)b.focus({preventScroll:true})}};
 if(LY.loading){d.append(note('Loading the Lyrica library...'));return}
 if(!LY.loaded){d.append(note(LY.err?'Could not reach the music library. Check the Lyrica sources in Settings, under Connected services.':'Open this tab to load the library.'));return}
@@ -729,6 +757,7 @@ secs.forEach(([name,list])=>{const L=list.filter(ft);if(!L.length)return;any=tru
 if(L.length>10){const b=Object.assign(document.createElement('button'),{className:'btn g',textContent:open?'Show fewer':'Show all '+L.length});b.dataset.k='lyo:'+name;b.onclick=()=>{LY.open[name]=!open;LY.fk=b.dataset.k;lyRender()};d.append(b)}});
 if(!any)d.append(note(f?'No songs match your search.':'No songs were found in the Lyrica sources.'))}
 else if(LY.view==='explore'){const L=shuffle(LY.all.filter(ft),LY.seed).slice(0,24);d.append(h2('Fresh finds'));if(L.length){d.append(grid(L,t=>lyCard(t,L)));const b=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Shuffle again'});b.dataset.k='lyx';b.onclick=()=>{LY.seed=Math.random()*2**31|0;LY.fk='lyx';lyRender()};d.append(b)}else d.append(note('Nothing to explore yet.'))}
+else if(LY.view==='songs'){const L=[...LY.songs].filter(ft).sort((a,b)=>a.title.localeCompare(b.title));d.append(h2('Songs',L.length));d.append(L.length?grid(L,t=>lyCard(t,L)):note(f?'No songs match your search.':'No songs were found in the Songs folders.'))}
 else if(LY.view==='albums'||LY.view==='playlists'){const map=LY.view==='albums'?LY.albums:LY.playlists,L=Object.values(map).filter(c=>!f||c.name.toLowerCase().includes(f)).sort((a,b)=>a.name.localeCompare(b.name));d.append(h2(LY.view==='albums'?'Albums':'Playlists'));d.append(L.length?grid(L,c=>lyColl(c,LY.view)):note(LY.view==='albums'?'No albums found.':'No playlists found.'))}
 else{const L=LY.all.filter(t=>LY.likes.liked.includes(t.id)).filter(ft);d.append(h2('Liked songs',L.length));d.append(L.length?grid(L,t=>lyCard(t,L)):note('No liked songs yet. Tap the heart on a song that is playing.'))}
 fin()}
@@ -779,6 +808,15 @@ if('mediaSession'in navigator)for(const[k,fn]of[['play',()=>a.play()],['pause',(
 function applyLyrica(){const on=!!S.lyrica;$('#tlyrica').hidden=!on;$('#xly').checked=on;if(!on){lyStop();$('#lyrica').replaceChildren();if(S.tab==='lyrica')tab('home')}else if(S.tab==='lyrica')lyEnsure()}
 $('#xly').onchange=e=>{S.lyrica=e.target.checked;LS.s('lyrica',S.lyrica);applyLyrica();toast(S.lyrica?'Lyrica is on. Find it in the menu.':'Lyrica is off.')};
 $('#dlys').value=S.lysrc;$('#dlys').onchange=e=>{S.lysrc=e.target.value.trim()||LY_DEFAULT;LS.s('lysrc',S.lysrc);LY.loaded=false;if(S.lyrica&&S.tab==='lyrica')lyEnsure(true)};
+/* ---------- settings: credits page and legal documents ---------- */
+function sPage(p,t){$('#sMain').hidden=p!=='main';$('#sCred').hidden=p!=='cred';$('#sLegal').hidden=p!=='legal';$('#sh').textContent=p==='cred'?'Credits':p==='legal'?(t||'Legal'):'Settings'}
+$('#scr').onclick=()=>sPage('cred');$('#scb').onclick=()=>sPage('main');$('#slb').onclick=()=>sPage('main');$('#dset').addEventListener('close',()=>sPage('main'));
+{const LEGAL=[['Terms of Service','TermsOfService.txt'],['Privacy Policy','PrivacyPolicy.txt'],['End User License Agreement','EndUserLicenseAgreement.txt'],['AB043 Waiver','AB043_Waiver.txt']],LB='https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/',cache={};
+LEGAL.forEach(([n,f])=>{const row=document.createElement('div');row.className='f';row.append(Object.assign(document.createElement('span'),{textContent:n}));
+const b=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Open'});
+b.onclick=async()=>{sPage('legal',n);const v=$('#lgv');$('#lgo').href=LB+f;v.textContent='Loading...';v.scrollTop=0;
+try{if(!cache[f]){const r=await fetch(LB+f);if(!r.ok)throw new Error(r.status);cache[f]=(await r.text()).trim()}v.textContent=cache[f]}catch{v.textContent='Could not load this document here. Use "Open in a new tab" to read it.'}};
+row.append(b);$('#lgt').append(row)})}
 /* ---------- chrome & remote-style navigation ---------- */
 S.sort='none';S.chip='all';S.rs='rating';S.rf='all';S.rt='all';S.rv='all';S.bs='all';S.len='all';S.lo='def';S.hg='all';S.bg='all';S.rg='all';S.sk='def';S.so='asc';Object.assign(S,LS.g('ui',{}));
 document.querySelectorAll('.tabs button').forEach(b=>{b.insertAdjacentHTML('afterbegin',ic({home:'home',browse:'cloud',reviews:'star',lyrica:'music'}[b.dataset.t]));b.onclick=()=>tab(b.dataset.t)});
