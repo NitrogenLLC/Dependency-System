@@ -224,6 +224,30 @@ body.lyp .stage{padding-bottom:6rem}
 @media(max-width:760px){#lyp{left:0;bottom:4.6rem;padding:.8rem .8rem .6rem}#lyvol,#lytime,#lylike,#lyrep{display:none}.lynw{grid-template-columns:1fr;gap:1.4rem;padding:4rem 1.4rem 2rem}.lyr{max-height:none;font-size:1.25rem}.lyhead .lyart{width:8rem}}
 .legal{white-space:pre-wrap;font-family:inherit;font-size:.8rem;line-height:1.55;max-height:45vh;overflow:auto;background:#0f1116;border-radius:.8rem;padding:1rem;margin:0 0 .8rem;color:rgba(255,255,255,.85)}
 .cred p{margin:.9rem 0;line-height:1.5}.cred{margin-top:1rem}
+:root{color-scheme:dark}
+*{scrollbar-color:rgba(255,255,255,.28) transparent}
+::-webkit-scrollbar{width:.7rem;height:.7rem}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:1rem;border:.15rem solid transparent;background-clip:padding-box}::-webkit-scrollbar-corner{background:transparent}
+input[type=range]{-webkit-appearance:none;appearance:none;height:.4rem;border-radius:1rem;background:rgba(255,255,255,.2);outline:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:.4rem;border-radius:1rem;background:transparent}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:1rem;height:1rem;margin-top:-.3rem;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 .1rem rgba(0,0,0,.4)}
+input[type=range]::-moz-range-track{height:.4rem;border-radius:1rem;background:rgba(255,255,255,.2)}
+input[type=range]::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;background:#fff;border:0}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 .2rem var(--blue)}
+input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 .2rem var(--blue)}
+.lyrow{display:flex;align-items:center;gap:.3rem;width:100%;padding:0}.lyrow:hover,.lyrow:focus{background:none}
+.lymain{display:flex;align-items:center;gap:1rem;flex:1;min-width:0;text-align:left;padding:.6rem .9rem;border-radius:.9rem}
+.lymain:hover,.lymain:focus{background:rgba(255,255,255,.1)}
+.lyhh{display:flex;align-items:center;gap:.6rem}.lyhh h2{flex:1}
+.lyslider{display:flex;gap:1.2rem;overflow-x:auto;max-width:100%;scroll-snap-type:x mandatory;padding:.8rem .4rem 1.2rem;scrollbar-width:thin}
+.lyslider .lc{flex:none;width:11.5rem;scroll-snap-align:start}
+.lyfeed{display:flex;flex-direction:column;gap:.2rem;max-width:60rem;margin-bottom:1rem}
+.lyvs{display:flex;gap:.4rem;margin-bottom:1rem;justify-content:center}
+.lyvs button{padding:.4rem 1.2rem;border-radius:2rem;background:rgba(255,255,255,.12);font-weight:600}
+.lyvs button[aria-pressed=true]{background:#fff;color:#111}
+.lyvs button:focus,.lyvs button:hover{box-shadow:0 0 0 .18rem #fff}
+.lyviz{width:100%;aspect-ratio:1;border-radius:1.6rem;background:rgba(255,255,255,.06);display:block}
+#lypm{width:min(28rem,92vw);margin:auto;border-radius:1.4rem}
+body.dbg .brand::after{content:"DEBUG";margin-left:.6rem;font-size:.7rem;padding:.1rem .5rem;border-radius:.4rem;background:#ff6b6b;color:#111;font-weight:800;align-self:center}
 </style>
 </head>
 <body>
@@ -272,12 +296,20 @@ body.lyp .stage{padding-bottom:6rem}
   </div></details>
   <details class="dd" id="ddl"><summary>Legal</summary><div id="lgt"></div></details>
   <div class="f"><span>Credits</span><button class="btn g" id="scr">Open</button></div>
+  <div class="f"><span>Advanced Features<small class="sub">Legacy music providers, debugging and the visual switcher.</small></span><button class="btn g" id="sadv">Open</button></div>
   <details class="dd" id="dda"><summary>Add or Remove Media</summary><div>
     <div class="f"><span>Add media</span><span><button class="btn g" id="addf">Add folder</button> <button class="btn g" id="addfi">Add files</button></span></div>
     <div class="f" style="flex-wrap:wrap"><span>Add a link</span><input id="lk" placeholder="YouTube or other link" style="flex:1 1 100%;max-width:none"><input id="lt" placeholder="Title (optional)" style="flex:1;max-width:none"><button class="btn g" id="la">Add</button></div>
   </div></details>
   <div class="f"><button class="btn g" id="rl">Reload cloud and reviews</button><button class="btn" id="dc">Done</button></div>
   <p class="note">Cinema is made by Nitrogen LLC.</p>
+  </div>
+  <div id="sAdv" hidden>
+    <button class="btn g" id="sab">Back to settings</button>
+    <div class="f"><span>Legacy Music Providers in Lyrica<small class="sub">Also load the older Trickster Music and Lyrical folders: albums, playlists, genres, songs and lyrics.</small></span><label class="sw"><input type="checkbox" id="xlg" aria-label="Legacy Music Providers in Lyrica"><span></span></label></div>
+    <div class="f"><span>Debugging Mode<small class="sub">Run Cinema in an about:blank tab.</small></span><label class="sw"><input type="checkbox" id="xdb" aria-label="Debugging Mode"><span></span></label></div>
+    <div class="f" id="dbrow" hidden><span>Open Cinema in about:blank now</span><button class="btn g" id="dbgo">Launch</button></div>
+    <div class="f"><span>Visual Switcher<small class="sub">In Lyrica's Now Playing, switch between the cover image and an audio visualizer.</small></span><label class="sw"><input type="checkbox" id="xvz" aria-label="Visual Switcher"><span></span></label></div>
   </div>
   <div id="sLegal" hidden>
     <button class="btn g" id="slb">Back to settings</button>
@@ -323,22 +355,24 @@ body.lyp .stage{padding-bottom:6rem}
   <div class="lyseek" id="lyseek"><b id="lyfill"></b></div>
   <button class="lyinfo" id="lyinfo" aria-label="Open now playing"><span class="lyart" id="lyart"></span><span><b id="lytitle">Not playing</b><small id="lyartist"></small></span></button>
   <div class="lyctl"><button class="ib" id="lyprev" aria-label="Previous"></button><button class="lyplay" id="lyplay" aria-label="Play or pause"></button><button class="ib" id="lynext" aria-label="Next"></button></div>
-  <div class="lyright"><span id="lytime">0:00 / 0:00</span><button class="ib" id="lylike" aria-label="Like"></button><button class="ib" id="lyrep" aria-label="Repeat"></button><input type="range" id="lyvol" min="0" max="1" step=".01" value="1" aria-label="Music volume"><button class="ib" id="lyclose" aria-label="Stop and close"></button></div>
+  <div class="lyright"><span id="lytime">0:00 / 0:00</span><button class="ib" id="lyadd" aria-label="Add to playlist"></button><button class="ib" id="lylike" aria-label="Like"></button><button class="ib" id="lyrep" aria-label="Repeat"></button><input type="range" id="lyvol" min="0" max="1" step=".01" value="1" aria-label="Music volume"><button class="ib" id="lyclose" aria-label="Stop and close"></button></div>
 </div>
 <div id="lyn" hidden>
   <div class="lybg" id="lybg"></div>
   <button class="ib lyclosen" id="lyncl" aria-label="Close"></button>
   <div class="lynw">
-    <div><div class="lyart lyartbig" id="lynart"></div><h2 id="lyntitle"></h2><p id="lynartist"></p>
+    <div><div class="lyvs" id="lyvs" hidden><button id="lyvc" aria-pressed="true">Cover</button><button id="lyvv" aria-pressed="false">Visualizer</button></div><div class="lyart lyartbig" id="lynart"></div><canvas class="lyviz" id="lyviz" hidden></canvas><h2 id="lyntitle"></h2><p id="lynartist"></p>
       <div class="lyseek big" id="lynseek"><b id="lynfill"></b></div><div class="lynt"><span id="lyncur">0:00</span><span id="lyndur">0:00</span></div>
-      <div class="lynctl"><button class="ib" id="lynshuf" aria-label="Shuffle"></button><button class="ib" id="lynprev" aria-label="Previous"></button><button class="lyplay" id="lynplay" aria-label="Play or pause"></button><button class="ib" id="lynnext" aria-label="Next"></button><button class="ib" id="lynrep" aria-label="Repeat"></button><button class="ib" id="lynlike" aria-label="Like"></button></div></div>
+      <div class="lynctl"><button class="ib" id="lynshuf" aria-label="Shuffle"></button><button class="ib" id="lynprev" aria-label="Previous"></button><button class="lyplay" id="lynplay" aria-label="Play or pause"></button><button class="ib" id="lynnext" aria-label="Next"></button><button class="ib" id="lynrep" aria-label="Repeat"></button><button class="ib" id="lynlike" aria-label="Like"></button><button class="ib" id="lynadd" aria-label="Add to playlist"></button></div></div>
     <div class="lyr" id="lylrc"></div>
   </div>
 </div>
+<dialog id="lypm"><h3>Add to playlist</h3><div id="lypl"></div><div class="f"><input id="lypn" placeholder="New playlist name"><button class="btn g" id="lypc">Create and add</button></div><div class="f"><button class="btn" id="lypx">Close</button></div></dialog>
 <audio id="lyaudio" preload="none"></audio>
 <div id="toast" role="status"></div>
 
 <script>
+const SRC_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const TABS=['home','browse','reviews','lyrica'];
 const RELAY='https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Cinema/cloud_media_relay.html';
 const REVIEWS='https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Cinema/reviews.csv';
@@ -346,7 +380,7 @@ const QS=[['720p',720],['1080p',1080],['1440p',1440],['4K',2160],['5K',2880],['8
 const HZ=[60,90,120,144,165,240];
 const $=s=>document.querySelector(s);
 const LS={g(k,d){try{const v=localStorage.getItem('nc_'+k);return v==null?d:JSON.parse(v)}catch{return d}},s(k,v){try{localStorage.setItem('nc_'+k,JSON.stringify(v))}catch{}}};
-const P={menu:'M3 6h18M3 12h18M3 18h18',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',home:'M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z',cloud:'M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',back:'M15 5l-7 7 7 7',fwd:'M9 5l7 7-7 7',up:'M12 19V5M5 12l7-7 7 7',pane:'M3 5h18v14H3zM15 5v14',play:'M7 4.5v15l12-7.5z',pause:'M8 5v14M16 5v14',vol:'M4 9v6h4l5 4V5L8 9zM17 8.5a5 5 0 010 7',mute:'M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6',full:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',cc:'M3 6h18v12H3zM9.5 10a2 2 0 100 4M16 10a2 2 0 100 4',au:'M3 12h2M7 7v10M11 4v16M15 8v8M19 10v4',st:'M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4',x:'M6 6l12 12M18 6L6 18',prev:'M6 5v14M18 5L9 12l9 7z',next:'M18 5v14M6 5l9 7-9 7z',repeat:'M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3',shuffle:'M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5',heart:'M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z',caret:'M6 9l6 6 6-6',music:'M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM21 16a3 3 0 11-6 0 3 3 0 016 0z',set:'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z'};
+const P={plus:'M12 5v14M5 12h14',menu:'M3 6h18M3 12h18M3 18h18',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',home:'M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z',cloud:'M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',back:'M15 5l-7 7 7 7',fwd:'M9 5l7 7-7 7',up:'M12 19V5M5 12l7-7 7 7',pane:'M3 5h18v14H3zM15 5v14',play:'M7 4.5v15l12-7.5z',pause:'M8 5v14M16 5v14',vol:'M4 9v6h4l5 4V5L8 9zM17 8.5a5 5 0 010 7',mute:'M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6',full:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',cc:'M3 6h18v12H3zM9.5 10a2 2 0 100 4M16 10a2 2 0 100 4',au:'M3 12h2M7 7v10M11 4v16M15 8v8M19 10v4',st:'M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4',x:'M6 6l12 12M18 6L6 18',prev:'M6 5v14M18 5L9 12l9 7z',next:'M18 5v14M6 5l9 7-9 7z',repeat:'M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3',shuffle:'M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5',heart:'M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z',caret:'M6 9l6 6 6-6',music:'M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM21 16a3 3 0 11-6 0 3 3 0 016 0z',set:'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z'};
 const ic=n=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=s=>{if(!isFinite(s))return'0:00';const h=s/3600|0,m=s%3600/60|0,x=s%60|0;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
@@ -445,7 +479,7 @@ const nv=vgrp.reduce((a,[g])=>a+g.items.filter(x=>x.type!=='sub').length,0)+S.li
 $('#cf').textContent=fold.length+fpend.length?'('+(fold.length+fpend.length)+')':'';$('#cvn').textContent=nv?'('+nv+')':'';
 if(!vrows&&!S.links.length)$('#fv').innerHTML='<p class="note">No videos connected. Use Add files, or add a link below.</p>'}
 document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.folders.splice(+b.dataset.rm,1);saveFolders();render()});document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{S.pending.splice(+b.dataset.rp,1);saveFolders();render()});document.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{const[gi,ii]=b.dataset.rf.split(':').map(Number),g=S.folders[gi],it=g.items[ii];g.items.splice(ii,1);if(g.fh)g.fh=g.fh.filter(h=>h!==it.src);if(!g.items.some(x=>x.type!=='sub'))S.folders.splice(gi,1);saveFolders();render()});renderLinks();if(S.fk){const b=document.querySelector('[data-k="'+S.fk+'"]');S.fk=null;if(b)b.focus({preventScroll:true})}ensureDur()}
-function tab(t){if(t==='lyrica'&&!S.lyrica)t='home';if((t==='browse'||t==='reviews'||t==='home')&&S.ready){S.bseed=Math.random()*2**31|0;S.tab=t;render()}S.tab=t;LS.s('tab',t);if(t==='lyrica')lyEnsure();const st=document.querySelector('.stage');if(st)st.scrollTop=0;TABS.forEach(x=>{$('#'+x).hidden=x!==t});document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));try{if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}catch{}}
+function tab(t){if(t==='lyrica'&&!S.lyrica)t='home';if((t==='browse'||t==='reviews'||t==='home')&&S.ready){S.bseed=Math.random()*2**31|0;S.tab=t;render()}S.tab=t;LS.s('tab',t);if(t==='lyrica'){LY.seed=Math.random()*2**31|0;LY.feedN=30;lyEnsure()}const st=document.querySelector('.stage');if(st)st.scrollTop=0;TABS.forEach(x=>{$('#'+x).hidden=x!==t});document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));try{if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}catch{}}
 
 $('#q').oninput=e=>{S.filter=e.target.value.trim().toLowerCase();render();if(S.lyrica&&LY.loaded)lyRender()};
 
@@ -698,7 +732,7 @@ if(it.type==='embed')return(/youtube/.test(sv)||/youtube/i.test(it.embed||''))?'
 const creatorOf=it=>it.creator||(it.service&&it.service!=='Nitrogen Media'?it.service:'')||(it.type==='embed'?(/youtube/i.test(it.embed||'')?'YouTube':hostOf(it.embed)):'');
 function srcLabel(it){if(it.kind==='local')return'Local, from your device';if(it.live)return'BigTV · Live';return(it.type==='embed'||secOf(it)==='Stream Embeds')?(creatorOf(it)||(it.type==='embed'?'Web video':'Live stream')):'Nitrogen Cloud'}
 /* ---------- Lyrica: Nitrogen's music service, built into Cinema ---------- */
-const LY_DEFAULT=`albums https://github.com/TruStoreOfficial/trickster.music/tree/main/AlbumX%20Loader
+const LY_LEGACY=`albums https://github.com/TruStoreOfficial/trickster.music/tree/main/AlbumX%20Loader
 albums https://github.com/TruStoreOfficial/trickster.music.library/tree/main/Albums
 playlists https://github.com/TruStoreOfficial/trickster.music/tree/main/RenderX
 playlists https://github.com/TruStoreOfficial/trickster.music.library/tree/main/Playlists
@@ -706,11 +740,12 @@ genres https://github.com/TruStoreOfficial/trickster.music/tree/main/localhost
 songs https://github.com/TruStoreOfficial/trickster.music.library/tree/main/Songs
 tracks https://github.com/NitrogenLLC/Dependency-System/tree/main/Lyrical/Music
 lyrics https://github.com/NitrogenLLC/Dependency-System/tree/main/Lyrical/Lyrics`;
+const LY_DEFAULT='albums https://github.com/NitrogenLLC/InfiniteStudio/tree/main/Metadata_Files';
 const audioRe=/\.(mp3|m4a|m4b|wav|flac|ogg|oga|opus|aac|mp4|webm|weba|aif|aiff|mp2)$/i,imgRe=/\.(jpe?g|png|webp|gif)$/i,lrcRe=/\.(lrc|txt|md)$/i;
 const lyNm=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),natural=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
 const lyRaw=g=>p=>'https://raw.githubusercontent.com/'+g.o+'/'+g.r+'/'+g.ref+'/'+p.split('/').map(encodeURIComponent).join('/');
 const LY={loaded:false,loading:false,err:0,genres:{},albums:{},playlists:{},songs:[],nitro:[],all:[],view:'home',detail:null,q:[],qi:-1,rep:0,shuf:false,likes:LS.g('lyl',{liked:[],disliked:[]}),cues:null,plain:'',seed:Math.random()*2**31|0,open:{}};
-S.lysrc=LS.g('lysrc',LY_DEFAULT);S.lyrica=LS.g('lyrica',false);
+S.lysrc=LS.g('lysrc',LY_DEFAULT);if(S.lysrc.trim()===LY_LEGACY.trim())S.lysrc=LY_DEFAULT;S.lyrica=LS.g('lyrica',false);S.lylegacy=LS.g('lylegacy',false);S.debug=LS.g('debug',false);S.lyviz=LS.g('lyvizsw',false);
 const au=()=>$('#lyaudio'),lyCur=()=>LY.q[LY.qi];
 async function lyPaths(g,memo,force){const key='ly:'+g.o+'/'+g.r+'@'+g.ref+':'+g.path,all=LS.g('ghc',{}),c=all[key];if(!force&&c&&Date.now()-c.t<6e5)return c.p;
 try{const rk=g.o+'/'+g.r+'@'+g.ref;memo[rk]=memo[rk]||fetch('https://api.github.com/repos/'+g.o+'/'+g.r+'/git/trees/'+encodeURIComponent(g.ref)+'?recursive=1').then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()});
@@ -718,14 +753,25 @@ const j=await memo[rk],pre=g.path+'/',p=j.tree.filter(x=>x.type==='blob'&&x.path
 function lyTrack(p,files,raw,coll,cover,lyr,id){const b=baseName(p);let title=b,artist='';const m=b.match(/^(.+?)\s+-\s+(.+)$/);if(m){artist=m[1];title=m[2]}
 const img=files.find(f=>imgRe.test(f)&&baseName(f)===b),lrc=files.find(f=>lrcRe.test(f)&&baseName(f)===b),t=title.replace(/_+/g,' ').trim();
 return{id:id(p),title:t,artist:artist.replace(/_+/g,' ').trim(),coll,url:raw(p),cover:img?raw(img):cover||'',lyr:lrc?raw(lrc):(lyr[lyNm(b)]||lyr[lyNm(t)]||'')}}
+const pick=(o,...k)=>{for(const x of k)if(o&&o[x])return String(o[x]);return''};
+function lyCsvRows(t){const rows=csv(t).filter(r=>r.some(x=>x.trim()));if(rows.length<2)return[];const h=rows.shift().map(x=>x.toLowerCase().trim());return rows.map(r=>{const o={};h.forEach((k,i)=>{if(k)o[k]=(r[i]||'').trim()});return o})}
+async function lyAlbum(name,files,raw,fb,lyr,id,add){const aud=files.filter(f=>audioRe.test(f)).sort(natural),imgs=files.filter(f=>imgRe.test(f)),cv=imgs.find(f=>/cover|folder|front|album|art|thumb/i.test(baseName(f)))||imgs[0],rel=u=>{try{return u?new URL(u,fb).href:''}catch{return''}};
+let cover=cv?raw(cv):'',title=name,artist='',list=[];const jf=files.find(f=>/\.json$/i.test(f)),cf=files.find(f=>/\.csv$/i.test(f));
+try{if(jf){const m=await(await fetch(raw(jf))).json();if(Array.isArray(m))list=m;else{list=m.tracks||m.songs||m.items||[];title=pick(m,'album','title','name')||title;artist=pick(m,'artist','creator');cover=rel(pick(m,'cover','image','art','artwork'))||cover}}
+else if(cf){list=lyCsvRows(await(await fetch(raw(cf))).text());const f0=list[0]||{};title=pick(f0,'album','album name')||title;artist=pick(f0,'album artist')}}catch{}
+const tr=[];list.forEach(o=>{if(typeof o==='string')o={url:o};const u=rel(pick(o,'url','audio','file','src','link','audio file','audio link','path'));if(!u)return;
+let tt=pick(o,'title','name','song','track','track title');if(!tt){try{tt=decodeURIComponent(u.split('/').pop().replace(/\.[^.]+$/,'')).replace(/_+/g,' ')}catch{tt=u}}
+tr.push({id:'u:'+u,title:tt,artist:pick(o,'artist','creator')||artist,coll:title,url:u,cover:rel(pick(o,'cover','image','art','artwork','cover image'))||cover,lyr:rel(pick(o,'lyrics','lyr','lrc','lyrics file'))||lyr[lyNm(tt)]||''})});
+const own=tr.length?tr:aud.map(p=>{const t=lyTrack(p,files,raw,title,cover,lyr,id);if(artist&&!t.artist)t.artist=artist;return t});if(own.length)add(LY.albums,title,cover,own)}
 async function lyLoad(force){LY.loading=true;LY.loaded=false;LY.err=0;LY.genres={};LY.albums={};LY.playlists={};LY.songs=[];LY.nitro=[];LY.all=[];lyRender();
-const memo={},lyr={},lines=(S.lysrc||'').split('\n').map(x=>x.trim()).filter(Boolean).map(l=>{const m=l.match(/^(\w+)\s+(\S+)/);return m&&{k:m[1].toLowerCase(),g:parseGh(m[2])}}).filter(x=>x&&x.g);
+const memo={},lyr={},lines=((S.lysrc||'')+(S.lylegacy?'\n'+LY_LEGACY:'')).split('\n').map(x=>x.trim()).filter(Boolean).map(l=>{const m=l.match(/^(\w+)\s+(\S+)/);return m&&{k:m[1].toLowerCase(),g:parseGh(m[2])}}).filter(x=>x&&x.g);
 for(const s of lines){try{s.p=await lyPaths(s.g,memo,force)}catch{LY.err++}}
 for(const s of lines)if(s.k==='lyrics'&&s.p){const raw=lyRaw(s.g);s.p.filter(p=>lrcRe.test(p)).forEach(p=>{lyr[lyNm(baseName(p))]=raw(p)})}
 const add=(map,name,cover,tr)=>{const c=map[name]||(map[name]={name,cover:'',tracks:[]});if(!c.cover)c.cover=cover;tr.forEach(t=>{if(!c.tracks.some(x=>x.id===t.id))c.tracks.push(t)})};
 for(const s of lines){if(!s.p||s.k==='lyrics')continue;const raw=lyRaw(s.g),pre=s.g.path+'/',id=p=>s.g.o+'/'+s.g.r+':'+p;
 if(s.k==='tracks'){s.p.filter(p=>audioRe.test(p)).sort(natural).forEach(p=>{const t=lyTrack(p,s.p,raw,'Nitrogen Music','',lyr,id);t.tags=true;LY.nitro.push(t)});continue}
 const grp={};s.p.forEach(p=>{const rel=p.slice(pre.length),i=rel.indexOf('/');if(i>0)(grp[rel.slice(0,i)]=grp[rel.slice(0,i)]||[]).push(p)});
+if(s.k==='albums'){const jobs=[];for(const[name,files]of Object.entries(grp))jobs.push(lyAlbum(name,files,raw,raw(pre+name+'/'),lyr,id,add));s.p.filter(p=>p.slice(pre.length).indexOf('/')<0&&/\.(json|csv)$/i.test(p)).forEach(p=>jobs.push(lyAlbum(baseName(p),[p],raw,raw(pre),lyr,id,add)));await Promise.all(jobs);continue}
 for(const[name,files]of Object.entries(grp)){const aud=files.filter(f=>audioRe.test(f)).sort(natural);if(!aud.length)continue;const imgs=files.filter(f=>imgRe.test(f)),cv=imgs.find(f=>/cover|folder|front|album|art|thumb/i.test(baseName(f)))||imgs[0],cover=cv?raw(cv):'',tr=aud.map(p=>lyTrack(p,files,raw,name,cover,lyr,id));
 if(s.k==='albums')add(LY.albums,name,cover,tr);else if(s.k==='playlists')add(LY.playlists,name,cover,tr);else if(s.k==='genres')add(LY.genres,name,cover,tr);else if(s.k==='songs'){if(aud.length===1){const m=name.match(/^(.+?)\s+-\s+(.+)$/);tr[0].title=(m?m[2]:name).replace(/_+/g,' ').trim();if(m)tr[0].artist=m[1].trim()}LY.songs.push(...tr)}}
 const root=s.p.filter(p=>p.slice(pre.length).indexOf('/')<0&&audioRe.test(p)).sort(natural);
@@ -737,30 +783,67 @@ function lyEnsure(force){if(!S.lyrica||LY.loading)return;if(LY.loaded&&!force){l
 function lyArt(cover,seed,cls){const d=document.createElement('div');d.className='lyart '+(cls||'');const h=Math.abs(hashStr(seed||'x'))%360;d.style.background='linear-gradient(135deg,hsl('+h+' 55% 38%),hsl('+((h+50)%360)+' 55% 22%))';d.textContent='\u266A';
 if(cover){const i=new Image();i.alt='';i.loading='lazy';i.src=cover;i.onerror=()=>i.remove();d.append(i)}return d}
 function lyCard(t,list){const b=document.createElement('button');b.className='lc';b.append(lyArt(t.cover,t.coll||t.title),Object.assign(document.createElement('h3'),{textContent:t.title}),Object.assign(document.createElement('p'),{textContent:t.artist||t.coll||''}));b.onclick=()=>lyPlay(list,list.indexOf(t));return b}
-function lyColl(c,kind){const b=document.createElement('button');b.className='lc';b.append(lyArt(c.cover,c.name),Object.assign(document.createElement('h3'),{textContent:c.name}),Object.assign(document.createElement('p'),{textContent:c.tracks.length+' song'+(c.tracks.length===1?'':'s')}));b.onclick=()=>{LY.detail={kind,name:c.name};lyRender();$('.stage').scrollTop=0};return b}
+function lyColl(c,kind){const b=document.createElement('button');b.className='lc';b.append(lyArt(c.cover,c.name),Object.assign(document.createElement('h3'),{textContent:c.name}),Object.assign(document.createElement('p'),{textContent:c.tracks.length+' song'+(c.tracks.length===1?'':'s')}));b.onclick=()=>{LY.detail={kind,name:c.name,id:c.id};lyRender();$('.stage').scrollTop=0};return b}
+const snap=t=>({id:t.id,title:t.title,artist:t.artist||'',coll:t.coll||'',url:t.url,cover:t.cover||'',lyr:t.lyr||''});
+LY.mine=LS.g('lypl',[]);LY.feedN=30;
+const savePl=()=>LS.s('lypl',LY.mine);
+function lyNewPl(name){name=(name||'').trim();if(!name)return null;const p={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name,tracks:[]};LY.mine.push(p);savePl();return p}
+function lyRow(t,list,i,o){o=o||{};const r=document.createElement('div');r.className='lyrow'+(lyCur()&&lyCur().id===t.id?' on':'');
+const b=document.createElement('button');b.className='lymain';if(o.n)b.append(Object.assign(document.createElement('span'),{className:'n',textContent:o.n}));b.append(lyArt(t.cover||o.cover,t.coll||t.title));
+const w=document.createElement('span');w.className='t';w.innerHTML='<b>'+esc(t.title)+'</b><small>'+esc([t.artist,t.coll].filter(Boolean).join(' · '))+'</small>';b.append(w);b.onclick=()=>lyPlay(list,i);r.append(b);
+const add=document.createElement('button');add.className='ib';add.setAttribute('aria-label','Add to playlist');add.innerHTML=ic('plus');add.onclick=()=>lyAdd(t);r.append(add);
+if(o.remove){const x=document.createElement('button');x.className='ib';x.setAttribute('aria-label','Remove from playlist');x.innerHTML=ic('x');x.onclick=o.remove;r.append(x)}return r}
 function lyRender(){const d=$('#lyrica');if(!d||!S.lyrica)return;d.replaceChildren();
 d.append(Object.assign(document.createElement('h2'),{innerHTML:"Lyrica<small>Nitrogen's music service</small>"}));
 const nav=document.createElement('div');nav.className='rctl';const r=document.createElement('div');r.className='rrow';
-[['home','Home'],['explore','Explore'],['songs','Songs'],['albums','Albums'],['playlists','Playlists'],['liked','Liked Songs']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k='lyv:'+v;b.setAttribute('aria-pressed',LY.view===v&&!LY.detail);b.onclick=()=>{LY.view=v;LY.detail=null;if(v==='explore')LY.seed=Math.random()*2**31|0;LY.fk='lyv:'+v;lyRender()};r.append(b)});nav.append(r);d.append(nav);
+[['home','Home'],['songs','Songs'],['albums','Albums'],['playlists','Playlists'],['liked','Liked Songs']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k='lyv:'+v;b.setAttribute('aria-pressed',LY.view===v&&!LY.detail);b.onclick=()=>{LY.view=v;LY.detail=null;if(v==='home'){LY.seed=Math.random()*2**31|0;LY.feedN=30}LY.fk='lyv:'+v;lyRender()};r.append(b)});nav.append(r);d.append(nav);
 const fin=()=>{const k=LY.fk;LY.fk=null;if(k){const b=d.querySelector('[data-k="'+k+'"]');if(b)b.focus({preventScroll:true})}};
 if(LY.loading){d.append(note('Loading the Lyrica library...'));return}
-if(!LY.loaded){d.append(note(LY.err?'Could not reach the music library. Check the Lyrica sources in Settings, under Connected services.':'Open this tab to load the library.'));return}
 const f=S.filter,ft=t=>!f||(t.title+' '+t.artist+' '+t.coll).toLowerCase().includes(f),grid=(items,fn)=>{const g=document.createElement('div');g.className='grid';items.forEach(i=>g.append(fn(i)));return g},h2=(t,n)=>Object.assign(document.createElement('h2'),{innerHTML:esc(t)+(n!=null?'<small>'+n+' songs</small>':'')});
-if(LY.detail){const c=(LY.detail.kind==='albums'?LY.albums:LY.playlists)[LY.detail.name];if(!c){LY.detail=null;lyRender();return}
-const bk=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Back to '+(LY.detail.kind==='albums'?'Albums':'Playlists')});bk.onclick=()=>{LY.view=LY.detail.kind;LY.detail=null;lyRender()};d.append(bk);
+const mineView=LY.view==='playlists'||(LY.detail&&LY.detail.kind==='mine');
+if(!LY.loaded&&!mineView&&!(LY.view==='liked')){d.append(note(LY.err?'Could not reach the music library. Check the Lyrica sources in Settings, under Connected services.':'Open this tab to load the library.'));return}
+if(LY.detail){const D=LY.detail;let c=null,own=null;if(D.kind==='mine'){own=LY.mine.find(x=>x.id===D.id);if(own)c={name:own.name,cover:(own.tracks[0]||{}).cover||'',tracks:own.tracks}}else c=(D.kind==='albums'?LY.albums:LY.playlists)[D.name];
+if(!c){LY.detail=null;lyRender();return}
+const bk=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Back to '+(D.kind==='albums'?'Albums':'Playlists')});bk.onclick=()=>{LY.view=D.kind==='albums'?'albums':'playlists';LY.detail=null;lyRender()};d.append(bk);
 const hd=document.createElement('div');hd.className='lyhead';const tx=document.createElement('div');tx.append(Object.assign(document.createElement('h2'),{textContent:c.name,style:'margin:0;font-size:2.2rem'}),Object.assign(document.createElement('p'),{className:'note',textContent:c.tracks.length+' songs'}));
-const pb=Object.assign(document.createElement('button'),{className:'btn',textContent:'Play'}),sb=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Shuffle'});pb.onclick=()=>{LY.shuf=false;lyPlay(c.tracks,0)};sb.onclick=()=>{LY.shuf=true;lyPlay(c.tracks,Math.floor(Math.random()*c.tracks.length))};
-const ba=document.createElement('div');ba.style.cssText='display:flex;gap:.6rem;margin-top:1rem';ba.append(pb,sb);tx.append(ba);hd.append(lyArt(c.cover,c.name),tx);d.append(hd);
-c.tracks.filter(ft).forEach((t,i)=>{const b=document.createElement('button');b.className='lyrow'+(lyCur()&&lyCur().id===t.id?' on':'');const n=document.createElement('span');n.className='n';n.textContent=i+1;const w=document.createElement('span');w.className='t';w.innerHTML='<b>'+esc(t.title)+'</b><small>'+esc(t.artist||c.name)+'</small>';b.append(n,lyArt(t.cover||c.cover,c.name),w);b.onclick=()=>lyPlay(c.tracks,c.tracks.indexOf(t));d.append(b)});fin();return}
-if(LY.view==='home'){const secs=[['Nitrogen Music',LY.nitro],['Songs',LY.songs],...Object.values(LY.genres).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.name,c.tracks])];let any=false;
-secs.forEach(([name,list])=>{const L=list.filter(ft);if(!L.length)return;any=true;d.append(h2(name,L.length));const open=LY.open[name];d.append(grid(open?L:L.slice(0,10),t=>lyCard(t,L)));
-if(L.length>10){const b=Object.assign(document.createElement('button'),{className:'btn g',textContent:open?'Show fewer':'Show all '+L.length});b.dataset.k='lyo:'+name;b.onclick=()=>{LY.open[name]=!open;LY.fk=b.dataset.k;lyRender()};d.append(b)}});
-if(!any)d.append(note(f?'No songs match your search.':'No songs were found in the Lyrica sources.'))}
-else if(LY.view==='explore'){const L=shuffle(LY.all.filter(ft),LY.seed).slice(0,24);d.append(h2('Fresh finds'));if(L.length){d.append(grid(L,t=>lyCard(t,L)));const b=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Shuffle again'});b.dataset.k='lyx';b.onclick=()=>{LY.seed=Math.random()*2**31|0;LY.fk='lyx';lyRender()};d.append(b)}else d.append(note('Nothing to explore yet.'))}
-else if(LY.view==='songs'){const L=[...LY.songs].filter(ft).sort((a,b)=>a.title.localeCompare(b.title));d.append(h2('Songs',L.length));d.append(L.length?grid(L,t=>lyCard(t,L)):note(f?'No songs match your search.':'No songs were found in the Songs folders.'))}
-else if(LY.view==='albums'||LY.view==='playlists'){const map=LY.view==='albums'?LY.albums:LY.playlists,L=Object.values(map).filter(c=>!f||c.name.toLowerCase().includes(f)).sort((a,b)=>a.name.localeCompare(b.name));d.append(h2(LY.view==='albums'?'Albums':'Playlists'));d.append(L.length?grid(L,c=>lyColl(c,LY.view)):note(LY.view==='albums'?'No albums found.':'No playlists found.'))}
+const pb=Object.assign(document.createElement('button'),{className:'btn',textContent:'Play'}),sb=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Shuffle'});pb.onclick=()=>{if(!c.tracks.length)return;LY.shuf=false;lyPlay(c.tracks,0)};sb.onclick=()=>{if(!c.tracks.length)return;LY.shuf=true;lyPlay(c.tracks,Math.floor(Math.random()*c.tracks.length))};
+const ba=document.createElement('div');ba.style.cssText='display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap;align-items:center';ba.append(pb,sb);
+if(own){const rn=Object.assign(document.createElement('input'),{value:own.name,placeholder:'Playlist name',style:'max-width:14rem'}),rb=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Rename'}),db=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Delete'});
+rb.onclick=()=>{const v=rn.value.trim();if(v){own.name=v;savePl();lyRender()}};db.onclick=()=>{if(db.dataset.sure){LY.mine=LY.mine.filter(x=>x.id!==own.id);savePl();LY.view='playlists';LY.detail=null;lyRender()}else{db.dataset.sure=1;db.textContent='Tap again to delete'}};ba.append(rn,rb,db)}
+tx.append(ba);hd.append(lyArt(c.cover,c.name),tx);d.append(hd);
+if(!c.tracks.length)d.append(note(own?'This playlist is empty. Use the + button next to any song to add it here.':'No songs here.'));
+c.tracks.forEach((t,i)=>{if(ft(t))d.append(lyRow(t,c.tracks,i,{n:i+1,cover:c.cover,remove:own?()=>{own.tracks.splice(i,1);savePl();lyRender()}:null}))});fin();return}
+if(LY.view==='home'){const liked=LY.all.filter(t=>LY.likes.liked.includes(t.id)).filter(ft);
+const hh=document.createElement('div');hh.className='lyhh';hh.append(h2('Liked tracks',liked.length));
+if(liked.length){const sl=document.createElement('div');sl.className='lyslider';liked.forEach(t=>sl.append(lyCard(t,liked)));const mk=(dir,lbl)=>{const b=document.createElement('button');b.className='ib';b.setAttribute('aria-label',lbl);b.innerHTML=ic(dir<0?'prev':'next');b.onclick=()=>sl.scrollBy({left:dir*sl.clientWidth*.8,behavior:'smooth'});return b};hh.append(mk(-1,'Scroll liked tracks left'),mk(1,'Scroll liked tracks right'));d.append(hh,sl)}
+else d.append(hh,note(LY.loaded?'No liked tracks yet. Tap the heart on a song that is playing and it lands here.':'Your liked tracks will show here once the library loads.'));
+d.append(h2('Your feed'));
+if(!LY.loaded){d.append(note(LY.err?'Could not reach the music library. Check the Lyrica sources in Settings, under Connected services.':'Open this tab to load the library.'));fin();return}
+const feed=shuffle([...LY.all.filter(ft).map(t=>({t})),...Object.values(LY.albums).filter(c=>!f||c.name.toLowerCase().includes(f)).map(c=>({c}))],LY.seed),FT=feed.filter(x=>x.t).map(x=>x.t),shown=feed.slice(0,LY.feedN);
+if(!feed.length)d.append(note(f?'Nothing matches your search.':'Nothing in the feed yet. Check the Lyrica sources in Settings.'));
+const fd=document.createElement('div');fd.className='lyfeed';
+shown.forEach(x=>{if(x.t){fd.append(lyRow(x.t,FT,FT.indexOf(x.t)))}else{const c=x.c,r=document.createElement('div');r.className='lyrow';const b=document.createElement('button');b.className='lymain';b.append(lyArt(c.cover,c.name));const w=document.createElement('span');w.className='t';w.innerHTML='<b>'+esc(c.name)+'</b><small>Album \u00B7 '+c.tracks.length+' songs</small>';b.append(w);b.onclick=()=>{LY.view='albums';LY.detail={kind:'albums',name:c.name};lyRender();$('.stage').scrollTop=0};r.append(b);
+const pl=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Play album'});pl.onclick=()=>{LY.shuf=false;lyPlay(c.tracks,0)};r.append(pl);fd.append(r)}});d.append(fd);
+if(feed.length>shown.length){const m=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Load more'});m.dataset.k='lymore';m.onclick=()=>{LY.feedN+=30;LY.fk='lymore';lyRender()};d.append(m);
+if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();LY.feedN+=30;lyRender()}},{rootMargin:'400px'});io.observe(m)}}}
+else if(LY.view==='songs'){let L=[...LY.all].filter(ft);const gk=Object.keys(LY.genres).sort();
+if(gk.length){const gd=document.createElement('div');gd.className='rctl';const gr=document.createElement('div');gr.className='rrow';gr.innerHTML='<b>Genre</b>';[['all','All'],...gk.map(x=>[x,x])].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k='lyg:'+v;b.setAttribute('aria-pressed',(LY.genre||'all')===v);b.onclick=()=>{LY.genre=v;LY.fk='lyg:'+v;lyRender()};gr.append(b)});gd.append(gr);d.append(gd);if(LY.genre&&LY.genre!=='all'&&LY.genres[LY.genre])L=L.filter(t=>t.coll===LY.genre)}
+L.sort((a,b)=>a.title.localeCompare(b.title));d.append(h2('Songs',L.length));d.append(L.length?grid(L,t=>lyCard(t,L)):note(f?'No songs match your search.':'No songs were found yet.'))}
+else if(LY.view==='albums'){const L=Object.values(LY.albums).filter(c=>!f||c.name.toLowerCase().includes(f)).sort((a,b)=>a.name.localeCompare(b.name));d.append(h2('Albums'));d.append(L.length?grid(L,c=>lyColl(c,'albums')):note('No albums found yet.'))}
+else if(LY.view==='playlists'){d.append(h2('Your playlists'));const fm=document.createElement('div');fm.className='f';const inp=Object.assign(document.createElement('input'),{placeholder:'New playlist name',style:'flex:1;max-width:22rem'}),cb=Object.assign(document.createElement('button'),{className:'btn',textContent:'Create playlist'});
+cb.onclick=()=>{const p=lyNewPl(inp.value);if(!p){toast('Give the playlist a name.',1);return}LY.detail={kind:'mine',id:p.id};lyRender()};fm.append(inp,cb);d.append(fm);
+const mine=LY.mine.filter(p=>!f||p.name.toLowerCase().includes(f)).map(p=>({id:p.id,name:p.name,cover:(p.tracks[0]||{}).cover||'',tracks:p.tracks}));
+d.append(mine.length?grid(mine,c=>lyColl(c,'mine')):note('You have no playlists yet. Create one above, then use the + button next to any song.'));
+const pv=Object.values(LY.playlists).filter(c=>!f||c.name.toLowerCase().includes(f)).sort((a,b)=>a.name.localeCompare(b.name));if(pv.length){d.append(h2('Provider playlists'));d.append(grid(pv,c=>lyColl(c,'playlists')))}}
 else{const L=LY.all.filter(t=>LY.likes.liked.includes(t.id)).filter(ft);d.append(h2('Liked songs',L.length));d.append(L.length?grid(L,t=>lyCard(t,L)):note('No liked songs yet. Tap the heart on a song that is playing.'))}
 fin()}
+/* add to playlist */
+function lyAdd(t){if(!t)return;LY.addT=t;lyPm();$('#lypm').showModal()}
+function lyPm(){const t=LY.addT,box=$('#lypl');box.replaceChildren();if(!LY.mine.length)box.append(Object.assign(document.createElement('p'),{className:'note',textContent:'You have no playlists yet. Name one below.'}));
+LY.mine.forEach(p=>{const has=p.tracks.some(x=>x.id===t.id),b=document.createElement('button');b.className='btn g';b.style.cssText='width:100%;justify-content:space-between;margin:.3rem 0';b.innerHTML='<span>'+esc(p.name)+'</span><small>'+(has?'Added. Tap to remove':p.tracks.length+' songs')+'</small>';
+b.onclick=()=>{if(has)p.tracks=p.tracks.filter(x=>x.id!==t.id);else p.tracks.push(snap(t));savePl();lyPm();if(S.tab==='lyrica')lyRender()};box.append(b)})}
+$('#lypc').onclick=()=>{const p=lyNewPl($('#lypn').value);if(!p){toast('Give the playlist a name.',1);return}$('#lypn').value='';p.tracks.push(snap(LY.addT));savePl();lyPm();if(S.tab==='lyrica')lyRender();toast('Added to '+p.name)};
+$('#lypx').onclick=()=>$('#lypm').close();
 /* playback */
 function lyPause(){try{au().pause()}catch{}}
 function lyPlay(list,i){if(!list[i])return;lyPause();LY.q=[...list];LY.qi=i;if(LY.shuf)lyShufQ();lyLoadTrack()}
@@ -779,12 +862,12 @@ function lyIcons(){const a=au(),pl=!a.paused&&!a.ended,t=lyCur(),liked=t&&LY.lik
 ['#lyrep','#lynrep'].forEach(x=>{$(x).innerHTML=ic('repeat')+(LY.rep===2?'<small style="position:absolute;font-size:.6rem;font-weight:800">1</small>':'');$(x).classList.toggle('on',LY.rep>0);$(x).style.position='relative'});
 $('#lynshuf').innerHTML=ic('shuffle');$('#lynshuf').classList.toggle('on',LY.shuf);
 ['#lylike','#lynlike'].forEach(x=>{$(x).innerHTML=ic('heart').replace('fill="none"',liked?'fill="currentColor"':'fill="none"');$(x).classList.toggle('on',!!liked)});
-$('#lyclose').innerHTML=$('#lyncl').innerHTML=ic('x');
+$('#lyclose').innerHTML=$('#lyncl').innerHTML=ic('x');$('#lyadd').innerHTML=$('#lynadd').innerHTML=ic('plus');
 if('mediaSession'in navigator)try{navigator.mediaSession.playbackState=pl?'playing':'paused'}catch{}}
 function lyLike(){const t=lyCur();if(!t)return;const L=LY.likes.liked,i=L.indexOf(t.id);if(i>=0)L.splice(i,1);else L.push(t.id);LS.s('lyl',LY.likes);lyIcons();if(S.tab==='lyrica'&&LY.view==='liked')lyRender()}
 function lyStop(){lyPause();const a=au();a.removeAttribute('src');a.load();LY.q=[];LY.qi=-1;$('#lyp').hidden=true;$('#lyn').hidden=true;document.body.classList.remove('lyp')}
 function lyClose(){$('#lyn').hidden=true;document.body.style.overflow=''}
-function lyOpenNow(){if(!lyCur())return;$('#lyn').hidden=false;document.body.style.overflow='hidden';const b=$('#lynplay');if(b)b.focus({preventScroll:true})}
+function lyOpenNow(){if(!lyCur())return;$('#lyn').hidden=false;lyVizApply();document.body.style.overflow='hidden';const b=$('#lynplay');if(b)b.focus({preventScroll:true})}
 /* lyrics and embedded tags */
 function lyParseLrc(t){const cues=[];t.replace(/\r/g,'').split('\n').forEach(l=>{const m=[...l.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];if(!m.length)return;const x=l.replace(/\[[^\]]*\]/g,'').trim();m.forEach(y=>cues.push({t:+y[1]*60+ +y[2],l:x}))});return cues.length>1?cues.sort((a,b)=>a.t-b.t):null}
 function lyShowLyrics(text){const el=$('#lylrc');el.replaceChildren();LY.cues=null;LY.ci=-1;if(!text){el.append(Object.assign(document.createElement('p'),{textContent:'No lyrics for this song yet.'}));return}
@@ -797,20 +880,39 @@ if(lyCur()===t){lyShow(t);if(!t.lyr&&t.embLyr)lyShowLyrics(t.embLyr)}},onError:(
 if(window.jsmediatags)run();else{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js';e.onload=run;document.head.append(e)}}
 /* wiring */
 {const a=au();a.volume=LS.g('lyvol',1);$('#lyvol').value=a.volume;$('#lyvol').oninput=e=>{a.volume=+e.target.value;LS.s('lyvol',a.volume)};
-$('#lyplay').onclick=$('#lynplay').onclick=lyToggle;$('#lyprev').onclick=$('#lynprev').onclick=lyPrev;$('#lynext').onclick=$('#lynnext').onclick=lyNext;$('#lylike').onclick=$('#lynlike').onclick=lyLike;
+$('#lyplay').onclick=$('#lynplay').onclick=lyToggle;$('#lyprev').onclick=$('#lynprev').onclick=lyPrev;$('#lynext').onclick=$('#lynnext').onclick=lyNext;$('#lylike').onclick=$('#lynlike').onclick=lyLike;$('#lyadd').onclick=$('#lynadd').onclick=()=>lyAdd(lyCur());
 $('#lyrep').onclick=$('#lynrep').onclick=()=>{LY.rep=(LY.rep+1)%3;lyIcons()};$('#lynshuf').onclick=()=>{LY.shuf=!LY.shuf;if(LY.shuf&&LY.q.length)lyShufQ();lyIcons()};
 $('#lyinfo').onclick=lyOpenNow;$('#lyncl').onclick=lyClose;$('#lyclose').onclick=lyStop;
 const seek=(el,e)=>{const r=el.getBoundingClientRect();if(a.duration)a.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*a.duration};$('#lyseek').onclick=e=>seek($('#lyseek'),e);$('#lynseek').onclick=e=>seek($('#lynseek'),e);
-a.onplay=a.onpause=lyIcons;a.onended=()=>{if(LY.rep===2){a.currentTime=0;a.play().catch(()=>{})}else{lyNext();lyIcons()}};
+a.onplay=()=>{lyIcons();if(ctxA&&ctxA.state==='suspended')ctxA.resume();lyVizStart()};a.onpause=lyIcons;a.onended=()=>{if(LY.rep===2){a.currentTime=0;a.play().catch(()=>{})}else{lyNext();lyIcons()}};
 a.ontimeupdate=()=>{const p=a.duration?a.currentTime/a.duration*100:0;$('#lyfill').style.width=$('#lynfill').style.width=p+'%';const c=fmt(a.currentTime),d=fmt(a.duration);$('#lytime').textContent=c+' / '+d;$('#lyncur').textContent=c;$('#lyndur').textContent=d;
 if(LY.cues&&!$('#lyn').hidden){let i=-1;for(let k=0;k<LY.cues.length;k++){if(LY.cues[k].t<=a.currentTime)i=k;else break}if(i!==LY.ci){LY.ci=i;const ps=$('#lylrc').children;[...ps].forEach((x,k)=>x.classList.toggle('on',k===i));if(ps[i])ps[i].scrollIntoView({block:'center',behavior:'smooth'})}}};
 if('mediaSession'in navigator)for(const[k,fn]of[['play',()=>a.play()],['pause',()=>a.pause()],['previoustrack',lyPrev],['nexttrack',lyNext]])try{navigator.mediaSession.setActionHandler(k,fn)}catch{}}
+/* advanced: visual switcher, debugging, legacy providers */
+LY.vmode=LS.g('lyvmode','cover');let ctxA=null,anA=null,fbA=null,lyVr=0;
+function lyCors(){const a=au(),want=S.lyviz?'anonymous':null;if((a.crossOrigin||null)===want)return;const src=a.getAttribute('src');if(!src){a.crossOrigin=want;return}
+const t=a.currentTime,pl=!a.paused;a.crossOrigin=want;a.src=src;a.addEventListener('loadedmetadata',()=>{a.currentTime=t||0},{once:true});if(pl)a.play().catch(()=>{})}
+function lyVizSetup(){if(anA)return true;try{ctxA=new(window.AudioContext||window.webkitAudioContext)();const src=ctxA.createMediaElementSource(au());anA=ctxA.createAnalyser();anA.fftSize=256;anA.smoothingTimeConstant=.82;src.connect(anA);anA.connect(ctxA.destination);fbA=new Uint8Array(anA.frequencyBinCount);return true}catch{return false}}
+function lyVizDraw(){const c=$('#lyviz');if(c.hidden||$('#lyn').hidden||!anA){lyVr=0;return}lyVr=requestAnimationFrame(lyVizDraw);
+const w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);anA.getByteFrequencyData(fbA);const n=40,bw=w/n,g=x.createLinearGradient(0,h,0,0);g.addColorStop(0,'#3e91ff');g.addColorStop(1,'#b388ff');x.fillStyle=g;
+for(let i=0;i<n;i++){const v=fbA[Math.floor(i*fbA.length*.8/n)]/255,bh=Math.max(6,v*h*.92),bx=i*bw+bw*.15;x.beginPath();if(x.roundRect)x.roundRect(bx,h-bh,bw*.7,bh,bw*.3);else x.rect(bx,h-bh,bw*.7,bh);x.fill()}}
+function lyVizStart(){if(!lyVr&&anA&&LY.vmode==='viz'&&S.lyviz)lyVr=requestAnimationFrame(lyVizDraw)}
+function lyVizApply(){const on=!!S.lyviz,v=on&&LY.vmode==='viz';$('#lyvs').hidden=!on;$('#lyviz').hidden=!v;$('#lynart').hidden=v;$('#lyvc').setAttribute('aria-pressed',!v);$('#lyvv').setAttribute('aria-pressed',v);
+if(v){lyCors();if(!lyVizSetup())toast('The visualizer is not available in this browser.',1);else{if(ctxA.state==='suspended')ctxA.resume();lyVizStart()}}}
+$('#lyvc').onclick=()=>{LY.vmode='cover';LS.s('lyvmode','cover');lyVizApply()};$('#lyvv').onclick=()=>{LY.vmode='viz';LS.s('lyvmode','viz');lyVizApply()};
+$('#xvz').checked=S.lyviz;$('#xvz').onchange=e=>{S.lyviz=e.target.checked;LS.s('lyvizsw',S.lyviz);lyCors();lyVizApply();toast(S.lyviz?'Visual Switcher is on. Find it in Now Playing.':'Visual Switcher is off.')};
+function launchBlank(){const w=window.open('about:blank','_blank');if(!w){toast('Your browser blocked the new tab. Allow pop-ups for Cinema and try again.',1);return}w.document.open();w.document.write(SRC_HTML);w.document.close();toast('Cinema opened in an about:blank tab.')}
+$('#xdb').checked=S.debug;$('#dbrow').hidden=!S.debug;$('#xdb').onchange=e=>{S.debug=e.target.checked;LS.s('debug',S.debug);$('#dbrow').hidden=!S.debug;if(S.debug)launchBlank()};$('#dbgo').onclick=launchBlank;
+if(location.href==='about:blank')document.body.classList.add('dbg');
+$('#xlg').checked=S.lylegacy;$('#xlg').onchange=e=>{S.lylegacy=e.target.checked;LS.s('lylegacy',S.lylegacy);LY.loaded=false;if(S.lyrica&&S.tab==='lyrica')lyEnsure(true);toast(S.lylegacy?'Legacy music providers are on.':'Legacy music providers are off.')};
+lyCors();lyVizApply();
 function applyLyrica(){const on=!!S.lyrica;$('#tlyrica').hidden=!on;$('#xly').checked=on;if(!on){lyStop();$('#lyrica').replaceChildren();if(S.tab==='lyrica')tab('home')}else if(S.tab==='lyrica')lyEnsure()}
 $('#xly').onchange=e=>{S.lyrica=e.target.checked;LS.s('lyrica',S.lyrica);applyLyrica();toast(S.lyrica?'Lyrica is on. Find it in the menu.':'Lyrica is off.')};
 $('#dlys').value=S.lysrc;$('#dlys').onchange=e=>{S.lysrc=e.target.value.trim()||LY_DEFAULT;LS.s('lysrc',S.lysrc);LY.loaded=false;if(S.lyrica&&S.tab==='lyrica')lyEnsure(true)};
 /* ---------- settings: credits page and legal documents ---------- */
-function sPage(p,t){$('#sMain').hidden=p!=='main';$('#sCred').hidden=p!=='cred';$('#sLegal').hidden=p!=='legal';$('#sh').textContent=p==='cred'?'Credits':p==='legal'?(t||'Legal'):'Settings'}
-$('#scr').onclick=()=>sPage('cred');$('#scb').onclick=()=>sPage('main');$('#slb').onclick=()=>sPage('main');$('#dset').addEventListener('close',()=>sPage('main'));
+function sPage(p,t){$('#sMain').hidden=p!=='main';$('#sCred').hidden=p!=='cred';$('#sLegal').hidden=p!=='legal';$('#sAdv').hidden=p!=='adv';$('#sh').textContent=p==='cred'?'Credits':p==='legal'?(t||'Legal'):p==='adv'?'Advanced Features':'Settings'}
+$('#scr').onclick=()=>sPage('cred');$('#scb').onclick=()=>sPage('main');$('#slb').onclick=()=>sPage('main');$('#sadv').onclick=()=>sPage('adv');$('#sab').onclick=()=>sPage('main');$('#dset').addEventListener('close',()=>sPage('main'));
 {const LEGAL=[['Terms of Service','TermsOfService.txt'],['Privacy Policy','PrivacyPolicy.txt'],['End User License Agreement','EndUserLicenseAgreement.txt'],['AB043 Waiver','AB043_Waiver.txt']],LB='https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/',cache={};
 LEGAL.forEach(([n,f])=>{const row=document.createElement('div');row.className='f';row.append(Object.assign(document.createElement('span'),{textContent:n}));
 const b=Object.assign(document.createElement('button'),{className:'btn g',textContent:'Open'});
