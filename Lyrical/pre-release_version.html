@@ -336,6 +336,23 @@ body.lyp .stage{padding-bottom:9rem}
 #lyn .lyseek.big{left:0;right:0;top:0}
 #eqpre{flex-wrap:wrap;overflow:visible}
 #eqpre button{padding:.5rem 1rem}
+/* collapsing One UI headers */
+.omini{position:sticky;top:0;z-index:6;height:3.6rem;margin:0 -1.1rem -3.6rem;padding:0 1.1rem;display:flex;align-items:center;gap:.6rem;background:rgba(11,11,13,var(--p,0));border-bottom:1px solid rgba(255,255,255,calc(var(--p,0)*.07))}
+.omini .ib{background:transparent;margin-left:-.5rem}
+#sh2{font-size:1.2rem;font-weight:700;opacity:var(--p,0)}
+.ohd{padding:3.8rem 0 .8rem}
+#sh{opacity:calc(1 - var(--p,0)*1.4)}
+#dset .spage{min-height:calc(100vh - 4.5rem)}
+#dset .spage:not([hidden]){display:flex;flex-direction:column}
+#dset .spage>*{flex:none}
+#dset .obar{margin-top:auto}
+.amini{position:sticky;top:0;z-index:12;height:3.4rem;margin-bottom:-3.4rem;display:flex;align-items:center;padding:0 3rem;pointer-events:none;background:rgba(0,0,0,var(--ap,0));border-bottom:1px solid rgba(255,255,255,calc(var(--ap,0)*.07))}
+.amini span{font-size:1.2rem;font-weight:700;opacity:var(--ap,0)}
+.hbar .brand{opacity:calc(1 - var(--ap,0)*1.4)}
+#dset .srow,#dset .f{min-height:4.4rem}
+#dset .srow:active{background:rgba(255,255,255,.1)}
+.ot small{color:#9d9da3}
+@media(max-width:760px){.amini{padding:0 1rem}}
 </style>
 </head>
 <body>
@@ -353,6 +370,7 @@ body.lyp .stage{padding-bottom:9rem}
   <button id="bset" aria-label="Settings"></button>
 </nav>
 <div class="stage">
+  <div class="amini"><span id="abt">Lyrica</span></div>
   <div class="hbar"><div class="brand">Lyrica</div><span class="sp"></span><input id="q" type="search" placeholder="Search songs, albums and playlists" aria-label="Search"></div>
   <section id="lyrica"></section>
   <footer class="credit">Lyrica is an open-source project of Nitrogen LLC</footer>
@@ -376,7 +394,7 @@ body.lyp .stage{padding-bottom:9rem}
 <dialog id="lypm"><h3>Add to playlist</h3><div id="lypl"></div><div class="f"><input id="lypn" placeholder="New playlist name"><button class="btn g" id="lypc">Create and add</button></div><div class="f"><button class="btn" id="lypx">Close</button></div></dialog>
 
 <dialog id="dset">
-  <div class="ohd"><button class="ib" id="sback" aria-label="Back" hidden></button><h3 id="sh">Settings</h3></div>
+  <div class="omini"><button class="ib" id="sback" aria-label="Back" hidden></button><span id="sh2">Settings</span></div><div class="ohd"><h3 id="sh">Settings</h3></div>
   <div class="spage" id="sMain">
     <div class="ocard">
       <button class="srow" data-sp="spS"><span class="oi" data-ic="cloud" style="--c:#3e91ff"></span><span class="ot"><b>Library sources</b><small>Where songs, albums and playlists come from</small></span><i></i></button>
@@ -795,10 +813,10 @@ if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener){snap().then(
 $('#xso').checked=S.stopOut;$('#xso').onchange=e=>{S.stopOut=e.target.checked;LS.s('stopout',S.stopOut);toast(S.stopOut?'Music will pause when the audio output changes.':'Stop on output change is off.')}}
 $('#dlys').value=S.lysrc;$('#dlys').onchange=e=>{S.lysrc=e.target.value.trim()||LY_DEFAULT;LS.s('lysrc',S.lysrc);LY.loaded=false;lyEnsure(true)};
 
-function lyNavSync(){const v=LY.detail?(LY.detail.kind==='albums'?'albums':'playlists'):LY.view;document.querySelectorAll('.rail .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));const T={home:'Lyrica',songs:'Songs',albums:'Albums',playlists:'Playlists',liked:'Liked songs'},bt=document.querySelector('.hbar .brand');if(bt)bt.textContent=T[v]||'Lyrica'}
+function lyNavSync(){const v=LY.detail?(LY.detail.kind==='albums'?'albums':'playlists'):LY.view;document.querySelectorAll('.rail .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));const T={home:'Lyrica',songs:'Songs',albums:'Albums',playlists:'Playlists',liked:'Liked songs'},bt=document.querySelector('.hbar .brand');if(bt)bt.textContent=T[v]||'Lyrica';const at=document.getElementById('abt');if(at)at.textContent=T[v]||'Lyrica'}
 /* settings subpages */
 let sCur='sMain',sCurT='Settings';const sStack=[];
-function sShow(id,t){document.querySelectorAll('#dset .spage').forEach(x=>{x.hidden=x.id!==id});sCur=id;sCurT=t||document.getElementById(id).dataset.t||'Settings';$('#sh').textContent=sCurT;$('#sback').hidden=id==='sMain';$('#dset').scrollTop=0;if(id==='spMeta')lyMetaRefresh()}
+function sShow(id,t){document.querySelectorAll('#dset .spage').forEach(x=>{x.hidden=x.id!==id});sCur=id;sCurT=t||document.getElementById(id).dataset.t||'Settings';$('#sh').textContent=$('#sh2').textContent=sCurT;$('#sback').hidden=id==='sMain';$('#dset').scrollTop=0;if(id==='spMeta')lyMetaRefresh()}
 function sGo(id,t){sStack.push([sCur,sCurT]);sShow(id,t)}
 function sBack(){const p=sStack.pop();if(p)sShow(p[0],p[1]);else sShow('sMain','Settings')}
 $('#sback').innerHTML=ic('back');$('#sback').onclick=sBack;
@@ -828,6 +846,11 @@ els.forEach(x=>{if(x===a)return;const q=x.getBoundingClientRect(),dx=q.left+q.wi
 if(dir==='r'){if(dx<=4)return;m=dx;c=Math.abs(dy)}else if(dir==='l'){if(dx>=-4)return;m=-dx;c=Math.abs(dy)}else if(dir==='d'){if(dy<=4)return;m=dy;c=Math.abs(dx)}else{if(dy>=-4)return;m=-dy;c=Math.abs(dx)}
 const sc=m+c*2.5;if(sc<bs){bs=sc;best=x}});
 if(best){best.focus({preventScroll:true});if(!best.closest('.rail,#lyp,#lyn'))best.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}});
+{const d=$('#dset'),st=$('.stage'),cl=x=>Math.max(0,Math.min(1,x));
+const up=()=>{const H=d.querySelector('.ohd').offsetHeight||150;d.style.setProperty('--p',cl((d.scrollTop-H*.4)/(H*.3)))};
+d.addEventListener('scroll',up,{passive:true});d.addEventListener('close',up);
+new MutationObserver(up).observe(d,{attributes:true,subtree:true,attributeFilter:['hidden']});
+const ua=()=>st.style.setProperty('--ap',cl((st.scrollTop-50)/50));st.addEventListener('scroll',ua,{passive:true});ua();up()}
 lyEnsure();
 </script>
 </body>
