@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="Nitrogen LLC">
+<meta name="author" content="Nitrogen LLC"><meta name="theme-color" content="#000000">
 <title>Lyrica</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -268,6 +268,70 @@ body.dbg .brand::after{content:"DEBUG";margin-left:.6rem;font-size:.7rem;padding
 #dset .legal{background:#121316}
 #dset .cred p{margin:.7rem 0}
 @media(max-width:760px){#dset{width:100vw;border-radius:0}}
+/* ===== One UI style: whole app ===== */
+:root{--bg:#000;--panel:#1c1d21;--blue:#3e91ff}
+body{font-family:'SamsungOne','Samsung Sans','Figtree',system-ui,sans-serif}
+.rail{background:#000;padding:1.4rem .8rem}
+.rail:hover,.rail:focus-within{background:#121214;backdrop-filter:none}
+.rail button{border-radius:1.6rem}
+.rail button:hover,.rail button:focus{background:rgba(255,255,255,.08);color:#fff}
+.rail .tabs button[aria-selected=true]{background:rgba(62,145,255,.22);color:#fff}
+.hbar{position:relative;flex-wrap:wrap;gap:1rem;padding:3rem 3rem 0}
+.hbar .sp{display:none}
+.hbar .brand{display:block;width:100%;font-size:2.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;padding-top:1rem}
+.rbrand{display:none}
+#q{flex:1 1 100%;width:100%;max-width:none;height:3.2rem;background:#1c1d21 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5'/%3E%3C/svg%3E") no-repeat 1.1rem center/1.2rem;padding:0 1.4rem 0 3.2rem;border-radius:2rem}
+#q:focus{width:100%;background-color:#26272c;color:#fff}
+#lyrica{padding:.6rem 3rem 8rem}
+.credit{text-align:center;padding:0 1rem 7rem}
+h2{font-size:1.35rem;font-weight:700;margin:1.6rem 0 .3rem}
+.btn{background:#3e91ff;color:#fff;padding:.7rem 1.6rem}
+.btn.g{background:#26272c;color:#fff}
+.btn:hover,.btn:focus{box-shadow:none;filter:brightness(1.15)}
+:focus-visible,.lc:focus .lyart{outline:0}
+.btn:focus-visible,.ib:focus-visible,.lymain:focus-visible,.chips button:focus-visible{box-shadow:0 0 0 .18rem #3e91ff}
+.lc .lyart{border-radius:1.6rem}
+.lc:hover .lyart,.lc:focus .lyart{transform:scale(1.03);box-shadow:0 0 0 .16rem #3e91ff,0 1rem 2rem rgba(0,0,0,.5)}
+.lc:active .lyart{transform:scale(.97)}
+.empty{background:#1c1d21;border-radius:1.7rem}
+.lyfa{background:#1c1d21;border:0;border-radius:2.2rem;padding:1.3rem}
+.lyfa .lyart{border-radius:1.6rem}
+.lyhead .lyart{border-radius:2rem}
+.lyrow .lyart,.lyrow:hover{border-radius:.9rem}
+.lymain{border-radius:1.4rem}
+.rrow button,.lyvs button{background:#26272c}
+.rrow button[aria-pressed=true],.lyvs button[aria-pressed=true]{background:#3e91ff;color:#fff}
+.stage .f input{background:#1c1d21;border:0;border-radius:2rem;padding:.7rem 1.3rem}
+.stage .f{border-top:0}
+#lyp{left:6.5rem;right:1rem;bottom:1rem;border:0;border-radius:2rem;background:rgba(28,29,33,.96);padding:1.4rem 1.2rem .8rem;box-shadow:0 .6rem 2rem rgba(0,0,0,.6)}
+.lyseek{left:1.6rem;right:1.6rem;top:.55rem;height:.3rem;border-radius:1rem}
+.lyseek b{border-radius:1rem}
+.lyart{border-radius:.9rem}
+body.lyp .stage{padding-bottom:6.5rem}
+#lyn .lyartbig{border-radius:2.4rem;box-shadow:0 1.5rem 3rem rgba(0,0,0,.5)}
+#lynplay{width:4.4rem;height:4.4rem}
+.lyseek.big{height:.45rem}
+.lyvs{background:rgba(255,255,255,.1);padding:.25rem;border-radius:2rem;width:fit-content;margin:0 auto 1rem}
+.lyvs button{background:transparent;padding:.45rem 1.3rem}
+.lyr{font-size:1.9rem;font-weight:700;line-height:1.35}
+#lypm{background:#1c1d21;border-radius:2rem;padding:1.5rem}
+#lypm .f{border-top:0;padding:.6rem 0 0}
+#lypm input{background:#121316;border:0;border-radius:2rem;padding:.7rem 1.2rem;max-width:none;flex:1}
+#toast{background:#2b2c31;bottom:7rem}
+@media(max-width:760px){
+.hbar{padding:2rem 1rem 0}.hbar .brand{font-size:2.1rem}
+#lyrica{padding:.4rem 1rem 9rem}
+.rail{background:#0c0c0e;border-top:0;height:4.8rem}
+#bsrch{display:none}
+.rail button{border-radius:1rem}
+.rail .tabs button[aria-selected=true]{background:none;font-weight:700}
+.rail .tabs button svg{width:1.5rem;height:1.5rem;padding:.3rem 1rem;box-sizing:content-box;border-radius:1rem}
+.rail .tabs button[aria-selected=true] svg{background:rgba(62,145,255,.3)}
+#lyp{left:.6rem;right:.6rem;bottom:5.4rem;padding:1.3rem .9rem .6rem}
+body.lyp .stage{padding-bottom:9rem}
+#toast{bottom:11rem}
+#lypm{margin:auto auto .6rem}
+.lyr{font-size:1.45rem}}
 </style>
 </head>
 <body>
@@ -727,7 +791,7 @@ if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener){snap().then(
 $('#xso').checked=S.stopOut;$('#xso').onchange=e=>{S.stopOut=e.target.checked;LS.s('stopout',S.stopOut);toast(S.stopOut?'Music will pause when the audio output changes.':'Stop on output change is off.')}}
 $('#dlys').value=S.lysrc;$('#dlys').onchange=e=>{S.lysrc=e.target.value.trim()||LY_DEFAULT;LS.s('lysrc',S.lysrc);LY.loaded=false;lyEnsure(true)};
 
-function lyNavSync(){const v=LY.detail?(LY.detail.kind==='albums'?'albums':'playlists'):LY.view;document.querySelectorAll('.rail .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
+function lyNavSync(){const v=LY.detail?(LY.detail.kind==='albums'?'albums':'playlists'):LY.view;document.querySelectorAll('.rail .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));const T={home:'Lyrica',songs:'Songs',albums:'Albums',playlists:'Playlists',liked:'Liked songs'},bt=document.querySelector('.hbar .brand');if(bt)bt.textContent=T[v]||'Lyrica'}
 /* settings subpages */
 let sCur='sMain',sCurT='Settings';const sStack=[];
 function sShow(id,t){document.querySelectorAll('#dset .spage').forEach(x=>{x.hidden=x.id!==id});sCur=id;sCurT=t||document.getElementById(id).dataset.t||'Settings';$('#sh').textContent=sCurT;$('#sback').hidden=id==='sMain';$('#dset').scrollTop=0;if(id==='spMeta')lyMetaRefresh()}
