@@ -326,9 +326,14 @@ genres https://github.com/TruStoreOfficial/trickster.music/tree/main/localhost
 songs https://github.com/TruStoreOfficial/trickster.music.library/tree/main/Songs
 tracks https://github.com/NitrogenLLC/Dependency-System/tree/main/Lyrical/Music
 lyrics https://github.com/NitrogenLLC/Dependency-System/tree/main/Lyrical/Lyrics`;
+const LY_PREV='albums https://github.com/NitrogenLLC/InfiniteStudio/tree/main/Metadata_Files';
+const LY_PREV2=`mixed https://github.com/NitrogenLLC/InfiniteStudio/tree/main/Metadata_Files
+mixed https://github.com/NitrogenLLC/Dependency-System/tree/main/Advertisement%20Subsystem`;
 const LY_DEFAULT=`playlists https://github.com/NitrogenLLC/Compound/tree/main/Sol
 albums https://github.com/NitrogenLLC/Compounding/tree/main/Luna
-albums https://github.com/NitrogenLLC/Compounded/tree/main/Fade`;
+albums https://github.com/NitrogenLLC/Compounded/tree/main/Fade
+mixed https://github.com/NitrogenLLC/InfiniteStudio/tree/main/Metadata_Files
+mixed https://github.com/NitrogenLLC/Dependency-System/tree/main/Advertisement%20Subsystem`;
 const audioRe=/\.(mp3|m4a|m4b|wav|flac|ogg|oga|opus|aac|mp4|webm|weba|aif|aiff|mp2)$/i,imgRe=/\.(jpe?g|png|webp|gif)$/i,lrcRe=/\.(lrc|txt|md)$/i;
 const lyNm=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),natural=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
 const lyRaw=g=>p=>'https://raw.githubusercontent.com/'+g.o+'/'+g.r+'/'+g.ref+'/'+p.split('/').map(encodeURIComponent).join('/');
