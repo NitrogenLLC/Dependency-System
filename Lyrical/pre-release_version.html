@@ -453,7 +453,7 @@ body.glass .obar{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.35) 35%)}
     <div class="ocard">
       <div class="f"><span class="ot"><b>Stop Audio On Output Change (Beta)</b><small>Pause the music if headphones or another audio output are unplugged or disconnected.</small></span><label class="sw"><input type="checkbox" id="xso" aria-label="Stop Audio On Output Change (Beta)"><span></span></label></div>
       <div class="f"><span class="ot"><b>Smooth Lyric Transitions</b><small>Make the switch between lyric lines smoother and less jumpy.</small></span><label class="sw"><input type="checkbox" id="xsm" aria-label="Smooth Lyric Transitions"><span></span></label></div>
-      <div class="f"><span class="ot"><b>Rough Visualizer</b><small>Bars jump up with the sound and fall back quickly (about 0.2 to 0.5 seconds) instead of gliding down slowly.</small></span><label class="sw"><input type="checkbox" id="xrv" aria-label="Rough Visualizer"><span></span></label></div>
+      <div class="f"><span class="ot"><b>More Accurate Charting</b><small>Updates the visualizer bars about 1.5 to 2 times per second, so each step shows an exact reading instead of a blur.</small></span><label class="sw"><input type="checkbox" id="xrv" aria-label="More Accurate Charting"><span></span></label></div>
     </div>
     <div class="osec">Display</div>
     <div class="ocard">
@@ -806,7 +806,7 @@ const t=a.currentTime,pl=!a.paused;a.crossOrigin=want;a.src=src;a.addEventListen
 function lyVizSetup(){return lyGraph()}
 function lyVizDraw(){const c=$('#lyviz');if(c.hidden||$('#lyn').hidden||!anA){lyVr=0;return}lyVr=requestAnimationFrame(lyVizDraw);
 const w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
-const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);anA.getByteFrequencyData(fbA);if(S.rough){const n=performance.now(),dt=Math.min(.1,(n-(lyVizDraw.t||n))/1000),k=Math.exp(-dt/.18);lyVizDraw.t=n;if(!lyVizDraw.h||lyVizDraw.h.length!==fbA.length)lyVizDraw.h=new Float32Array(fbA.length);for(let i=0;i<fbA.length;i++){lyVizDraw.h[i]=Math.max(fbA[i],lyVizDraw.h[i]*k);fbA[i]=lyVizDraw.h[i]}}else lyVizDraw.t=0;const pal=LY.pal||['#3e91ff','#b388ff'],n=40,bw=w/n,g=x.createLinearGradient(0,h,0,0);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.globalAlpha=.14;x.fillStyle=pal[0];x.fillRect(0,0,w,h);x.globalAlpha=1;x.fillStyle=g;
+const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);anA.getByteFrequencyData(fbA);if(S.rough){const n=performance.now();if(!lyVizDraw.h||lyVizDraw.h.length!==fbA.length){lyVizDraw.h=new Uint8Array(fbA.length);lyVizDraw.t=0}if(n-lyVizDraw.t>=580){lyVizDraw.t=n;lyVizDraw.h.set(fbA)}else fbA.set(lyVizDraw.h)}else lyVizDraw.t=0;const pal=LY.pal||['#3e91ff','#b388ff'],n=40,bw=w/n,g=x.createLinearGradient(0,h,0,0);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.globalAlpha=.14;x.fillStyle=pal[0];x.fillRect(0,0,w,h);x.globalAlpha=1;x.fillStyle=g;
 for(let i=0;i<n;i++){const v=fbA[Math.floor(i*fbA.length*.8/n)]/255,bh=Math.max(6,v*h*.92),bx=i*bw+bw*.15;x.beginPath();if(x.roundRect)x.roundRect(bx,h-bh,bw*.7,bh,bw*.3);else x.rect(bx,h-bh,bw*.7,bh);x.fill()}}
 function lyVizStart(){if(!lyVr&&anA&&LY.vmode==='viz'&&S.lyviz)lyVr=requestAnimationFrame(lyVizDraw)}
 function lyVizApply(){const on=!!S.lyviz,v=on&&LY.vmode==='viz';$('#lyvs').hidden=!on;$('#lyviz').hidden=!v;$('#lynart').hidden=v;$('#lyvc').setAttribute('aria-pressed',!v);$('#lyvv').setAttribute('aria-pressed',v);
@@ -890,7 +890,7 @@ el.addEventListener('wheel',e=>{const d=-e.deltaY;if(!edge(d))return;on=1;set(Ma
 oStretch($('#dset'),$('#owrap'));oStretch($('.stage'),$('#lyrica'));
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.srow,.btn,.ib,.lymain,.rail button,.chips button,.rrow button,.lyvs button,.lyplay');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),k=Math.max(r.width,r.height)*2,x=document.createElement('span');x.className='rip';x.style.cssText='width:'+k+'px;height:'+k+'px;left:'+(e.clientX-r.left-k/2)+'px;top:'+(e.clientY-r.top-k/2)+'px';
 if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.append(x);setTimeout(()=>x.remove(),600)})}
-$('#xrv').checked=S.rough;$('#xrv').onchange=e=>{S.rough=e.target.checked;LS.s('rough',S.rough);if(anA)anA.smoothingTimeConstant=S.rough?0:.82;toast(S.rough?'Rough Visualizer is on.':'Rough Visualizer is off.')};
+$('#xrv').checked=S.rough;$('#xrv').onchange=e=>{S.rough=e.target.checked;LS.s('rough',S.rough);if(anA)anA.smoothingTimeConstant=S.rough?0:.82;toast(S.rough?'More Accurate Charting is on.':'More Accurate Charting is off.')};
 lyEnsure();
 </script>
 </body>
