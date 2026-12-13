@@ -218,10 +218,8 @@ body.dbg .brand::after{content:"DEBUG";margin-left:.6rem;font-size:.7rem;padding
 @media(max-width:760px){.lyr{max-height:45vh}}
 #lyrica{padding:3.4rem 3rem 7rem}
 @media(max-width:760px){#lyrica{padding:1rem 1rem 7rem}}
-.lyviz.st{aspect-ratio:16/10;touch-action:none;cursor:grab}
-.lyst{display:grid;gap:.5rem;margin-top:.8rem}
-.lyst label{display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:var(--mute)}
-.lyst input{flex:1}
+#eqpre{display:flex;gap:.5rem;flex-wrap:wrap;padding:.8rem 0}
+.eqv{min-width:3.8rem;text-align:right;color:var(--mute);font-weight:600;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -253,7 +251,7 @@ body.dbg .brand::after{content:"DEBUG";margin-left:.6rem;font-size:.7rem;padding
   <div class="lybg" id="lybg"></div>
   <button class="ib lyclosen" id="lyncl" aria-label="Close"></button>
   <div class="lynw">
-    <div><div class="lyvs" id="lyvs" hidden><button id="lyvc" aria-pressed="true">Cover</button><button id="lyvv" aria-pressed="false">Visualizer</button><button id="lyvt" aria-pressed="false">Stadium (Beta)</button></div><div class="lyart lyartbig" id="lynart"></div><canvas class="lyviz" id="lyviz" hidden></canvas><div class="lyst" id="lyst" hidden><label>Bass<input type="range" id="stb" min="0" max="15" step="1"></label><label>Space<input type="range" id="sts" min="0" max="1" step=".01"></label><label>Orbit<input type="range" id="sto" min="0" max="1" step=".01"></label></div><h2 id="lyntitle"></h2><p id="lynartist"></p>
+    <div><div class="lyvs" id="lyvs" hidden><button id="lyvc" aria-pressed="true">Cover</button><button id="lyvv" aria-pressed="false">Visualizer</button></div><div class="lyart lyartbig" id="lynart"></div><canvas class="lyviz" id="lyviz" hidden></canvas><h2 id="lyntitle"></h2><p id="lynartist"></p>
       <div class="lyseek big" id="lynseek"><b id="lynfill"></b><em class="hv"></em><span class="tip" hidden></span></div><div class="lynt"><span id="lyncur">0:00</span><span id="lyndur">0:00</span></div>
       <div class="lynctl"><button class="ib" id="lynadd" aria-label="Add to playlist"></button><button class="ib" id="lynshuf" aria-label="Shuffle"></button><button class="ib" id="lynprev" aria-label="Previous"></button><button class="lyplay" id="lynplay" aria-label="Play or pause"></button><button class="ib" id="lynnext" aria-label="Next"></button><button class="ib" id="lynrep" aria-label="Repeat"></button><button class="ib" id="lynlike" aria-label="Like"></button></div></div>
     <div class="lyr" id="lylrc"></div>
@@ -278,10 +276,20 @@ body.dbg .brand::after{content:"DEBUG";margin-left:.6rem;font-size:.7rem;padding
     <div class="f"><span>Debugging Mode<small class="sub">Run Lyrica in an about:blank tab.</small></span><label class="sw"><input type="checkbox" id="xdb" aria-label="Debugging Mode"><span></span></label></div>
     <div class="f" id="dbrow" hidden><span>Open Lyrica in about:blank now</span><button class="btn g" id="dbgo">Launch</button></div>
     <div class="f"><span>Visual Switcher<small class="sub">In Now Playing, switch between the cover image and an audio visualizer. On by default.</small></span><label class="sw"><input type="checkbox" id="xvz" aria-label="Visual Switcher"><span></span></label></div>
-    <div class="f"><span>Stadium (Beta)<small class="sub">3D surround audio with bass, space and orbit tweaks, plus a 360° animated scene built from the cover art. On by default.</small></span><label class="sw"><input type="checkbox" id="xst" aria-label="Stadium (Beta)"><span></span></label></div>
     <div class="f"><span>Show Song IDs<small class="sub">Show the [ID] in brackets that some song names end with. Off by default.</small></span><label class="sw"><input type="checkbox" id="xid" aria-label="Show Song IDs"><span></span></label></div>
     <div class="f"><span>Smooth Lyric Transitions<small class="sub">Make the switch between lyric lines smoother and less jumpy. On by default.</small></span><label class="sw"><input type="checkbox" id="xsm" aria-label="Smooth Lyric Transitions"><span></span></label></div>
+    <button class="srow" data-sp="spFx"><span>Sound Effects</span><i></i></button>
+    <div class="f"><span>Stop Audio On Output Change (Beta)<small class="sub">Pause the music if headphones or another audio output are unplugged or disconnected.</small></span><label class="sw"><input type="checkbox" id="xso" aria-label="Stop Audio On Output Change (Beta)"><span></span></label></div>
     <button class="srow" data-sp="spMeta"><span>Metadata check</span><i></i></button>
+  </div>
+  <div class="spage" id="spFx" data-t="Sound Effects" hidden>
+    <div class="f"><span>Equalizer<small class="sub">Shape the sound with 10 bands. Pick a preset or drag the sliders.</small></span><label class="sw"><input type="checkbox" id="eqon" aria-label="Equalizer"><span></span></label></div>
+    <div class="chips" id="eqpre"></div>
+    <div id="eqbands"></div>
+    <div class="f"><span>3D Surround Audio<small class="sub">Atmosphere Audio: widens the stereo image and places ambience around and behind you. Best with headphones.</small></span><label class="sw"><input type="checkbox" id="suron" aria-label="3D Surround Audio"><span></span></label></div>
+    <div class="f"><span>Width</span><input type="range" id="surw" min="0" max="1" step=".01" aria-label="Surround width"></div>
+    <div class="f"><span>Atmosphere</span><input type="range" id="sura" min="0" max="1" step=".01" aria-label="Atmosphere amount"></div>
+    <div class="f"><button class="btn g" id="fxreset">Reset sound effects</button></div>
   </div>
   <div class="spage" id="spMeta" data-t="Metadata check" hidden>
     <p class="note" id="mdsum" style="margin:.2rem 0 .8rem"></p>
@@ -338,7 +346,7 @@ const audioRe=/\.(mp3|m4a|m4b|wav|flac|ogg|oga|opus|aac|mp4|webm|weba|aif|aiff|m
 const lyNm=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),natural=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
 const lyRaw=g=>p=>'https://raw.githubusercontent.com/'+g.o+'/'+g.r+'/'+g.ref+'/'+p.split('/').map(encodeURIComponent).join('/');
 const LY={loaded:false,loading:false,err:0,genres:{},albums:{},playlists:{},songs:[],nitro:[],all:[],view:'home',detail:null,q:[],qi:-1,rep:0,shuf:false,likes:LS.g('lyl',{liked:[],disliked:[]}),cues:null,plain:'',seed:Math.random()*2**31|0,open:{}};
-S.lysrc=LS.g('lysrc',LY_DEFAULT);if(S.lysrc.trim()===LY_LEGACY.trim())S.lysrc=LY_DEFAULT;S.lysrc=S.lysrc.split('\n').filter(l=>!/Metadata_Files|Advertisement(%20|\s)Subsystem/i.test(l)).join('\n').trim()||LY_DEFAULT;LS.s('lysrc',S.lysrc);S.lyrica=true;S.showIds=LS.g('showids',false);S.lylegacy=LS.g('lylegacy',false);S.debug=LS.g('debug',false);S.lyviz=LS.g('lyvizsw',true);S.smooth=LS.g('lysmooth',true);S.stad=LS.g('stad',true);
+S.lysrc=LS.g('lysrc',LY_DEFAULT);if(S.lysrc.trim()===LY_LEGACY.trim())S.lysrc=LY_DEFAULT;S.lysrc=S.lysrc.split('\n').filter(l=>!/Metadata_Files|Advertisement(%20|\s)Subsystem/i.test(l)).join('\n').trim()||LY_DEFAULT;LS.s('lysrc',S.lysrc);S.lyrica=true;S.showIds=LS.g('showids',false);S.lylegacy=LS.g('lylegacy',false);S.debug=LS.g('debug',false);S.lyviz=LS.g('lyvizsw',true);S.smooth=LS.g('lysmooth',true);S.stopOut=LS.g('stopout',false);
 const au=()=>$('#lyaudio'),lyCur=()=>LY.q[LY.qi];
 const LYM=LS.g('lymeta',{});
 const dt=t=>{const x=String(t.title||'');return S.showIds?x:(x.replace(/\s*\[[\w-]{6,}\]/g,'').trim()||x)};LY.binds={};
@@ -592,50 +600,43 @@ a.ontimeupdate=()=>{const p=a.duration?a.currentTime/a.duration*100:0;$('#lyfill
 lyLine()};
 if('mediaSession'in navigator)for(const[k,fn]of[['play',()=>a.play()],['pause',()=>a.pause()],['previoustrack',lyPrev],['nexttrack',lyNext]])try{navigator.mediaSession.setActionHandler(k,fn)}catch{}}
 /* advanced: visual switcher, debugging, legacy providers */
-LY.vmode=LS.g('lyvmode','cover');let ctxA=null,anA=null,fbA=null,lyVr=0,srcA=null,stN=null,stIv=0;
-function lyCors(){const a=au(),want=(S.lyviz||S.stad)?'anonymous':null;if((a.crossOrigin||null)===want)return;const src=a.getAttribute('src');if(!src){a.crossOrigin=want;return}
+LY.vmode=LS.g('lyvmode','cover');let ctxA=null,anA=null,fbA=null,lyVr=0,srcA=null,fxN=null,fxOn=null;
+const FXF=[31,62,125,250,500,1000,2000,4000,8000,16000];
+const FXP={'Flat':[0,0,0,0,0,0,0,0,0,0],'Bass Boost':[6,5,4,2,0,0,0,0,0,0],'Treble Boost':[0,0,0,0,0,1,2,4,5,6],'Vocal':[-2,-2,-1,1,3,4,3,1,0,-1],'Rock':[5,4,2,-1,-2,-1,2,4,5,5],'Electronic':[5,4,1,0,-2,2,1,2,4,5]};
+const FX=Object.assign({eqOn:false,eq:FXP.Flat.slice(),preset:'Flat',surOn:false,width:.6,atmo:.5},LS.g('fx',{}));
+const fxNeed=()=>FX.eqOn||FX.surOn;
+const setPos=(p,x,y,z)=>{if(p.positionX){p.positionX.value=x;p.positionY.value=y;p.positionZ.value=z}else p.setPosition(x,y,z)};
+function lyGraph(){if(anA)return true;try{const c=ctxA=new(window.AudioContext||window.webkitAudioContext)(),n={};srcA=c.createMediaElementSource(au());
+n.in=c.createGain();n.in.channelCount=2;n.in.channelCountMode='explicit';n.in.channelInterpretation='speakers';n.pre=c.createGain();
+n.f=FXF.map((f,i)=>{const b=c.createBiquadFilter();b.type=i===0?'lowshelf':i===9?'highshelf':'peaking';b.frequency.value=f;b.Q.value=1.1;b.gain.value=0;return b});
+srcA.connect(n.in);n.in.connect(n.pre);let p=n.pre;n.f.forEach(b=>{p.connect(b);p=b});n.out=p;
+anA=c.createAnalyser();anA.fftSize=256;anA.smoothingTimeConstant=.82;anA.connect(c.destination);fbA=new Uint8Array(anA.frequencyBinCount);
+/* 3D surround: mid/side widener + HRTF rear ambience + room reverb */
+n.sin=c.createGain();n.sin.channelCount=2;n.sin.channelCountMode='explicit';const sp=c.createChannelSplitter(2),mg=c.createGain(),sg=c.createGain(),g=(v)=>{const x=c.createGain();x.gain.value=v;return x};
+n.sin.connect(sp);const a1=g(.5),a2=g(.5),b1=g(.5),b2=g(-.5);sp.connect(a1,0);sp.connect(a2,1);a1.connect(mg);a2.connect(mg);sp.connect(b1,0);sp.connect(b2,1);b1.connect(sg);b2.connect(sg);
+n.swL=g(1);n.swR=g(-1);sg.connect(n.swL);sg.connect(n.swR);const sumL=g(1),sumR=g(1),mer=c.createChannelMerger(2);mg.connect(sumL);mg.connect(sumR);n.swL.connect(sumL);n.swR.connect(sumR);sumL.connect(mer,0,0);sumR.connect(mer,0,1);
+n.sout=g(1);mer.connect(n.sout);
+n.rg=g(1);n.rg.connect(n.sout);
+[[-2,.018,1],[2,.027,-1]].forEach(([x,dl,inv])=>{const d=c.createDelay(.1);d.delayTime.value=dl;const iv=g(inv),pn=c.createPanner();pn.panningModel='HRTF';pn.distanceModel='inverse';pn.refDistance=2;setPos(pn,x,0,2);sg.connect(iv);iv.connect(d);d.connect(pn);pn.connect(n.rg)});
+const cv=c.createConvolver(),len=c.sampleRate*1.8|0,ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+cv.buffer=ir;n.wg=g(0);mg.connect(cv);cv.connect(n.wg);n.wg.connect(n.sout);n.sout.connect(anA);
+fxN=n;fxOn=null;lyFxApply();return true}catch(e){return false}}
+function lyFxApply(){const n=fxN;if(!n)return;const t=ctxA.currentTime;n.f.forEach((b,i)=>b.gain.setTargetAtTime(FX.eqOn?FX.eq[i]:0,t,.02));
+const mx=FX.eqOn?Math.max(0,...FX.eq):0;n.pre.gain.setTargetAtTime(Math.pow(10,-mx*.7/20),t,.02);
+const w=1+FX.width*1.5;n.swL.gain.value=w;n.swR.gain.value=-w;n.rg.gain.value=FX.atmo*2.5;n.wg.gain.value=FX.atmo*.45;
+if(fxOn!==FX.surOn){fxOn=FX.surOn;try{n.out.disconnect()}catch{}n.out.connect(FX.surOn?n.sin:anA)}}
+function fxSync(){lyCors();if(fxNeed()){if(lyGraph()){if(ctxA.state==='suspended')ctxA.resume()}else toast('Sound effects are not available in this browser.',1)}lyFxApply();LS.s('fx',FX)}
+
+function lyCors(){const a=au(),want=(S.lyviz||fxNeed())?'anonymous':null;if((a.crossOrigin||null)===want)return;const src=a.getAttribute('src');if(!src){a.crossOrigin=want;return}
 const t=a.currentTime,pl=!a.paused;a.crossOrigin=want;a.src=src;a.addEventListener('loadedmetadata',()=>{a.currentTime=t||0},{once:true});if(pl)a.play().catch(()=>{})}
-function lyVizSetup(){if(anA)return true;try{ctxA=new(window.AudioContext||window.webkitAudioContext)();srcA=ctxA.createMediaElementSource(au());anA=ctxA.createAnalyser();anA.fftSize=256;anA.smoothingTimeConstant=.82;anA.connect(ctxA.destination);fbA=new Uint8Array(anA.frequencyBinCount);return true}catch{return false}}
+function lyVizSetup(){return lyGraph()}
 function lyVizDraw(){const c=$('#lyviz');if(c.hidden||$('#lyn').hidden||!anA){lyVr=0;return}lyVr=requestAnimationFrame(lyVizDraw);
 const w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
-const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);if(LY.vmode==='stad'){lyStadium(x,w,h);return}anA.getByteFrequencyData(fbA);const pal=LY.pal||['#3e91ff','#b388ff'],n=40,bw=w/n,g=x.createLinearGradient(0,h,0,0);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.globalAlpha=.14;x.fillStyle=pal[0];x.fillRect(0,0,w,h);x.globalAlpha=1;x.fillStyle=g;
+const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);anA.getByteFrequencyData(fbA);const pal=LY.pal||['#3e91ff','#b388ff'],n=40,bw=w/n,g=x.createLinearGradient(0,h,0,0);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.globalAlpha=.14;x.fillStyle=pal[0];x.fillRect(0,0,w,h);x.globalAlpha=1;x.fillStyle=g;
 for(let i=0;i<n;i++){const v=fbA[Math.floor(i*fbA.length*.8/n)]/255,bh=Math.max(6,v*h*.92),bx=i*bw+bw*.15;x.beginPath();if(x.roundRect)x.roundRect(bx,h-bh,bw*.7,bh,bw*.3);else x.rect(bx,h-bh,bw*.7,bh);x.fill()}}
-function lyVizStart(){if(!lyVr&&anA&&((LY.vmode==='viz'&&S.lyviz)||(LY.vmode==='stad'&&S.stad)))lyVr=requestAnimationFrame(lyVizDraw)}
-function lyVizApply(){if((LY.vmode==='viz'&&!S.lyviz)||(LY.vmode==='stad'&&!S.stad))LY.vmode='cover';const m=LY.vmode,on=S.lyviz||S.stad,v=m!=='cover';
-$('#lyvs').hidden=!on;$('#lyvv').hidden=!S.lyviz;$('#lyvt').hidden=!S.stad;$('#lyviz').hidden=!v;$('#lynart').hidden=v;$('#lyviz').classList.toggle('st',m==='stad');$('#lyst').hidden=m!=='stad';
-$('#lyvc').setAttribute('aria-pressed',m==='cover');$('#lyvv').setAttribute('aria-pressed',m==='viz');$('#lyvt').setAttribute('aria-pressed',m==='stad');
-if(v){lyCors();if(!lyVizSetup())toast('The visualizer is not available in this browser.',1);else{if(ctxA.state==='suspended')ctxA.resume();lyVizStart()}}lyStRoute()}
-/* ---- Stadium (Beta): 3D surround audio + 360 scene ---- */
-const ST={yaw:0,ang:0,t:0,key:null,pano:null,drag:0,lx:0,p:Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:.0006+Math.random()*.002,r:1+Math.random()*2.5,o:Math.random()*6.28})),set:Object.assign({bass:6,space:.35,orbit:.25},LS.g('lyst',{}))};
-function stNodes(){if(stN)return stN;const c=ctxA,n={};n.bass=c.createBiquadFilter();n.bass.type='lowshelf';n.bass.frequency.value=140;n.bass.gain.value=ST.set.bass;
-n.pan=c.createPanner();n.pan.panningModel='HRTF';n.pan.distanceModel='inverse';n.pan.refDistance=3;n.dry=c.createGain();n.conv=c.createConvolver();
-const len=c.sampleRate*2.4|0,ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5)}
-n.conv.buffer=ir;n.wet=c.createGain();n.wet.gain.value=ST.set.space;n.bass.connect(n.pan);n.pan.connect(n.dry);n.dry.connect(anA);n.pan.connect(n.conv);n.conv.connect(n.wet);n.wet.connect(anA);return stN=n}
-function stOrbit(){if(!stN)return;ST.ang+=ST.set.orbit*1.2*.04;const p=stN.pan;try{p.positionX.value=Math.sin(ST.ang)*3;p.positionZ.value=-Math.cos(ST.ang)*3;p.positionY.value=Math.sin(ST.ang*.5)*.8}catch{}}
-function lyStRoute(){if(!anA||!srcA)return;const on=S.stad&&LY.vmode==='stad';try{srcA.disconnect();srcA.connect(on?stNodes().bass:anA)}catch{}clearInterval(stIv);if(on)stIv=setInterval(stOrbit,40)}
-function stPano(t){if(!t||ST.key===t.cover)return;ST.key=t.cover;ST.pano=null;if(!t.cover)return;const im=new Image();if(!/^(data|blob):/.test(t.cover))im.crossOrigin='anonymous';
-im.onload=()=>{const c=document.createElement('canvas');c.width=1440;c.height=360;const x=c.getContext('2d');for(let i=0;i<4;i++){x.save();if(i%2){x.translate((i+1)*360,0);x.scale(-1,1)}else x.translate(i*360,0);x.drawImage(im,0,0,360,360);x.restore()}ST.pano=c};im.src=t.cover}
-function lyStadium(x,w,h){anA.getByteFrequencyData(fbA);let b=0,hi=0;for(let i=0;i<6;i++)b+=fbA[i];b/=1530;for(let i=40;i<80;i++)hi+=fbA[i];hi/=10200;
-stPano(lyCur());const pal=LY.pal||['#3e91ff','#b388ff'];ST.t+=.016;if(!ST.drag)ST.yaw+=.003+b*.012;
-x.fillStyle='#05070c';x.fillRect(0,0,w,h);const fov=1.75,f=(w/2)/Math.tan(fov/2),top=h*.14,bh=h*.58;
-if(ST.pano){const sw=Math.max(2,1440*4/(f*6.2832));for(let sx=0;sx<w;sx+=4){const a=ST.yaw+Math.atan((sx+2-w/2)/f),u=((a/6.2832)%1+1)%1;x.drawImage(ST.pano,Math.min(u*1440,1440-sw),0,sw,360,sx,top,4.6,bh)}}
-else{const g=x.createLinearGradient(0,top,0,top+bh);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.globalAlpha=.5;x.fillStyle=g;x.fillRect(0,top,w,bh);x.globalAlpha=1}
-let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(5,7,12,.95)');g.addColorStop(.14,'rgba(5,7,12,.15)');g.addColorStop(.72,'rgba(5,7,12,.15)');g.addColorStop(1,'rgba(5,7,12,.97)');x.fillStyle=g;x.fillRect(0,0,w,h);
-x.globalCompositeOperation='lighter';
-for(let i=0;i<5;i++){const ox=w*(i+.5)/5,a=Math.sin(ST.t*.7+i*1.3)*.5,L=h*1.1,wd=.07+hi*.12;x.globalAlpha=.05+b*.28;x.fillStyle=pal[i%2];x.beginPath();x.moveTo(ox,h);x.lineTo(ox+Math.sin(a-wd)*L,h-Math.cos(a-wd)*L);x.lineTo(ox+Math.sin(a+wd)*L,h-Math.cos(a+wd)*L);x.fill()}
-ST.p.forEach(q=>{q.y-=q.s*(1+b*4);if(q.y<-.05){q.y=1.05;q.x=Math.random()}const px=((q.x+Math.sin(ST.t+q.o)*.02-ST.yaw*.02)%1+1)%1*w;x.globalAlpha=.25+.5*Math.abs(Math.sin(ST.t*2+q.o));x.fillStyle=pal[q.o>3?1:0];x.beginPath();x.arc(px,q.y*h,q.r*(1+b),0,6.2832);x.fill()});
-x.globalAlpha=1;if(b>.62){x.fillStyle='rgba(255,255,255,'+((b-.6)*.3)+')';x.fillRect(0,0,w,h)}x.globalCompositeOperation='source-over';
-g=x.createRadialGradient(w/2,h/2,h*.35,w/2,h/2,w*.7);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.65)');x.fillStyle=g;x.fillRect(0,0,w,h);
-x.fillStyle='rgba(255,255,255,.7)';x.font='600 12px Figtree,sans-serif';x.fillText('360\u00B0 \u00B7 drag to look around',12,h-12)}
-{const c=$('#lyviz');c.addEventListener('pointerdown',e=>{if(LY.vmode!=='stad')return;ST.drag=1;ST.lx=e.clientX;try{c.setPointerCapture(e.pointerId)}catch{}});
-c.addEventListener('pointermove',e=>{if(!ST.drag)return;ST.yaw-=(e.clientX-ST.lx)/c.clientWidth*1.75;ST.lx=e.clientX});
-['pointerup','pointercancel'].forEach(k=>c.addEventListener(k,()=>ST.drag=0));
-const sv=()=>LS.s('lyst',ST.set);$('#stb').value=ST.set.bass;$('#sts').value=ST.set.space;$('#sto').value=ST.set.orbit;
-$('#stb').oninput=e=>{ST.set.bass=+e.target.value;if(stN)stN.bass.gain.value=ST.set.bass;sv()};
-$('#sts').oninput=e=>{ST.set.space=+e.target.value;if(stN)stN.wet.gain.value=ST.set.space;sv()};
-$('#sto').oninput=e=>{ST.set.orbit=+e.target.value;sv()}}
-$('#lyvt').onclick=()=>{LY.vmode='stad';LS.s('lyvmode','stad');lyVizApply()};
-$('#xst').checked=S.stad;$('#xst').onchange=e=>{S.stad=e.target.checked;LS.s('stad',S.stad);lyCors();lyVizApply();toast(S.stad?'Stadium (Beta) is on. Find it in Now Playing.':'Stadium (Beta) is off.')};
+function lyVizStart(){if(!lyVr&&anA&&LY.vmode==='viz'&&S.lyviz)lyVr=requestAnimationFrame(lyVizDraw)}
+function lyVizApply(){const on=!!S.lyviz,v=on&&LY.vmode==='viz';$('#lyvs').hidden=!on;$('#lyviz').hidden=!v;$('#lynart').hidden=v;$('#lyvc').setAttribute('aria-pressed',!v);$('#lyvv').setAttribute('aria-pressed',v);
+if(v){lyCors();if(!lyVizSetup())toast('The visualizer is not available in this browser.',1);else{if(ctxA.state==='suspended')ctxA.resume();lyVizStart()}}}
 $('#lyvc').onclick=()=>{LY.vmode='cover';LS.s('lyvmode','cover');lyVizApply()};$('#lyvv').onclick=()=>{LY.vmode='viz';LS.s('lyvmode','viz');lyVizApply()};
 $('#xvz').checked=S.lyviz;$('#xvz').onchange=e=>{S.lyviz=e.target.checked;LS.s('lyvizsw',S.lyviz);lyCors();lyVizApply();toast(S.lyviz?'Visual Switcher is on. Find it in Now Playing.':'Visual Switcher is off.')};$('#xsm').checked=S.smooth;$('#xsm').onchange=e=>{S.smooth=e.target.checked;LS.s('lysmooth',S.smooth);$('#lylrc').classList.toggle('smooth',S.smooth);[...$('#lylrc').children].forEach(x=>{if(!S.smooth)x.style.opacity=''});LY.ci=-2;lyLine();lyLoopStart();toast(S.smooth?'Smooth lyric transitions are on.':'Smooth lyric transitions are off.')};$('#mdre').onclick=lyReread;
 $('#xid').checked=S.showIds;$('#xid').onchange=e=>{S.showIds=e.target.checked;LS.s('showids',S.showIds);lyRender();const t=lyCur();if(t)lyShow(t)};
@@ -643,7 +644,22 @@ function launchBlank(){const w=window.open('about:blank','_blank');if(!w){toast(
 $('#xdb').checked=S.debug;$('#dbrow').hidden=!S.debug;$('#xdb').onchange=e=>{S.debug=e.target.checked;LS.s('debug',S.debug);$('#dbrow').hidden=!S.debug;if(S.debug)launchBlank()};$('#dbgo').onclick=launchBlank;
 if(location.href==='about:blank')document.body.classList.add('dbg');
 $('#xlg').checked=S.lylegacy;$('#xlg').onchange=e=>{S.lylegacy=e.target.checked;LS.s('lylegacy',S.lylegacy);LY.loaded=false;lyEnsure(true);toast(S.lylegacy?'Legacy music providers are on.':'Legacy music providers are off.')};
-lyCors();lyVizApply();
+lyCors();lyVizApply();if(fxNeed())fxSync();
+{const pre=$('#eqpre'),bands=$('#eqbands'),lab=f=>f>=1000?(f/1000)+'k':f;
+const draw=()=>{$('#eqon').checked=FX.eqOn;$('#suron').checked=FX.surOn;$('#surw').value=FX.width;$('#sura').value=FX.atmo;[...pre.children].forEach(b=>b.setAttribute('aria-pressed',FX.preset===b.textContent));
+[...bands.children].forEach((r,i)=>{r.querySelector('input').value=FX.eq[i];const v=FX.eq[i];r.querySelector('.eqv').textContent=(v>0?'+':'')+v+' dB'})};
+Object.keys(FXP).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed','false');b.onclick=()=>{FX.preset=k;FX.eq=FXP[k].slice();FX.eqOn=true;draw();fxSync()};pre.append(b)});
+FXF.forEach((f,i)=>{const r=document.createElement('div');r.className='f';r.innerHTML='<span>'+lab(f)+' Hz</span><input type="range" min="-12" max="12" step="1" aria-label="'+lab(f)+' Hz"><b class="eqv"></b>';
+r.querySelector('input').oninput=e=>{FX.eq[i]=+e.target.value;FX.preset='Custom';FX.eqOn=true;draw();fxSync()};bands.append(r)});
+$('#eqon').onchange=e=>{FX.eqOn=e.target.checked;fxSync()};$('#suron').onchange=e=>{FX.surOn=e.target.checked;fxSync()};
+$('#surw').oninput=e=>{FX.width=+e.target.value;fxSync()};$('#sura').oninput=e=>{FX.atmo=+e.target.value;fxSync()};
+$('#fxreset').onclick=()=>{FX.eqOn=false;FX.eq=FXP.Flat.slice();FX.preset='Flat';FX.surOn=false;FX.width=.6;FX.atmo=.5;draw();fxSync();toast('Sound effects reset')};
+draw()}
+/* stop audio when the output device changes (beta) */
+{let ids=null;const snap=async()=>{try{return(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audiooutput').map(x=>x.deviceId)}catch{return null}};
+const chk=async()=>{const now=await snap();if(!now)return;const prev=ids;ids=now;if(!prev||!S.stopOut)return;const a=au();if((prev.some(x=>x&&!now.includes(x))||now.length<prev.length)&&!a.paused){a.pause();toast('Audio output changed. Music paused.')}};
+if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener){snap().then(x=>ids=x);navigator.mediaDevices.addEventListener('devicechange',chk)}
+$('#xso').checked=S.stopOut;$('#xso').onchange=e=>{S.stopOut=e.target.checked;LS.s('stopout',S.stopOut);toast(S.stopOut?'Music will pause when the audio output changes.':'Stop on output change is off.')}}
 $('#dlys').value=S.lysrc;$('#dlys').onchange=e=>{S.lysrc=e.target.value.trim()||LY_DEFAULT;LS.s('lysrc',S.lysrc);LY.loaded=false;lyEnsure(true)};
 
 function lyNavSync(){const v=LY.detail?(LY.detail.kind==='albums'?'albums':'playlists'):LY.view;document.querySelectorAll('.rail .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
