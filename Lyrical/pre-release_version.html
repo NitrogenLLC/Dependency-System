@@ -353,6 +353,29 @@ body.lyp .stage{padding-bottom:9rem}
 #dset .srow:active{background:rgba(255,255,255,.1)}
 .ot small{color:#9d9da3}
 @media(max-width:760px){.amini{padding:0 1rem}}
+/* motion: sheets, stretch, ripple */
+@keyframes sIn{from{transform:translateX(24%);opacity:0}}
+@keyframes sheetUp{from{transform:translateY(40%);opacity:0}}
+@keyframes npUp{from{transform:translateY(8%);opacity:0}}
+@keyframes rip{from{transform:scale(0);opacity:1}to{transform:scale(1);opacity:0}}
+#dset[open]{animation:sIn .32s cubic-bezier(.2,.8,.2,1)}
+#lypm[open]{animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
+#lyn:not([hidden]){animation:npUp .32s cubic-bezier(.2,.8,.2,1)}
+#lypm::before{content:"";display:block;width:2.6rem;height:.28rem;border-radius:1rem;background:rgba(255,255,255,.25);margin:-.5rem auto 1rem}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.22);pointer-events:none;animation:rip .55s ease-out forwards}
+@media(max-width:760px){#lypm{width:calc(100vw - 1.2rem);border-radius:2.2rem;margin:auto auto .6rem}}
+@media(prefers-reduced-motion:reduce){#dset[open],#lypm[open],#lyn:not([hidden]){animation:none}.rip{display:none}}
+/* Transparency Effects (off by default) */
+body.glass #dset{background:rgba(16,16,20,.6);backdrop-filter:blur(40px) saturate(1.5)}
+body.glass #dset::backdrop{background:rgba(0,0,0,.3)}
+body.glass .ocard{background:rgba(255,255,255,.08)}
+body.glass .omini{background:rgba(30,30,36,calc(var(--p,0)*.55));backdrop-filter:blur(calc(var(--p,0)*28px))}
+body.glass .amini{background:rgba(0,0,0,calc(var(--ap,0)*.45));backdrop-filter:blur(calc(var(--ap,0)*28px))}
+body.glass #lyp{background:rgba(30,31,36,.55);backdrop-filter:blur(34px) saturate(1.6)}
+body.glass #lypm{background:rgba(30,31,36,.6);backdrop-filter:blur(34px) saturate(1.5)}
+body.glass #toast{background:rgba(43,44,49,.65);backdrop-filter:blur(20px)}
+body.glass .lyfa,body.glass .empty{background:rgba(255,255,255,.07);backdrop-filter:blur(16px)}
+body.glass .obar{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.35) 35%)}
 </style>
 </head>
 <body>
@@ -394,7 +417,7 @@ body.lyp .stage{padding-bottom:9rem}
 <dialog id="lypm"><h3>Add to playlist</h3><div id="lypl"></div><div class="f"><input id="lypn" placeholder="New playlist name"><button class="btn g" id="lypc">Create and add</button></div><div class="f"><button class="btn" id="lypx">Close</button></div></dialog>
 
 <dialog id="dset">
-  <div class="omini"><button class="ib" id="sback" aria-label="Back" hidden></button><span id="sh2">Settings</span></div><div class="ohd"><h3 id="sh">Settings</h3></div>
+  <div class="omini"><button class="ib" id="sback" aria-label="Back" hidden></button><span id="sh2">Settings</span></div><div id="owrap"><div class="ohd"><h3 id="sh">Settings</h3></div>
   <div class="spage" id="sMain">
     <div class="ocard">
       <button class="srow" data-sp="spS"><span class="oi" data-ic="cloud" style="--c:#3e91ff"></span><span class="ot"><b>Library sources</b><small>Where songs, albums and playlists come from</small></span><i></i></button>
@@ -435,6 +458,7 @@ body.lyp .stage{padding-bottom:9rem}
     <div class="ocard">
       <div class="f"><span class="ot"><b>Visual Switcher</b><small>In Now Playing, switch between the cover image and an audio visualizer.</small></span><label class="sw"><input type="checkbox" id="xvz" aria-label="Visual Switcher"><span></span></label></div>
       <div class="f"><span class="ot"><b>Show Song IDs</b><small>Show the [ID] in brackets that some song names end with.</small></span><label class="sw"><input type="checkbox" id="xid" aria-label="Show Song IDs"><span></span></label></div>
+      <div class="f"><span class="ot"><b>Transparency Effects</b><small>Frosted glass look on the player, headers and menus.</small></span><label class="sw"><input type="checkbox" id="xgl" aria-label="Transparency Effects"><span></span></label></div>
     </div>
     <div class="osec">Library and developer</div>
     <div class="ocard">
@@ -456,6 +480,7 @@ body.lyp .stage{padding-bottom:9rem}
   <div class="spage" id="spCr" data-t="Credits" hidden>
     <div class="ocard"><div class="fs cred"><p>Lyrica is an open-source project of Nitrogen LLC.</p><p>Copyright (C) 2026 Nitrogen LLC., All Rights Reserved</p><p>All media, that being video, audio, etc, is owned by the respective creators.</p></div></div>
   </div>
+</div>
 </dialog>
 <audio id="lyaudio" preload="none"></audio>
 <div id="toast" role="status"></div>
@@ -851,6 +876,19 @@ const up=()=>{const H=d.querySelector('.ohd').offsetHeight||150;d.style.setPrope
 d.addEventListener('scroll',up,{passive:true});d.addEventListener('close',up);
 new MutationObserver(up).observe(d,{attributes:true,subtree:true,attributeFilter:['hidden']});
 const ua=()=>st.style.setProperty('--ap',cl((st.scrollTop-50)/50));st.addEventListener('scroll',ua,{passive:true});ua();up()}
+/* One UI extras: transparency, stretch overscroll, tap ripples */
+S.glass=LS.g('glass',false);document.body.classList.toggle('glass',S.glass);$('#xgl').checked=S.glass;
+$('#xgl').onchange=e=>{S.glass=e.target.checked;LS.s('glass',S.glass);document.body.classList.toggle('glass',S.glass);toast(S.glass?'Transparency effects are on.':'Transparency effects are off.')};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+function oStretch(el,tg){let ly=0,pull=0,on=0,t;const set=v=>{pull=v;if(v)tg.style.transformOrigin=v>0?'top':'bottom';tg.style.transition=on?'none':'transform .45s cubic-bezier(.2,.9,.3,1.2)';tg.style.transform=v?'scaleY('+(1+Math.abs(v)/1600)+')':''};
+const edge=d=>d>0?el.scrollTop<=0:el.scrollTop+el.clientHeight>=el.scrollHeight-1;
+el.addEventListener('touchstart',e=>{ly=e.touches[0].clientY;on=1},{passive:true});
+el.addEventListener('touchmove',e=>{const y=e.touches[0].clientY,dy=y-ly;ly=y;if(pull===0){if(edge(dy))set(dy*.5)}else{const v=pull+dy*.5/(1+Math.abs(pull)/70);set(v*pull<0?0:Math.max(-140,Math.min(140,v)))}},{passive:true});
+el.addEventListener('touchend',()=>{on=0;set(0)});el.addEventListener('touchcancel',()=>{on=0;set(0)});
+el.addEventListener('wheel',e=>{const d=-e.deltaY;if(!edge(d))return;on=1;set(Math.sign(d)*Math.min(110,Math.abs(pull)+Math.abs(e.deltaY)*.25));clearTimeout(t);t=setTimeout(()=>{on=0;set(0)},140)},{passive:true})}
+oStretch($('#dset'),$('#owrap'));oStretch($('.stage'),$('#lyrica'));
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.srow,.btn,.ib,.lymain,.rail button,.chips button,.rrow button,.lyvs button,.lyplay');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),k=Math.max(r.width,r.height)*2,x=document.createElement('span');x.className='rip';x.style.cssText='width:'+k+'px;height:'+k+'px;left:'+(e.clientX-r.left-k/2)+'px;top:'+(e.clientY-r.top-k/2)+'px';
+if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.append(x);setTimeout(()=>x.remove(),600)})}
 lyEnsure();
 </script>
 </body>
