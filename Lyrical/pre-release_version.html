@@ -220,6 +220,54 @@ body.dbg .brand::after{content:"DEBUG";margin-left:.6rem;font-size:.7rem;padding
 @media(max-width:760px){#lyrica{padding:1rem 1rem 7rem}}
 #eqpre{display:flex;gap:.5rem;flex-wrap:wrap;padding:.8rem 0}
 .eqv{min-width:3.8rem;text-align:right;color:var(--mute);font-weight:600;font-size:.85rem}
+/* One UI style settings */
+#dset{background:#0b0b0d;padding:0 1.1rem;width:min(32rem,100vw);border-radius:2rem 0 0 2rem}
+#dset::backdrop{background:rgba(0,0,0,.6)}
+.ohd{display:flex;flex-direction:column;gap:.9rem;padding:1.2rem 0 .8rem;min-height:9.5rem;justify-content:flex-end}
+.ohd .ib{margin-left:-.4rem;background:rgba(255,255,255,.08)}
+#sh{font-size:2.3rem;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.1}
+.osec{color:var(--mute);font-size:.85rem;font-weight:600;margin:1.2rem .7rem .5rem}
+.ocard{background:#1c1d21;border-radius:1.7rem;margin:0 0 .9rem;overflow:hidden}
+#dset .f{border-top:0;padding:1rem 1.2rem}
+#dset .srow{display:flex;align-items:center;gap:1rem;width:100%;padding:1rem 1.2rem;border-radius:0;border-top:0;font-weight:600;text-align:left}
+#dset .srow:hover,#dset .srow:focus{background:rgba(255,255,255,.07)}
+#dset .srow small{margin-left:0}
+#dset .srow i{margin-left:0;border-color:var(--mute)}
+.fs{padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.7rem}
+.fh{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+#dset .ocard>*+*{border-top:1px solid rgba(255,255,255,.06)}
+.oi{width:2.7rem;height:2.7rem;border-radius:50%;display:grid;place-items:center;background:var(--c,#3e91ff);color:#fff;flex:none}
+.oi svg{width:1.3rem;height:1.3rem}
+.ot{flex:1;min-width:0}
+.ot b{display:block;font-weight:600;font-size:1.02rem}
+.ot small{display:block;color:var(--mute);font-weight:400;font-size:.82rem;margin-top:.15rem;line-height:1.35}
+#dset .sw{width:3.1rem;height:1.8rem}
+#dset .sw span{background:#55575e}
+#dset .sw span::after{top:.2rem;left:.2rem;width:1.4rem;height:1.4rem}
+#dset .sw input:checked+span{background:#3e91ff}
+#dset .sw input:checked+span::after{transform:translateX(1.3rem)}
+#dset textarea{background:#121316;border:0;border-radius:1rem;padding:.8rem 1rem}
+#dset input[type=range]{width:100%;height:.55rem;background:rgba(255,255,255,.14)}
+#dset input[type=range]::-webkit-slider-runnable-track{height:.55rem}
+#dset input[type=range]::-webkit-slider-thumb{width:1.4rem;height:1.4rem;margin-top:-.425rem}
+#dset input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem}
+#eqpre{display:flex;gap:.5rem;overflow-x:auto;padding:.9rem 1.2rem .3rem;scrollbar-width:none;flex-wrap:nowrap}
+#eqpre::-webkit-scrollbar{display:none}
+#eqpre button{flex:none;padding:.5rem 1.1rem;background:rgba(255,255,255,.1)}
+#dset .chips button[aria-pressed=true]{background:#3e91ff;color:#fff}
+.eqg{display:flex;justify-content:space-between;padding:.6rem .6rem 1rem}
+.eqb{display:flex;flex-direction:column;align-items:center;gap:.4rem;flex:1;min-width:0}
+.eqb em{font-style:normal;font-size:.62rem;color:var(--mute);font-weight:700;height:1rem}
+.eqb .tr{position:relative;width:2rem;height:9.5rem}
+#dset .eqb input[type=range]{position:absolute;left:50%;top:50%;width:9.5rem;margin:0;transform:translate(-50%,-50%) rotate(-90deg)}
+.eqb small{font-size:.62rem;color:var(--mute);font-weight:600}
+.eqv{color:var(--mute);font-weight:600;font-size:.9rem}
+.dim{opacity:.5;transition:opacity .2s}
+.obar{position:sticky;bottom:0;display:flex;gap:.7rem;padding:1rem 0 1.2rem;background:linear-gradient(rgba(11,11,13,0),#0b0b0d 35%)}
+.obar .btn{flex:1;justify-content:center;padding:.95rem 1rem;font-size:1.02rem}
+#dset .legal{background:#121316}
+#dset .cred p{margin:.7rem 0}
+@media(max-width:760px){#dset{width:100vw;border-radius:0}}
 </style>
 </head>
 <body>
@@ -260,53 +308,67 @@ body.dbg .brand::after{content:"DEBUG";margin-left:.6rem;font-size:.7rem;padding
 <dialog id="lypm"><h3>Add to playlist</h3><div id="lypl"></div><div class="f"><input id="lypn" placeholder="New playlist name"><button class="btn g" id="lypc">Create and add</button></div><div class="f"><button class="btn" id="lypx">Close</button></div></dialog>
 
 <dialog id="dset">
-  <div class="sbar"><button class="ib" id="sback" aria-label="Back" hidden></button><h3 id="sh">Settings</h3></div>
+  <div class="ohd"><button class="ib" id="sback" aria-label="Back" hidden></button><h3 id="sh">Settings</h3></div>
   <div class="spage" id="sMain">
-  <button class="srow" data-sp="spS"><span>Library sources</span><i></i></button>
-  <button class="srow" data-sp="spA"><span>Advanced Features</span><i></i></button>
-  <button class="srow" data-sp="spL"><span>Legal</span><i></i></button>
-  <div class="f"><button class="btn g" id="rl">Reload library</button><button class="btn" id="dc">Done</button></div>
-  <p class="note">Lyrica is an open-source project of Nitrogen LLC.</p>
+    <div class="ocard">
+      <button class="srow" data-sp="spS"><span class="oi" data-ic="cloud" style="--c:#3e91ff"></span><span class="ot"><b>Library sources</b><small>Where songs, albums and playlists come from</small></span><i></i></button>
+      <button class="srow" data-sp="spFx"><span class="oi" data-ic="au" style="--c:#ff7a45"></span><span class="ot"><b>Sound effects</b><small>Equalizer and 3D Surround Audio</small></span><i></i></button>
+      <button class="srow" data-sp="spA"><span class="oi" data-ic="st" style="--c:#22b8a0"></span><span class="ot"><b>Advanced Features</b><small>Playback, display and developer options</small></span><i></i></button>
+    </div>
+    <div class="ocard">
+      <button class="srow" data-sp="spL"><span class="oi" data-ic="list" style="--c:#8a6bff"></span><span class="ot"><b>Legal</b><small>Terms, privacy and credits</small></span><i></i></button>
+    </div>
+    <p class="note" style="text-align:center">Lyrica is an open-source project of Nitrogen LLC.</p>
+    <div class="obar"><button class="btn g" id="rl">Reload library</button><button class="btn" id="dc">Done</button></div>
   </div>
   <div class="spage" id="spS" data-t="Library sources" hidden>
-    <div class="f" style="flex-wrap:wrap"><span>Lyrica sources (GitHub folders)</span><textarea id="dlys" spellcheck="false" style="height:10rem;font-size:.7rem"></textarea><small class="sub" style="flex:1 1 100%">One per line: mixed, albums, playlists, genres, songs, tracks or lyrics, then a GitHub folder link. With mixed, a folder named "Album ~ Name" is an album and any other folder is a playlist.</small></div>
+    <div class="ocard"><div class="fs"><span class="ot"><b>Lyrica sources (GitHub folders)</b><small>One per line: mixed, albums, playlists, genres, songs, tracks or lyrics, then a GitHub folder link. With mixed, a folder named "Album ~ Name" is an album and any other folder is a playlist.</small></span><textarea id="dlys" spellcheck="false" style="height:11rem;font-size:.72rem"></textarea></div></div>
+  </div>
+  <div class="spage" id="spFx" data-t="Sound effects" hidden>
+    <div class="ocard">
+      <div class="f"><span class="ot"><b>Equalizer</b><small>10 bands, 6 presets</small></span><label class="sw"><input type="checkbox" id="eqon" aria-label="Equalizer"><span></span></label></div>
+      <div id="eqbody"><div id="eqpre" class="chips"></div><div class="eqg" id="eqbands"></div></div>
+    </div>
+    <div class="ocard">
+      <div class="f"><span class="ot"><b>3D Surround Audio</b><small>Atmosphere Audio widens the stereo image and places ambience around and behind you. Best with headphones.</small></span><label class="sw"><input type="checkbox" id="suron" aria-label="3D Surround Audio"><span></span></label></div>
+      <div id="surbody">
+        <div class="fs"><div class="fh"><span>Width</span><b class="eqv" id="surwv"></b></div><input type="range" id="surw" min="0" max="1" step=".01" aria-label="Surround width"></div>
+        <div class="fs"><div class="fh"><span>Atmosphere</span><b class="eqv" id="suratv"></b></div><input type="range" id="sura" min="0" max="1" step=".01" aria-label="Atmosphere amount"></div>
+      </div>
+    </div>
+    <div class="ocard"><button class="srow" id="fxreset"><span class="oi" data-ic="x" style="--c:#6b6f7a"></span><span class="ot"><b>Reset sound effects</b></span></button></div>
   </div>
   <div class="spage" id="spA" data-t="Advanced Features" hidden>
-    <div class="f"><span>Legacy Music Providers in Lyrica<small class="sub">Also load the older Trickster Music and Lyrical folders: albums, playlists, genres, songs and lyrics.</small></span><label class="sw"><input type="checkbox" id="xlg" aria-label="Legacy Music Providers in Lyrica"><span></span></label></div>
-    <div class="f"><span>Debugging Mode<small class="sub">Run Lyrica in an about:blank tab.</small></span><label class="sw"><input type="checkbox" id="xdb" aria-label="Debugging Mode"><span></span></label></div>
-    <div class="f" id="dbrow" hidden><span>Open Lyrica in about:blank now</span><button class="btn g" id="dbgo">Launch</button></div>
-    <div class="f"><span>Visual Switcher<small class="sub">In Now Playing, switch between the cover image and an audio visualizer. On by default.</small></span><label class="sw"><input type="checkbox" id="xvz" aria-label="Visual Switcher"><span></span></label></div>
-    <div class="f"><span>Show Song IDs<small class="sub">Show the [ID] in brackets that some song names end with. Off by default.</small></span><label class="sw"><input type="checkbox" id="xid" aria-label="Show Song IDs"><span></span></label></div>
-    <div class="f"><span>Smooth Lyric Transitions<small class="sub">Make the switch between lyric lines smoother and less jumpy. On by default.</small></span><label class="sw"><input type="checkbox" id="xsm" aria-label="Smooth Lyric Transitions"><span></span></label></div>
-    <button class="srow" data-sp="spFx"><span>Sound Effects</span><i></i></button>
-    <div class="f"><span>Stop Audio On Output Change (Beta)<small class="sub">Pause the music if headphones or another audio output are unplugged or disconnected.</small></span><label class="sw"><input type="checkbox" id="xso" aria-label="Stop Audio On Output Change (Beta)"><span></span></label></div>
-    <button class="srow" data-sp="spMeta"><span>Metadata check</span><i></i></button>
-  </div>
-  <div class="spage" id="spFx" data-t="Sound Effects" hidden>
-    <div class="f"><span>Equalizer<small class="sub">Shape the sound with 10 bands. Pick a preset or drag the sliders.</small></span><label class="sw"><input type="checkbox" id="eqon" aria-label="Equalizer"><span></span></label></div>
-    <div class="chips" id="eqpre"></div>
-    <div id="eqbands"></div>
-    <div class="f"><span>3D Surround Audio<small class="sub">Atmosphere Audio: widens the stereo image and places ambience around and behind you. Best with headphones.</small></span><label class="sw"><input type="checkbox" id="suron" aria-label="3D Surround Audio"><span></span></label></div>
-    <div class="f"><span>Width</span><input type="range" id="surw" min="0" max="1" step=".01" aria-label="Surround width"></div>
-    <div class="f"><span>Atmosphere</span><input type="range" id="sura" min="0" max="1" step=".01" aria-label="Atmosphere amount"></div>
-    <div class="f"><button class="btn g" id="fxreset">Reset sound effects</button></div>
+    <div class="ocard"><button class="srow" data-sp="spFx"><span class="oi" data-ic="au" style="--c:#ff7a45"></span><span class="ot"><b>Sound effects</b><small>Equalizer and 3D Surround Audio</small></span><i></i></button></div>
+    <div class="osec">Playback</div>
+    <div class="ocard">
+      <div class="f"><span class="ot"><b>Stop Audio On Output Change (Beta)</b><small>Pause the music if headphones or another audio output are unplugged or disconnected.</small></span><label class="sw"><input type="checkbox" id="xso" aria-label="Stop Audio On Output Change (Beta)"><span></span></label></div>
+      <div class="f"><span class="ot"><b>Smooth Lyric Transitions</b><small>Make the switch between lyric lines smoother and less jumpy.</small></span><label class="sw"><input type="checkbox" id="xsm" aria-label="Smooth Lyric Transitions"><span></span></label></div>
+    </div>
+    <div class="osec">Display</div>
+    <div class="ocard">
+      <div class="f"><span class="ot"><b>Visual Switcher</b><small>In Now Playing, switch between the cover image and an audio visualizer.</small></span><label class="sw"><input type="checkbox" id="xvz" aria-label="Visual Switcher"><span></span></label></div>
+      <div class="f"><span class="ot"><b>Show Song IDs</b><small>Show the [ID] in brackets that some song names end with.</small></span><label class="sw"><input type="checkbox" id="xid" aria-label="Show Song IDs"><span></span></label></div>
+    </div>
+    <div class="osec">Library and developer</div>
+    <div class="ocard">
+      <div class="f"><span class="ot"><b>Legacy Music Providers in Lyrica</b><small>Also load the older Trickster Music and Lyrical folders.</small></span><label class="sw"><input type="checkbox" id="xlg" aria-label="Legacy Music Providers in Lyrica"><span></span></label></div>
+      <button class="srow" data-sp="spMeta"><span class="oi" data-ic="disc" style="--c:#3e91ff"></span><span class="ot"><b>Metadata check</b><small>Tags and embedded covers</small></span><i></i></button>
+      <div class="f"><span class="ot"><b>Debugging Mode</b><small>Run Lyrica in an about:blank tab.</small></span><label class="sw"><input type="checkbox" id="xdb" aria-label="Debugging Mode"><span></span></label></div>
+      <div class="f" id="dbrow" hidden><span class="ot"><b>Open Lyrica in about:blank now</b></span><button class="btn g" id="dbgo">Launch</button></div>
+    </div>
   </div>
   <div class="spage" id="spMeta" data-t="Metadata check" hidden>
-    <p class="note" id="mdsum" style="margin:.2rem 0 .8rem"></p>
-    <pre class="legal" id="mdlog" style="max-height:45vh"></pre>
-    <div class="f"><button class="btn g" id="mdre">Re-read all metadata and covers</button></div>
+    <div class="ocard"><div class="fs"><p class="note" id="mdsum" style="margin:0"></p><pre class="legal" id="mdlog" style="max-height:45vh;margin:0"></pre></div></div>
+    <div class="obar"><button class="btn" id="mdre">Re-read all metadata and covers</button></div>
   </div>
-  <div class="spage" id="spL" data-t="Legal" hidden><div id="lgt"></div></div>
+  <div class="spage" id="spL" data-t="Legal" hidden><div class="ocard" id="lgt"></div></div>
   <div class="spage" id="spDoc" data-t="Legal" hidden>
-    <pre class="legal" id="lgv" style="max-height:65vh"></pre>
-    <a class="btn g" id="lgo" target="_blank" rel="noopener">Open in a new tab</a>
+    <div class="ocard"><div class="fs"><pre class="legal" id="lgv" style="max-height:65vh;margin:0"></pre></div></div>
+    <div class="obar"><a class="btn g" id="lgo" target="_blank" rel="noopener" style="text-decoration:none">Open in a new tab</a></div>
   </div>
   <div class="spage" id="spCr" data-t="Credits" hidden>
-    <div class="cred">
-      <p>Lyrica is an open-source project of Nitrogen LLC.</p>
-      <p>Copyright (C) 2026 Nitrogen LLC., All Rights Reserved</p>
-      <p>All media, that being video, audio, etc, is owned by the respective creators.</p>
-    </div>
+    <div class="ocard"><div class="fs cred"><p>Lyrica is an open-source project of Nitrogen LLC.</p><p>Copyright (C) 2026 Nitrogen LLC., All Rights Reserved</p><p>All media, that being video, audio, etc, is owned by the respective creators.</p></div></div>
   </div>
 </dialog>
 <audio id="lyaudio" preload="none"></audio>
@@ -645,14 +707,17 @@ $('#xdb').checked=S.debug;$('#dbrow').hidden=!S.debug;$('#xdb').onchange=e=>{S.d
 if(location.href==='about:blank')document.body.classList.add('dbg');
 $('#xlg').checked=S.lylegacy;$('#xlg').onchange=e=>{S.lylegacy=e.target.checked;LS.s('lylegacy',S.lylegacy);LY.loaded=false;lyEnsure(true);toast(S.lylegacy?'Legacy music providers are on.':'Legacy music providers are off.')};
 lyCors();lyVizApply();if(fxNeed())fxSync();
-{const pre=$('#eqpre'),bands=$('#eqbands'),lab=f=>f>=1000?(f/1000)+'k':f;
-const draw=()=>{$('#eqon').checked=FX.eqOn;$('#suron').checked=FX.surOn;$('#surw').value=FX.width;$('#sura').value=FX.atmo;[...pre.children].forEach(b=>b.setAttribute('aria-pressed',FX.preset===b.textContent));
-[...bands.children].forEach((r,i)=>{r.querySelector('input').value=FX.eq[i];const v=FX.eq[i];r.querySelector('.eqv').textContent=(v>0?'+':'')+v+' dB'})};
+{document.querySelectorAll('.oi').forEach(e=>{if(e.dataset.ic)e.innerHTML=ic(e.dataset.ic)});
+const pre=$('#eqpre'),bands=$('#eqbands'),lab=f=>f>=1000?(f/1000)+'k':f;
+const draw=()=>{$('#eqon').checked=FX.eqOn;$('#suron').checked=FX.surOn;$('#surw').value=FX.width;$('#sura').value=FX.atmo;$('#surwv').textContent=Math.round(FX.width*100)+'%';$('#suratv').textContent=Math.round(FX.atmo*100)+'%';
+$('#eqbody').classList.toggle('dim',!FX.eqOn);$('#surbody').classList.toggle('dim',!FX.surOn);
+[...pre.children].forEach(b=>b.setAttribute('aria-pressed',FX.preset===b.textContent));
+[...bands.children].forEach((r,i)=>{r.querySelector('input').value=FX.eq[i];const v=FX.eq[i];r.querySelector('em').textContent=(v>0?'+':'')+v})};
 Object.keys(FXP).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed','false');b.onclick=()=>{FX.preset=k;FX.eq=FXP[k].slice();FX.eqOn=true;draw();fxSync()};pre.append(b)});
-FXF.forEach((f,i)=>{const r=document.createElement('div');r.className='f';r.innerHTML='<span>'+lab(f)+' Hz</span><input type="range" min="-12" max="12" step="1" aria-label="'+lab(f)+' Hz"><b class="eqv"></b>';
+FXF.forEach((f,i)=>{const r=document.createElement('div');r.className='eqb';r.innerHTML='<em></em><div class="tr"><input type="range" min="-12" max="12" step="1" aria-label="'+lab(f)+' Hz"></div><small>'+lab(f)+'</small>';
 r.querySelector('input').oninput=e=>{FX.eq[i]=+e.target.value;FX.preset='Custom';FX.eqOn=true;draw();fxSync()};bands.append(r)});
-$('#eqon').onchange=e=>{FX.eqOn=e.target.checked;fxSync()};$('#suron').onchange=e=>{FX.surOn=e.target.checked;fxSync()};
-$('#surw').oninput=e=>{FX.width=+e.target.value;fxSync()};$('#sura').oninput=e=>{FX.atmo=+e.target.value;fxSync()};
+$('#eqon').onchange=e=>{FX.eqOn=e.target.checked;draw();fxSync()};$('#suron').onchange=e=>{FX.surOn=e.target.checked;draw();fxSync()};
+$('#surw').oninput=e=>{FX.width=+e.target.value;FX.surOn=true;draw();fxSync()};$('#sura').oninput=e=>{FX.atmo=+e.target.value;FX.surOn=true;draw();fxSync()};
 $('#fxreset').onclick=()=>{FX.eqOn=false;FX.eq=FXP.Flat.slice();FX.preset='Flat';FX.surOn=false;FX.width=.6;FX.atmo=.5;draw();fxSync();toast('Sound effects reset')};
 draw()}
 /* stop audio when the output device changes (beta) */
@@ -672,7 +737,7 @@ $('#sback').innerHTML=ic('back');$('#sback').onclick=sBack;
 document.querySelectorAll('#dset .srow').forEach(b=>b.onclick=()=>sGo(b.dataset.sp));
 $('#dset').addEventListener('close',()=>{sStack.length=0;sShow('sMain','Settings')});
 {const LEGAL=[['Terms of Service','TermsOfService.txt'],['Privacy Policy','PrivacyPolicy.txt'],['End User License Agreement','EndUserLicenseAgreement.txt'],['AB043 Waiver','AB043_Waiver.txt']],LB='https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/',cache={};
-const mkrow=(n,fn)=>{const b=document.createElement('button');b.className='srow';b.innerHTML='<span>'+n+'</span><i></i>';b.onclick=fn;$('#lgt').append(b)};
+const mkrow=(n,fn)=>{const b=document.createElement('button');b.className='srow';b.innerHTML='<span class="oi" style="--c:#8a6bff">'+ic('list')+'</span><span class="ot"><b>'+n+'</b></span><i></i>';b.onclick=fn;$('#lgt').append(b)};
 LEGAL.forEach(([n,f])=>mkrow(n,async()=>{sGo('spDoc',n);const v=$('#lgv');$('#lgo').href=LB+f;v.textContent='Loading...';v.scrollTop=0;
 try{if(!cache[f]){const r=await fetch(LB+f);if(!r.ok)throw new Error(r.status);cache[f]=(await r.text()).trim()}v.textContent=cache[f]}catch{v.textContent='Could not load this document here. Use "Open in a new tab" to read it.'}}));
 mkrow('Credits',()=>sGo('spCr','Credits'))}
