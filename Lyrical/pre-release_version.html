@@ -453,6 +453,7 @@ body.glass .obar{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.35) 35%)}
     <div class="ocard">
       <div class="f"><span class="ot"><b>Stop Audio On Output Change (Beta)</b><small>Pause the music if headphones or another audio output are unplugged or disconnected.</small></span><label class="sw"><input type="checkbox" id="xso" aria-label="Stop Audio On Output Change (Beta)"><span></span></label></div>
       <div class="f"><span class="ot"><b>Smooth Lyric Transitions</b><small>Make the switch between lyric lines smoother and less jumpy.</small></span><label class="sw"><input type="checkbox" id="xsm" aria-label="Smooth Lyric Transitions"><span></span></label></div>
+      <div class="f"><span class="ot"><b>Rough Visualizer</b><small>Visualizer bars snap to the sound instead of gliding down, for a more accurate display.</small></span><label class="sw"><input type="checkbox" id="xrv" aria-label="Rough Visualizer"><span></span></label></div>
     </div>
     <div class="osec">Display</div>
     <div class="ocard">
@@ -519,7 +520,7 @@ const audioRe=/\.(mp3|m4a|m4b|wav|flac|ogg|oga|opus|aac|mp4|webm|weba|aif|aiff|m
 const lyNm=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),natural=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
 const lyRaw=g=>p=>'https://raw.githubusercontent.com/'+g.o+'/'+g.r+'/'+g.ref+'/'+p.split('/').map(encodeURIComponent).join('/');
 const LY={loaded:false,loading:false,err:0,genres:{},albums:{},playlists:{},songs:[],nitro:[],all:[],view:'home',detail:null,q:[],qi:-1,rep:0,shuf:false,likes:LS.g('lyl',{liked:[],disliked:[]}),cues:null,plain:'',seed:Math.random()*2**31|0,open:{}};
-S.lysrc=LS.g('lysrc',LY_DEFAULT);if(S.lysrc.trim()===LY_LEGACY.trim())S.lysrc=LY_DEFAULT;S.lysrc=S.lysrc.split('\n').filter(l=>!/Metadata_Files|Advertisement(%20|\s)Subsystem/i.test(l)).join('\n').trim()||LY_DEFAULT;LS.s('lysrc',S.lysrc);S.lyrica=true;S.showIds=LS.g('showids',false);S.lylegacy=LS.g('lylegacy',false);S.debug=LS.g('debug',false);S.lyviz=LS.g('lyvizsw',true);S.smooth=LS.g('lysmooth',true);S.stopOut=LS.g('stopout',false);
+S.lysrc=LS.g('lysrc',LY_DEFAULT);if(S.lysrc.trim()===LY_LEGACY.trim())S.lysrc=LY_DEFAULT;S.lysrc=S.lysrc.split('\n').filter(l=>!/Metadata_Files|Advertisement(%20|\s)Subsystem/i.test(l)).join('\n').trim()||LY_DEFAULT;LS.s('lysrc',S.lysrc);S.lyrica=true;S.showIds=LS.g('showids',false);S.lylegacy=LS.g('lylegacy',false);S.debug=LS.g('debug',false);S.lyviz=LS.g('lyvizsw',true);S.smooth=LS.g('lysmooth',true);S.stopOut=LS.g('stopout',false);S.rough=LS.g('rough',false);
 const au=()=>$('#lyaudio'),lyCur=()=>LY.q[LY.qi];
 const LYM=LS.g('lymeta',{});
 const dt=t=>{const x=String(t.title||'');return S.showIds?x:(x.replace(/\s*\[[\w-]{6,}\]/g,'').trim()||x)};LY.binds={};
@@ -783,7 +784,7 @@ function lyGraph(){if(anA)return true;try{const c=ctxA=new(window.AudioContext||
 n.in=c.createGain();n.in.channelCount=2;n.in.channelCountMode='explicit';n.in.channelInterpretation='speakers';n.pre=c.createGain();
 n.f=FXF.map((f,i)=>{const b=c.createBiquadFilter();b.type=i===0?'lowshelf':i===9?'highshelf':'peaking';b.frequency.value=f;b.Q.value=1.1;b.gain.value=0;return b});
 srcA.connect(n.in);n.in.connect(n.pre);let p=n.pre;n.f.forEach(b=>{p.connect(b);p=b});n.out=p;
-anA=c.createAnalyser();anA.fftSize=256;anA.smoothingTimeConstant=.82;anA.connect(c.destination);fbA=new Uint8Array(anA.frequencyBinCount);
+anA=c.createAnalyser();anA.fftSize=256;anA.smoothingTimeConstant=S.rough?0:.82;anA.connect(c.destination);fbA=new Uint8Array(anA.frequencyBinCount);
 /* 3D surround: mid/side widener + HRTF rear ambience + room reverb */
 n.sin=c.createGain();n.sin.channelCount=2;n.sin.channelCountMode='explicit';const sp=c.createChannelSplitter(2),mg=c.createGain(),sg=c.createGain(),g=(v)=>{const x=c.createGain();x.gain.value=v;return x};
 n.sin.connect(sp);const a1=g(.5),a2=g(.5),b1=g(.5),b2=g(-.5);sp.connect(a1,0);sp.connect(a2,1);a1.connect(mg);a2.connect(mg);sp.connect(b1,0);sp.connect(b2,1);b1.connect(sg);b2.connect(sg);
@@ -889,6 +890,7 @@ el.addEventListener('wheel',e=>{const d=-e.deltaY;if(!edge(d))return;on=1;set(Ma
 oStretch($('#dset'),$('#owrap'));oStretch($('.stage'),$('#lyrica'));
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.srow,.btn,.ib,.lymain,.rail button,.chips button,.rrow button,.lyvs button,.lyplay');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),k=Math.max(r.width,r.height)*2,x=document.createElement('span');x.className='rip';x.style.cssText='width:'+k+'px;height:'+k+'px;left:'+(e.clientX-r.left-k/2)+'px;top:'+(e.clientY-r.top-k/2)+'px';
 if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.append(x);setTimeout(()=>x.remove(),600)})}
+$('#xrv').checked=S.rough;$('#xrv').onchange=e=>{S.rough=e.target.checked;LS.s('rough',S.rough);if(anA)anA.smoothingTimeConstant=S.rough?0:.82;toast(S.rough?'Rough Visualizer is on.':'Rough Visualizer is off.')};
 lyEnsure();
 </script>
 </body>
