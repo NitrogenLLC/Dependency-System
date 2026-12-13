@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="Nitrogen LLC">
+<meta name="author" content="Nitrogen LLC"><meta name="theme-color" content="#000000">
 <title>Lyrica</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -218,6 +218,124 @@ body.dbg .brand::after{content:"DEBUG";margin-left:.6rem;font-size:.7rem;padding
 @media(max-width:760px){.lyr{max-height:45vh}}
 #lyrica{padding:3.4rem 3rem 7rem}
 @media(max-width:760px){#lyrica{padding:1rem 1rem 7rem}}
+#eqpre{display:flex;gap:.5rem;flex-wrap:wrap;padding:.8rem 0}
+.eqv{min-width:3.8rem;text-align:right;color:var(--mute);font-weight:600;font-size:.85rem}
+/* One UI style settings */
+#dset{background:#0b0b0d;padding:0 1.1rem;width:min(32rem,100vw);border-radius:2rem 0 0 2rem}
+#dset::backdrop{background:rgba(0,0,0,.6)}
+.ohd{display:flex;flex-direction:column;gap:.9rem;padding:1.2rem 0 .8rem;min-height:9.5rem;justify-content:flex-end}
+.ohd .ib{margin-left:-.4rem;background:rgba(255,255,255,.08)}
+#sh{font-size:2.3rem;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.1}
+.osec{color:var(--mute);font-size:.85rem;font-weight:600;margin:1.2rem .7rem .5rem}
+.ocard{background:#1c1d21;border-radius:1.7rem;margin:0 0 .9rem;overflow:hidden}
+#dset .f{border-top:0;padding:1rem 1.2rem}
+#dset .srow{display:flex;align-items:center;gap:1rem;width:100%;padding:1rem 1.2rem;border-radius:0;border-top:0;font-weight:600;text-align:left}
+#dset .srow:hover,#dset .srow:focus{background:rgba(255,255,255,.07)}
+#dset .srow small{margin-left:0}
+#dset .srow i{margin-left:0;border-color:var(--mute)}
+.fs{padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.7rem}
+.fh{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+#dset .ocard>*+*{border-top:1px solid rgba(255,255,255,.06)}
+.oi{width:2.7rem;height:2.7rem;border-radius:50%;display:grid;place-items:center;background:var(--c,#3e91ff);color:#fff;flex:none}
+.oi svg{width:1.3rem;height:1.3rem}
+.ot{flex:1;min-width:0}
+.ot b{display:block;font-weight:600;font-size:1.02rem}
+.ot small{display:block;color:var(--mute);font-weight:400;font-size:.82rem;margin-top:.15rem;line-height:1.35}
+#dset .sw{width:3.1rem;height:1.8rem}
+#dset .sw span{background:#55575e}
+#dset .sw span::after{top:.2rem;left:.2rem;width:1.4rem;height:1.4rem}
+#dset .sw input:checked+span{background:#3e91ff}
+#dset .sw input:checked+span::after{transform:translateX(1.3rem)}
+#dset textarea{background:#121316;border:0;border-radius:1rem;padding:.8rem 1rem}
+#dset input[type=range]{width:100%;height:.55rem;background:rgba(255,255,255,.14)}
+#dset input[type=range]::-webkit-slider-runnable-track{height:.55rem}
+#dset input[type=range]::-webkit-slider-thumb{width:1.4rem;height:1.4rem;margin-top:-.425rem}
+#dset input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem}
+#eqpre{display:flex;gap:.5rem;overflow-x:auto;padding:.9rem 1.2rem .3rem;scrollbar-width:none;flex-wrap:nowrap}
+#eqpre::-webkit-scrollbar{display:none}
+#eqpre button{flex:none;padding:.5rem 1.1rem;background:rgba(255,255,255,.1)}
+#dset .chips button[aria-pressed=true]{background:#3e91ff;color:#fff}
+.eqg{display:flex;justify-content:space-between;padding:.6rem .6rem 1rem}
+.eqb{display:flex;flex-direction:column;align-items:center;gap:.4rem;flex:1;min-width:0}
+.eqb em{font-style:normal;font-size:.62rem;color:var(--mute);font-weight:700;height:1rem}
+.eqb .tr{position:relative;width:2rem;height:9.5rem}
+#dset .eqb input[type=range]{position:absolute;left:50%;top:50%;width:9.5rem;margin:0;transform:translate(-50%,-50%) rotate(-90deg)}
+.eqb small{font-size:.62rem;color:var(--mute);font-weight:600}
+.eqv{color:var(--mute);font-weight:600;font-size:.9rem}
+.dim{opacity:.5;transition:opacity .2s}
+.obar{position:sticky;bottom:0;display:flex;gap:.7rem;padding:1rem 0 1.2rem;background:linear-gradient(rgba(11,11,13,0),#0b0b0d 35%)}
+.obar .btn{flex:1;justify-content:center;padding:.95rem 1rem;font-size:1.02rem}
+#dset .legal{background:#121316}
+#dset .cred p{margin:.7rem 0}
+@media(max-width:760px){#dset{width:100vw;border-radius:0}}
+/* ===== One UI style: whole app ===== */
+:root{--bg:#000;--panel:#1c1d21;--blue:#3e91ff}
+body{font-family:'SamsungOne','Samsung Sans','Figtree',system-ui,sans-serif}
+.rail{background:#000;padding:1.4rem .8rem}
+.rail:hover,.rail:focus-within{background:#121214;backdrop-filter:none}
+.rail button{border-radius:1.6rem}
+.rail button:hover,.rail button:focus{background:rgba(255,255,255,.08);color:#fff}
+.rail .tabs button[aria-selected=true]{background:rgba(62,145,255,.22);color:#fff}
+.hbar{position:relative;flex-wrap:wrap;gap:1rem;padding:3rem 3rem 0}
+.hbar .sp{display:none}
+.hbar .brand{display:block;width:100%;font-size:2.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;padding-top:1rem}
+.rbrand{display:none}
+#q{flex:1 1 100%;width:100%;max-width:none;height:3.2rem;background:#1c1d21 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5'/%3E%3C/svg%3E") no-repeat 1.1rem center/1.2rem;padding:0 1.4rem 0 3.2rem;border-radius:2rem}
+#q:focus{width:100%;background-color:#26272c;color:#fff}
+#lyrica{padding:.6rem 3rem 8rem}
+.credit{text-align:center;padding:0 1rem 7rem}
+h2{font-size:1.35rem;font-weight:700;margin:1.6rem 0 .3rem}
+.btn{background:#3e91ff;color:#fff;padding:.7rem 1.6rem}
+.btn.g{background:#26272c;color:#fff}
+.btn:hover,.btn:focus{box-shadow:none;filter:brightness(1.15)}
+:focus-visible,.lc:focus .lyart{outline:0}
+.btn:focus-visible,.ib:focus-visible,.lymain:focus-visible,.chips button:focus-visible{box-shadow:0 0 0 .18rem #3e91ff}
+.lc .lyart{border-radius:1.6rem}
+.lc:hover .lyart,.lc:focus .lyart{transform:scale(1.03);box-shadow:0 0 0 .16rem #3e91ff,0 1rem 2rem rgba(0,0,0,.5)}
+.lc:active .lyart{transform:scale(.97)}
+.empty{background:#1c1d21;border-radius:1.7rem}
+.lyfa{background:#1c1d21;border:0;border-radius:2.2rem;padding:1.3rem}
+.lyfa .lyart{border-radius:1.6rem}
+.lyhead .lyart{border-radius:2rem}
+.lyrow .lyart,.lyrow:hover{border-radius:.9rem}
+.lymain{border-radius:1.4rem}
+.rrow button,.lyvs button{background:#26272c}
+.rrow button[aria-pressed=true],.lyvs button[aria-pressed=true]{background:#3e91ff;color:#fff}
+.stage .f input{background:#1c1d21;border:0;border-radius:2rem;padding:.7rem 1.3rem}
+.stage .f{border-top:0}
+#lyp{left:6.5rem;right:1rem;bottom:1rem;border:0;border-radius:2rem;background:rgba(28,29,33,.96);padding:1.4rem 1.2rem .8rem;box-shadow:0 .6rem 2rem rgba(0,0,0,.6)}
+.lyseek{left:1.6rem;right:1.6rem;top:.55rem;height:.3rem;border-radius:1rem}
+.lyseek b{border-radius:1rem}
+.lyart{border-radius:.9rem}
+body.lyp .stage{padding-bottom:6.5rem}
+#lyn .lyartbig{border-radius:2.4rem;box-shadow:0 1.5rem 3rem rgba(0,0,0,.5)}
+#lynplay{width:4.4rem;height:4.4rem}
+.lyseek.big{height:.45rem}
+.lyvs{background:rgba(255,255,255,.1);padding:.25rem;border-radius:2rem;width:fit-content;margin:0 auto 1rem}
+.lyvs button{background:transparent;padding:.45rem 1.3rem}
+.lyr{font-size:1.9rem;font-weight:700;line-height:1.35}
+#lypm{background:#1c1d21;border-radius:2rem;padding:1.5rem}
+#lypm .f{border-top:0;padding:.6rem 0 0}
+#lypm input{background:#121316;border:0;border-radius:2rem;padding:.7rem 1.2rem;max-width:none;flex:1}
+#toast{background:#2b2c31;bottom:7rem}
+@media(max-width:760px){
+.hbar{padding:2rem 1rem 0}.hbar .brand{font-size:2.1rem}
+#lyrica{padding:.4rem 1rem 9rem}
+.rail{background:#0c0c0e;border-top:0;height:4.8rem}
+#bsrch{display:none}
+.rail button{border-radius:1rem}
+.rail .tabs button[aria-selected=true]{background:none;font-weight:700}
+.rail .tabs button svg{width:1.5rem;height:1.5rem;padding:.3rem 1rem;box-sizing:content-box;border-radius:1rem}
+.rail .tabs button[aria-selected=true] svg{background:rgba(62,145,255,.3)}
+#lyp{left:.6rem;right:.6rem;bottom:5.4rem;padding:1.3rem .9rem .6rem}
+body.lyp .stage{padding-bottom:9rem}
+#toast{bottom:11rem}
+#lypm{margin:auto auto .6rem}
+.lyr{font-size:1.45rem}}
+/* fixes: Now Playing seek bar alignment, EQ presets wrap */
+#lyn .lyseek.big{left:0;right:0;top:0}
+#eqpre{flex-wrap:wrap;overflow:visible}
+#eqpre button{padding:.5rem 1rem}
 </style>
 </head>
 <body>
@@ -258,42 +376,67 @@ body.dbg .brand::after{content:"DEBUG";margin-left:.6rem;font-size:.7rem;padding
 <dialog id="lypm"><h3>Add to playlist</h3><div id="lypl"></div><div class="f"><input id="lypn" placeholder="New playlist name"><button class="btn g" id="lypc">Create and add</button></div><div class="f"><button class="btn" id="lypx">Close</button></div></dialog>
 
 <dialog id="dset">
-  <div class="sbar"><button class="ib" id="sback" aria-label="Back" hidden></button><h3 id="sh">Settings</h3></div>
+  <div class="ohd"><button class="ib" id="sback" aria-label="Back" hidden></button><h3 id="sh">Settings</h3></div>
   <div class="spage" id="sMain">
-  <button class="srow" data-sp="spS"><span>Library sources</span><i></i></button>
-  <button class="srow" data-sp="spA"><span>Advanced Features</span><i></i></button>
-  <button class="srow" data-sp="spL"><span>Legal</span><i></i></button>
-  <div class="f"><button class="btn g" id="rl">Reload library</button><button class="btn" id="dc">Done</button></div>
-  <p class="note">Lyrica is an open-source project of Nitrogen LLC.</p>
+    <div class="ocard">
+      <button class="srow" data-sp="spS"><span class="oi" data-ic="cloud" style="--c:#3e91ff"></span><span class="ot"><b>Library sources</b><small>Where songs, albums and playlists come from</small></span><i></i></button>
+      <button class="srow" data-sp="spFx"><span class="oi" data-ic="au" style="--c:#ff7a45"></span><span class="ot"><b>Sound effects</b><small>Equalizer and 3D Surround Audio</small></span><i></i></button>
+      <button class="srow" data-sp="spA"><span class="oi" data-ic="st" style="--c:#22b8a0"></span><span class="ot"><b>Advanced Features</b><small>Playback, display and developer options</small></span><i></i></button>
+    </div>
+    <div class="ocard">
+      <button class="srow" data-sp="spL"><span class="oi" data-ic="list" style="--c:#8a6bff"></span><span class="ot"><b>Legal</b><small>Terms, privacy and credits</small></span><i></i></button>
+    </div>
+    <p class="note" style="text-align:center">Lyrica is an open-source project of Nitrogen LLC.</p>
+    <div class="obar"><button class="btn g" id="rl">Reload library</button><button class="btn" id="dc">Done</button></div>
   </div>
   <div class="spage" id="spS" data-t="Library sources" hidden>
-    <div class="f" style="flex-wrap:wrap"><span>Lyrica sources (GitHub folders)</span><textarea id="dlys" spellcheck="false" style="height:10rem;font-size:.7rem"></textarea><small class="sub" style="flex:1 1 100%">One per line: mixed, albums, playlists, genres, songs, tracks or lyrics, then a GitHub folder link. With mixed, a folder named "Album ~ Name" is an album and any other folder is a playlist.</small></div>
+    <div class="ocard"><div class="fs"><span class="ot"><b>Lyrica sources (GitHub folders)</b><small>One per line: mixed, albums, playlists, genres, songs, tracks or lyrics, then a GitHub folder link. With mixed, a folder named "Album ~ Name" is an album and any other folder is a playlist.</small></span><textarea id="dlys" spellcheck="false" style="height:11rem;font-size:.72rem"></textarea></div></div>
+  </div>
+  <div class="spage" id="spFx" data-t="Sound effects" hidden>
+    <div class="ocard">
+      <div class="f"><span class="ot"><b>Equalizer</b><small>10 bands, 6 presets</small></span><label class="sw"><input type="checkbox" id="eqon" aria-label="Equalizer"><span></span></label></div>
+      <div id="eqbody"><div id="eqpre" class="chips"></div><div class="eqg" id="eqbands"></div></div>
+    </div>
+    <div class="ocard">
+      <div class="f"><span class="ot"><b>3D Surround Audio</b><small>Atmosphere Audio widens the stereo image and places ambience around and behind you. Best with headphones.</small></span><label class="sw"><input type="checkbox" id="suron" aria-label="3D Surround Audio"><span></span></label></div>
+      <div id="surbody">
+        <div class="fs"><div class="fh"><span>Width</span><b class="eqv" id="surwv"></b></div><input type="range" id="surw" min="0" max="1" step=".01" aria-label="Surround width"></div>
+        <div class="fs"><div class="fh"><span>Atmosphere</span><b class="eqv" id="suratv"></b></div><input type="range" id="sura" min="0" max="1" step=".01" aria-label="Atmosphere amount"></div>
+      </div>
+    </div>
+    <div class="ocard"><button class="srow" id="fxreset"><span class="oi" data-ic="x" style="--c:#6b6f7a"></span><span class="ot"><b>Reset sound effects</b></span></button></div>
   </div>
   <div class="spage" id="spA" data-t="Advanced Features" hidden>
-    <div class="f"><span>Legacy Music Providers in Lyrica<small class="sub">Also load the older Trickster Music and Lyrical folders: albums, playlists, genres, songs and lyrics.</small></span><label class="sw"><input type="checkbox" id="xlg" aria-label="Legacy Music Providers in Lyrica"><span></span></label></div>
-    <div class="f"><span>Debugging Mode<small class="sub">Run Lyrica in an about:blank tab.</small></span><label class="sw"><input type="checkbox" id="xdb" aria-label="Debugging Mode"><span></span></label></div>
-    <div class="f" id="dbrow" hidden><span>Open Lyrica in about:blank now</span><button class="btn g" id="dbgo">Launch</button></div>
-    <div class="f"><span>Visual Switcher<small class="sub">In Now Playing, switch between the cover image and an audio visualizer. On by default.</small></span><label class="sw"><input type="checkbox" id="xvz" aria-label="Visual Switcher"><span></span></label></div>
-    <div class="f"><span>Show Song IDs<small class="sub">Show the [ID] in brackets that some song names end with. Off by default.</small></span><label class="sw"><input type="checkbox" id="xid" aria-label="Show Song IDs"><span></span></label></div>
-    <div class="f"><span>Smooth Lyric Transitions<small class="sub">Make the switch between lyric lines smoother and less jumpy. On by default.</small></span><label class="sw"><input type="checkbox" id="xsm" aria-label="Smooth Lyric Transitions"><span></span></label></div>
-    <button class="srow" data-sp="spMeta"><span>Metadata check</span><i></i></button>
+    <div class="ocard"><button class="srow" data-sp="spFx"><span class="oi" data-ic="au" style="--c:#ff7a45"></span><span class="ot"><b>Sound effects</b><small>Equalizer and 3D Surround Audio</small></span><i></i></button></div>
+    <div class="osec">Playback</div>
+    <div class="ocard">
+      <div class="f"><span class="ot"><b>Stop Audio On Output Change (Beta)</b><small>Pause the music if headphones or another audio output are unplugged or disconnected.</small></span><label class="sw"><input type="checkbox" id="xso" aria-label="Stop Audio On Output Change (Beta)"><span></span></label></div>
+      <div class="f"><span class="ot"><b>Smooth Lyric Transitions</b><small>Make the switch between lyric lines smoother and less jumpy.</small></span><label class="sw"><input type="checkbox" id="xsm" aria-label="Smooth Lyric Transitions"><span></span></label></div>
+    </div>
+    <div class="osec">Display</div>
+    <div class="ocard">
+      <div class="f"><span class="ot"><b>Visual Switcher</b><small>In Now Playing, switch between the cover image and an audio visualizer.</small></span><label class="sw"><input type="checkbox" id="xvz" aria-label="Visual Switcher"><span></span></label></div>
+      <div class="f"><span class="ot"><b>Show Song IDs</b><small>Show the [ID] in brackets that some song names end with.</small></span><label class="sw"><input type="checkbox" id="xid" aria-label="Show Song IDs"><span></span></label></div>
+    </div>
+    <div class="osec">Library and developer</div>
+    <div class="ocard">
+      <div class="f"><span class="ot"><b>Legacy Music Providers in Lyrica</b><small>Also load the older Trickster Music and Lyrical folders.</small></span><label class="sw"><input type="checkbox" id="xlg" aria-label="Legacy Music Providers in Lyrica"><span></span></label></div>
+      <button class="srow" data-sp="spMeta"><span class="oi" data-ic="disc" style="--c:#3e91ff"></span><span class="ot"><b>Metadata check</b><small>Tags and embedded covers</small></span><i></i></button>
+      <div class="f"><span class="ot"><b>Debugging Mode</b><small>Run Lyrica in an about:blank tab.</small></span><label class="sw"><input type="checkbox" id="xdb" aria-label="Debugging Mode"><span></span></label></div>
+      <div class="f" id="dbrow" hidden><span class="ot"><b>Open Lyrica in about:blank now</b></span><button class="btn g" id="dbgo">Launch</button></div>
+    </div>
   </div>
   <div class="spage" id="spMeta" data-t="Metadata check" hidden>
-    <p class="note" id="mdsum" style="margin:.2rem 0 .8rem"></p>
-    <pre class="legal" id="mdlog" style="max-height:45vh"></pre>
-    <div class="f"><button class="btn g" id="mdre">Re-read all metadata and covers</button></div>
+    <div class="ocard"><div class="fs"><p class="note" id="mdsum" style="margin:0"></p><pre class="legal" id="mdlog" style="max-height:45vh;margin:0"></pre></div></div>
+    <div class="obar"><button class="btn" id="mdre">Re-read all metadata and covers</button></div>
   </div>
-  <div class="spage" id="spL" data-t="Legal" hidden><div id="lgt"></div></div>
+  <div class="spage" id="spL" data-t="Legal" hidden><div class="ocard" id="lgt"></div></div>
   <div class="spage" id="spDoc" data-t="Legal" hidden>
-    <pre class="legal" id="lgv" style="max-height:65vh"></pre>
-    <a class="btn g" id="lgo" target="_blank" rel="noopener">Open in a new tab</a>
+    <div class="ocard"><div class="fs"><pre class="legal" id="lgv" style="max-height:65vh;margin:0"></pre></div></div>
+    <div class="obar"><a class="btn g" id="lgo" target="_blank" rel="noopener" style="text-decoration:none">Open in a new tab</a></div>
   </div>
   <div class="spage" id="spCr" data-t="Credits" hidden>
-    <div class="cred">
-      <p>Lyrica is an open-source project of Nitrogen LLC.</p>
-      <p>Copyright (C) 2026 Nitrogen LLC., All Rights Reserved</p>
-      <p>All media, that being video, audio, etc, is owned by the respective creators.</p>
-    </div>
+    <div class="ocard"><div class="fs cred"><p>Lyrica is an open-source project of Nitrogen LLC.</p><p>Copyright (C) 2026 Nitrogen LLC., All Rights Reserved</p><p>All media, that being video, audio, etc, is owned by the respective creators.</p></div></div>
   </div>
 </dialog>
 <audio id="lyaudio" preload="none"></audio>
@@ -326,19 +469,14 @@ genres https://github.com/TruStoreOfficial/trickster.music/tree/main/localhost
 songs https://github.com/TruStoreOfficial/trickster.music.library/tree/main/Songs
 tracks https://github.com/NitrogenLLC/Dependency-System/tree/main/Lyrical/Music
 lyrics https://github.com/NitrogenLLC/Dependency-System/tree/main/Lyrical/Lyrics`;
-const LY_PREV='albums https://github.com/NitrogenLLC/InfiniteStudio/tree/main/Metadata_Files';
-const LY_PREV2=`mixed https://github.com/NitrogenLLC/InfiniteStudio/tree/main/Metadata_Files
-mixed https://github.com/NitrogenLLC/Dependency-System/tree/main/Advertisement%20Subsystem`;
 const LY_DEFAULT=`playlists https://github.com/NitrogenLLC/Compound/tree/main/Sol
 albums https://github.com/NitrogenLLC/Compounding/tree/main/Luna
-albums https://github.com/NitrogenLLC/Compounded/tree/main/Fade
-mixed https://github.com/NitrogenLLC/InfiniteStudio/tree/main/Metadata_Files
-mixed https://github.com/NitrogenLLC/Dependency-System/tree/main/Advertisement%20Subsystem`;
+albums https://github.com/NitrogenLLC/Compounded/tree/main/Fade`;
 const audioRe=/\.(mp3|m4a|m4b|wav|flac|ogg|oga|opus|aac|mp4|webm|weba|aif|aiff|mp2)$/i,imgRe=/\.(jpe?g|png|webp|gif)$/i,lrcRe=/\.(lrc|txt|md)$/i;
 const lyNm=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),natural=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
 const lyRaw=g=>p=>'https://raw.githubusercontent.com/'+g.o+'/'+g.r+'/'+g.ref+'/'+p.split('/').map(encodeURIComponent).join('/');
 const LY={loaded:false,loading:false,err:0,genres:{},albums:{},playlists:{},songs:[],nitro:[],all:[],view:'home',detail:null,q:[],qi:-1,rep:0,shuf:false,likes:LS.g('lyl',{liked:[],disliked:[]}),cues:null,plain:'',seed:Math.random()*2**31|0,open:{}};
-S.lysrc=LS.g('lysrc',LY_DEFAULT);if(S.lysrc.trim()===LY_LEGACY.trim()||S.lysrc.trim()===LY_PREV||S.lysrc.trim()===LY_PREV2.trim())S.lysrc=LY_DEFAULT;S.lyrica=true;S.showIds=LS.g('showids',false);S.lylegacy=LS.g('lylegacy',false);S.debug=LS.g('debug',false);S.lyviz=LS.g('lyvizsw',true);S.smooth=LS.g('lysmooth',true);
+S.lysrc=LS.g('lysrc',LY_DEFAULT);if(S.lysrc.trim()===LY_LEGACY.trim())S.lysrc=LY_DEFAULT;S.lysrc=S.lysrc.split('\n').filter(l=>!/Metadata_Files|Advertisement(%20|\s)Subsystem/i.test(l)).join('\n').trim()||LY_DEFAULT;LS.s('lysrc',S.lysrc);S.lyrica=true;S.showIds=LS.g('showids',false);S.lylegacy=LS.g('lylegacy',false);S.debug=LS.g('debug',false);S.lyviz=LS.g('lyvizsw',true);S.smooth=LS.g('lysmooth',true);S.stopOut=LS.g('stopout',false);
 const au=()=>$('#lyaudio'),lyCur=()=>LY.q[LY.qi];
 const LYM=LS.g('lymeta',{});
 const dt=t=>{const x=String(t.title||'');return S.showIds?x:(x.replace(/\s*\[[\w-]{6,}\]/g,'').trim()||x)};LY.binds={};
@@ -592,10 +730,36 @@ a.ontimeupdate=()=>{const p=a.duration?a.currentTime/a.duration*100:0;$('#lyfill
 lyLine()};
 if('mediaSession'in navigator)for(const[k,fn]of[['play',()=>a.play()],['pause',()=>a.pause()],['previoustrack',lyPrev],['nexttrack',lyNext]])try{navigator.mediaSession.setActionHandler(k,fn)}catch{}}
 /* advanced: visual switcher, debugging, legacy providers */
-LY.vmode=LS.g('lyvmode','cover');let ctxA=null,anA=null,fbA=null,lyVr=0;
-function lyCors(){const a=au(),want=S.lyviz?'anonymous':null;if((a.crossOrigin||null)===want)return;const src=a.getAttribute('src');if(!src){a.crossOrigin=want;return}
+LY.vmode=LS.g('lyvmode','cover');let ctxA=null,anA=null,fbA=null,lyVr=0,srcA=null,fxN=null,fxOn=null;
+const FXF=[31,62,125,250,500,1000,2000,4000,8000,16000];
+const FXP={'Flat':[0,0,0,0,0,0,0,0,0,0],'Bass Boost':[6,5,4,2,0,0,0,0,0,0],'Treble Boost':[0,0,0,0,0,1,2,4,5,6],'Vocal':[-2,-2,-1,1,3,4,3,1,0,-1],'Rock':[5,4,2,-1,-2,-1,2,4,5,5],'Electronic':[5,4,1,0,-2,2,1,2,4,5]};
+const FX=Object.assign({eqOn:false,eq:FXP.Flat.slice(),preset:'Flat',surOn:false,width:.6,atmo:.5},LS.g('fx',{}));
+const fxNeed=()=>FX.eqOn||FX.surOn;
+const setPos=(p,x,y,z)=>{if(p.positionX){p.positionX.value=x;p.positionY.value=y;p.positionZ.value=z}else p.setPosition(x,y,z)};
+function lyGraph(){if(anA)return true;try{const c=ctxA=new(window.AudioContext||window.webkitAudioContext)(),n={};srcA=c.createMediaElementSource(au());
+n.in=c.createGain();n.in.channelCount=2;n.in.channelCountMode='explicit';n.in.channelInterpretation='speakers';n.pre=c.createGain();
+n.f=FXF.map((f,i)=>{const b=c.createBiquadFilter();b.type=i===0?'lowshelf':i===9?'highshelf':'peaking';b.frequency.value=f;b.Q.value=1.1;b.gain.value=0;return b});
+srcA.connect(n.in);n.in.connect(n.pre);let p=n.pre;n.f.forEach(b=>{p.connect(b);p=b});n.out=p;
+anA=c.createAnalyser();anA.fftSize=256;anA.smoothingTimeConstant=.82;anA.connect(c.destination);fbA=new Uint8Array(anA.frequencyBinCount);
+/* 3D surround: mid/side widener + HRTF rear ambience + room reverb */
+n.sin=c.createGain();n.sin.channelCount=2;n.sin.channelCountMode='explicit';const sp=c.createChannelSplitter(2),mg=c.createGain(),sg=c.createGain(),g=(v)=>{const x=c.createGain();x.gain.value=v;return x};
+n.sin.connect(sp);const a1=g(.5),a2=g(.5),b1=g(.5),b2=g(-.5);sp.connect(a1,0);sp.connect(a2,1);a1.connect(mg);a2.connect(mg);sp.connect(b1,0);sp.connect(b2,1);b1.connect(sg);b2.connect(sg);
+n.swL=g(1);n.swR=g(-1);sg.connect(n.swL);sg.connect(n.swR);const sumL=g(1),sumR=g(1),mer=c.createChannelMerger(2);mg.connect(sumL);mg.connect(sumR);n.swL.connect(sumL);n.swR.connect(sumR);sumL.connect(mer,0,0);sumR.connect(mer,0,1);
+n.sout=g(1);mer.connect(n.sout);
+n.rg=g(1);n.rg.connect(n.sout);
+[[-2,.018,1],[2,.027,-1]].forEach(([x,dl,inv])=>{const d=c.createDelay(.1);d.delayTime.value=dl;const iv=g(inv),pn=c.createPanner();pn.panningModel='HRTF';pn.distanceModel='inverse';pn.refDistance=2;setPos(pn,x,0,2);sg.connect(iv);iv.connect(d);d.connect(pn);pn.connect(n.rg)});
+const cv=c.createConvolver(),len=c.sampleRate*1.8|0,ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+cv.buffer=ir;n.wg=g(0);mg.connect(cv);cv.connect(n.wg);n.wg.connect(n.sout);n.sout.connect(anA);
+fxN=n;fxOn=null;lyFxApply();return true}catch(e){return false}}
+function lyFxApply(){const n=fxN;if(!n)return;const t=ctxA.currentTime;n.f.forEach((b,i)=>b.gain.setTargetAtTime(FX.eqOn?FX.eq[i]:0,t,.02));
+const mx=FX.eqOn?Math.max(0,...FX.eq):0;n.pre.gain.setTargetAtTime(Math.pow(10,-mx*.7/20),t,.02);
+const w=1+FX.width*1.5;n.swL.gain.value=w;n.swR.gain.value=-w;n.rg.gain.value=FX.atmo*2.5;n.wg.gain.value=FX.atmo*.45;
+if(fxOn!==FX.surOn){fxOn=FX.surOn;try{n.out.disconnect()}catch{}n.out.connect(FX.surOn?n.sin:anA)}}
+function fxSync(){lyCors();if(fxNeed()){if(lyGraph()){if(ctxA.state==='suspended')ctxA.resume()}else toast('Sound effects are not available in this browser.',1)}lyFxApply();LS.s('fx',FX)}
+
+function lyCors(){const a=au(),want=(S.lyviz||fxNeed())?'anonymous':null;if((a.crossOrigin||null)===want)return;const src=a.getAttribute('src');if(!src){a.crossOrigin=want;return}
 const t=a.currentTime,pl=!a.paused;a.crossOrigin=want;a.src=src;a.addEventListener('loadedmetadata',()=>{a.currentTime=t||0},{once:true});if(pl)a.play().catch(()=>{})}
-function lyVizSetup(){if(anA)return true;try{ctxA=new(window.AudioContext||window.webkitAudioContext)();const src=ctxA.createMediaElementSource(au());anA=ctxA.createAnalyser();anA.fftSize=256;anA.smoothingTimeConstant=.82;src.connect(anA);anA.connect(ctxA.destination);fbA=new Uint8Array(anA.frequencyBinCount);return true}catch{return false}}
+function lyVizSetup(){return lyGraph()}
 function lyVizDraw(){const c=$('#lyviz');if(c.hidden||$('#lyn').hidden||!anA){lyVr=0;return}lyVr=requestAnimationFrame(lyVizDraw);
 const w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
 const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);anA.getByteFrequencyData(fbA);const pal=LY.pal||['#3e91ff','#b388ff'],n=40,bw=w/n,g=x.createLinearGradient(0,h,0,0);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.globalAlpha=.14;x.fillStyle=pal[0];x.fillRect(0,0,w,h);x.globalAlpha=1;x.fillStyle=g;
@@ -610,10 +774,28 @@ function launchBlank(){const w=window.open('about:blank','_blank');if(!w){toast(
 $('#xdb').checked=S.debug;$('#dbrow').hidden=!S.debug;$('#xdb').onchange=e=>{S.debug=e.target.checked;LS.s('debug',S.debug);$('#dbrow').hidden=!S.debug;if(S.debug)launchBlank()};$('#dbgo').onclick=launchBlank;
 if(location.href==='about:blank')document.body.classList.add('dbg');
 $('#xlg').checked=S.lylegacy;$('#xlg').onchange=e=>{S.lylegacy=e.target.checked;LS.s('lylegacy',S.lylegacy);LY.loaded=false;lyEnsure(true);toast(S.lylegacy?'Legacy music providers are on.':'Legacy music providers are off.')};
-lyCors();lyVizApply();
+lyCors();lyVizApply();if(fxNeed())fxSync();
+{document.querySelectorAll('.oi').forEach(e=>{if(e.dataset.ic)e.innerHTML=ic(e.dataset.ic)});
+const pre=$('#eqpre'),bands=$('#eqbands'),lab=f=>f>=1000?(f/1000)+'k':f;
+const draw=()=>{$('#eqon').checked=FX.eqOn;$('#suron').checked=FX.surOn;$('#surw').value=FX.width;$('#sura').value=FX.atmo;$('#surwv').textContent=Math.round(FX.width*100)+'%';$('#suratv').textContent=Math.round(FX.atmo*100)+'%';
+$('#eqbody').classList.toggle('dim',!FX.eqOn);$('#surbody').classList.toggle('dim',!FX.surOn);
+[...pre.children].forEach(b=>b.setAttribute('aria-pressed',FX.preset===b.textContent));
+[...bands.children].forEach((r,i)=>{r.querySelector('input').value=FX.eq[i];const v=FX.eq[i];r.querySelector('em').textContent=(v>0?'+':'')+v})};
+Object.keys(FXP).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed','false');b.onclick=()=>{FX.preset=k;FX.eq=FXP[k].slice();FX.eqOn=true;draw();fxSync()};pre.append(b)});
+FXF.forEach((f,i)=>{const r=document.createElement('div');r.className='eqb';r.innerHTML='<em></em><div class="tr"><input type="range" min="-12" max="12" step="1" aria-label="'+lab(f)+' Hz"></div><small>'+lab(f)+'</small>';
+r.querySelector('input').oninput=e=>{FX.eq[i]=+e.target.value;FX.preset='Custom';FX.eqOn=true;draw();fxSync()};bands.append(r)});
+$('#eqon').onchange=e=>{FX.eqOn=e.target.checked;draw();fxSync()};$('#suron').onchange=e=>{FX.surOn=e.target.checked;draw();fxSync()};
+$('#surw').oninput=e=>{FX.width=+e.target.value;FX.surOn=true;draw();fxSync()};$('#sura').oninput=e=>{FX.atmo=+e.target.value;FX.surOn=true;draw();fxSync()};
+$('#fxreset').onclick=()=>{FX.eqOn=false;FX.eq=FXP.Flat.slice();FX.preset='Flat';FX.surOn=false;FX.width=.6;FX.atmo=.5;draw();fxSync();toast('Sound effects reset')};
+draw()}
+/* stop audio when the output device changes (beta) */
+{let ids=null;const snap=async()=>{try{return(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audiooutput').map(x=>x.deviceId)}catch{return null}};
+const chk=async()=>{const now=await snap();if(!now)return;const prev=ids;ids=now;if(!prev||!S.stopOut)return;const a=au();if((prev.some(x=>x&&!now.includes(x))||now.length<prev.length)&&!a.paused){a.pause();toast('Audio output changed. Music paused.')}};
+if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener){snap().then(x=>ids=x);navigator.mediaDevices.addEventListener('devicechange',chk)}
+$('#xso').checked=S.stopOut;$('#xso').onchange=e=>{S.stopOut=e.target.checked;LS.s('stopout',S.stopOut);toast(S.stopOut?'Music will pause when the audio output changes.':'Stop on output change is off.')}}
 $('#dlys').value=S.lysrc;$('#dlys').onchange=e=>{S.lysrc=e.target.value.trim()||LY_DEFAULT;LS.s('lysrc',S.lysrc);LY.loaded=false;lyEnsure(true)};
 
-function lyNavSync(){const v=LY.detail?(LY.detail.kind==='albums'?'albums':'playlists'):LY.view;document.querySelectorAll('.rail .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
+function lyNavSync(){const v=LY.detail?(LY.detail.kind==='albums'?'albums':'playlists'):LY.view;document.querySelectorAll('.rail .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));const T={home:'Lyrica',songs:'Songs',albums:'Albums',playlists:'Playlists',liked:'Liked songs'},bt=document.querySelector('.hbar .brand');if(bt)bt.textContent=T[v]||'Lyrica'}
 /* settings subpages */
 let sCur='sMain',sCurT='Settings';const sStack=[];
 function sShow(id,t){document.querySelectorAll('#dset .spage').forEach(x=>{x.hidden=x.id!==id});sCur=id;sCurT=t||document.getElementById(id).dataset.t||'Settings';$('#sh').textContent=sCurT;$('#sback').hidden=id==='sMain';$('#dset').scrollTop=0;if(id==='spMeta')lyMetaRefresh()}
@@ -623,7 +805,7 @@ $('#sback').innerHTML=ic('back');$('#sback').onclick=sBack;
 document.querySelectorAll('#dset .srow').forEach(b=>b.onclick=()=>sGo(b.dataset.sp));
 $('#dset').addEventListener('close',()=>{sStack.length=0;sShow('sMain','Settings')});
 {const LEGAL=[['Terms of Service','TermsOfService.txt'],['Privacy Policy','PrivacyPolicy.txt'],['End User License Agreement','EndUserLicenseAgreement.txt'],['AB043 Waiver','AB043_Waiver.txt']],LB='https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/',cache={};
-const mkrow=(n,fn)=>{const b=document.createElement('button');b.className='srow';b.innerHTML='<span>'+n+'</span><i></i>';b.onclick=fn;$('#lgt').append(b)};
+const mkrow=(n,fn)=>{const b=document.createElement('button');b.className='srow';b.innerHTML='<span class="oi" style="--c:#8a6bff">'+ic('list')+'</span><span class="ot"><b>'+n+'</b></span><i></i>';b.onclick=fn;$('#lgt').append(b)};
 LEGAL.forEach(([n,f])=>mkrow(n,async()=>{sGo('spDoc',n);const v=$('#lgv');$('#lgo').href=LB+f;v.textContent='Loading...';v.scrollTop=0;
 try{if(!cache[f]){const r=await fetch(LB+f);if(!r.ok)throw new Error(r.status);cache[f]=(await r.text()).trim()}v.textContent=cache[f]}catch{v.textContent='Could not load this document here. Use "Open in a new tab" to read it.'}}));
 mkrow('Credits',()=>sGo('spCr','Credits'))}
