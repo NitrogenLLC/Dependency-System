@@ -264,10 +264,10 @@
   ];
   // CSV layout: header ",Candidate A,Candidate B" then a "Total" row (votes counted) and a "Predicted" row.
   const RACES = [
-    { id: "president",      tab: "President",  title: "President",      file: "Presidental.csv" },
-    { id: "vice-president", tab: "Vice-Pres.", title: "Vice President", file: "Vice-Pres.csv" },
-    { id: "treasurer",      tab: "Treasurer",  title: "Treasurer",      file: "Treasurer.csv" },
-    { id: "secretary",      tab: "Secretary",  title: "Secretary",      file: "Secretary.csv" }
+    { id: "president",      tab: "President",  title: "President",      file: "Presidental.csv", table: "president" },
+    { id: "vice-president", tab: "Vice-Pres.", title: "Vice President", file: "Vice-Pres.csv", table: "vice_president" },
+    { id: "treasurer",      tab: "Treasurer",  title: "Treasurer",      file: "Treasurer.csv", table: "treasurer" },
+    { id: "secretary",      tab: "Secretary",  title: "Secretary",      file: "Secretary.csv", table: "secretary" }
   ];
   const REFRESH_SECONDS = 60;   // set to 0 to turn off auto-refresh
   const MAX_CANDIDATES = 4;
@@ -281,7 +281,7 @@
   // ====== FREE PREDICTIONS: SUPABASE ======
   // 1) Run supabase-setup.sql in your Supabase project.
   // 2) Paste your Project URL and the *anon public* key below (never the service_role key).
-  const SUPABASE_URL = "lgftrxebijnlwrmguaxx.supabase.co";       // e.g. "https://abcdxyz.supabase.co"
+  const SUPABASE_URL = "https://lgftrxebijnlwrmguaxx.supabase.co";       // e.g. "https://abcdxyz.supabase.co"
   const SUPABASE_ANON_KEY = "sb_publishable_OduKGOr4gnR6XUpd1aUpEQ_GNd25wPf";  // e.g. "eyJhbGciOi..."
   const PREDICTIONS_ON = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
   const COOKIE_DAYS = 400;       // browsers cap cookie lifetime at about this
@@ -363,7 +363,7 @@
       if (!any) console.error("[Election] No race could be loaded. Check the file names in RACES, an ad blocker, or a Content-Security-Policy on your host.");
       updateTabs();
       render();
-      if ($("sidebar").classList.contains("open")) { loadTotals().then(renderPredict); }
+      if ($("sidebar").classList.contains("open")) { loadBoard().then(renderPredict); }
     } finally { loading = false; }
   }
 
@@ -568,69 +568,95 @@
     try { localStorage.setItem("mms_picks", JSON.stringify(p)); } catch (e) {}
   }
 
-  const sbHeaders = () => ({ apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" });
-  let crowd = {};   // race id -> { candidate: picks }
-  async function loadTotals() {
+  // New-style "sb_publishable_..." keys are not JWTs, so they go in the apikey header only.
+  // Old-style anon keys ("eyJ...") are JWTs and also go in Authorization.
+  const sbHeaders = () => {
+    const h = { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+    if (!SUPABASE_ANON_KEY.startsWith("sb_")) h.Authorization = "Bearer " + SUPABASE_ANON_KEY;
+    return h;
+  };
+  // One Supabase table per race (president, vice_president, treasurer, secretary).
+  // Each row: { name, position, predicted, actual, bets }.
+  let board = {};   // race id -> rows
+  async function loadBoard() {
     if (!PREDICTIONS_ON) return;
-    try {
-      const res = await fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/prediction_totals?select=race_id,candidate,picks", { headers: sbHeaders() });
-      if (!res.ok) throw new Error("status " + res.status);
-      const rows = await res.json(), next = {};
-      rows.forEach(r => { (next[r.race_id] = next[r.race_id] || {})[r.candidate] = r.picks; });
-      crowd = next;
-    } catch (e) { console.warn("[Predictions] Could not load totals:", e.message); }
+    const base = SUPABASE_URL.replace(/\/$/, "");
+    const next = {};
+    await Promise.all(RACES.map(async r => {
+      try {
+        const res = await fetch(base + "/rest/v1/" + r.table + "?select=name,position,predicted,actual,bets&order=position.asc,name.asc", { headers: sbHeaders() });
+        if (!res.ok) throw new Error("status " + res.status);
+        next[r.id] = await res.json();
+      } catch (e) { console.warn("[Predictions] Could not load table " + r.table + ": " + e.message); if (board[r.id]) next[r.id] = board[r.id]; }
+    }));
+    board = next;
   }
+  // Places one free bet through the place_bet() function. Returns "ok", "duplicate", "bad_candidate", ...
   async function submitPick(race, cand) {
-    const res = await fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/predictions", {
-      method: "POST",
-      headers: Object.assign(sbHeaders(), { Prefer: "return=minimal" }),
-      body: JSON.stringify({ device_id: deviceId(), race_id: race, candidate: cand })
+    const res = await fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/rpc/place_bet", {
+      method: "POST", headers: sbHeaders(),
+      body: JSON.stringify({ p_device: deviceId(), p_race: race, p_name: cand })
     });
-    if (res.status === 409) return "duplicate";
     if (!res.ok) throw new Error("status " + res.status);
-    return "ok";
+    return await res.json();
   }
 
   let busy = false;
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sumOf = a => a.reduce((x, y) => x + y, 0);
 
+  // The chart for each race reads the Supabase rows (name, predicted, actual, bets).
+  // If a race table has no rows yet, it falls back to the CSV so the chart is never empty.
+  function raceView(race) {
+    const rows = board[race.id], d = results[race.id];
+    if (rows && rows.length) return {
+      names: rows.map(r => r.name), actual: rows.map(r => Number(r.actual) || 0),
+      predicted: rows.map(r => Number(r.predicted) || 0), bets: rows.map(r => Number(r.bets) || 0), hasPred: true
+    };
+    if (d) return {
+      names: d.candidates, actual: d.totals, predicted: d.predicted || d.candidates.map(() => 0),
+      bets: d.candidates.map(() => 0), hasPred: !!d.predicted
+    };
+    return null;
+  }
+
   function renderPredict() {
     $("sbOff").hidden = PREDICTIONS_ON;
     const box = $("sbRaces"), picks = readPicks();
     box.innerHTML = "";
     RACES.forEach(race => {
-      const d = results[race.id];
+      const v = raceView(race);
       const sec = document.createElement("section");
       sec.className = "rc";
-      if (!d) {
+      if (!v) {
         sec.innerHTML = "<h4>" + esc(race.title) + '</h4><p class="st">Candidates have not loaded yet.</p>';
         box.appendChild(sec); return;
       }
-      const called = calledOf(d.totals), mine = picks[race.id], counts = crowd[race.id] || {};
-      const bets = d.candidates.map(c => counts[c] || 0);
-      const S = { a: sumOf(d.totals), p: d.predicted ? sumOf(d.predicted) : 0, b: sumOf(bets) };
-      const share = (v, tot) => tot ? Math.round((v / tot) * 100) : 0;
-      const st = called >= 0 ? "Race called for " + d.candidates[called] + ". Predictions are closed."
-               : mine ? "Your pick is locked in: " + mine + "."
+      const called = calledOf(v.actual), mine = picks[race.id];
+      const S = { a: sumOf(v.actual), p: sumOf(v.predicted), b: sumOf(v.bets) };
+      const share = (x, tot) => tot ? Math.round((x / tot) * 100) : 0;
+      const known = mine && v.names.includes(mine);
+      const st = called >= 0 ? "Race called for " + v.names[called] + ". Predictions are closed."
+               : known ? "Your pick is locked in: " + mine + "."
+               : mine ? "A pick from this device is already locked in."
                : "Pick who you think will win.";
 
       let h = "<h4>" + esc(race.title) + '</h4><p class="st">' + esc(st) + "</p>" +
               '<div class="legend"><span><i></i>Actual</span><span><i class="lp"></i>Predicted</span><span><i class="lb"></i>Bets</span></div>';
-      d.candidates.forEach((c, i) => {
-        const ap = share(d.totals[i], S.a), pp = d.predicted ? share(d.predicted[i], S.p) : 0, bp = share(bets[i], S.b);
-        h += '<div class="cg" style="--c:var(--c' + i + ')"><div class="cn">' + esc(c) + (mine === c ? '<span class="mine">Your pick</span>' : "") + "</div>" +
-          '<div class="brow a"><span class="bl">Actual</span><span class="bt"><span class="bf" style="display:block" data-w="' + ap + '"></span></span><span class="bv">' + d.totals[i] + " · " + ap + "%</span></div>" +
-          '<div class="brow p"><span class="bl">Predicted</span><span class="bt"><span class="bf" style="display:block" data-w="' + pp + '"></span></span><span class="bv">' + (d.predicted ? d.predicted[i] + " · " + pp + "%" : "n/a") + "</span></div>" +
-          '<div class="brow b"><span class="bl">Bets</span><span class="bt"><span class="bf" style="display:block" data-w="' + bp + '"></span></span><span class="bv">' + bets[i] + " · " + bp + "%</span></div></div>";
+      v.names.forEach((c, i) => {
+        const ap = share(v.actual[i], S.a), pp = share(v.predicted[i], S.p), bp = share(v.bets[i], S.b);
+        h += '<div class="cg" style="--c:var(--c' + (i % 4) + ')"><div class="cn">' + esc(c) + (mine === c ? '<span class="mine">Your pick</span>' : "") + "</div>" +
+          '<div class="brow a"><span class="bl">Actual</span><span class="bt"><span class="bf" style="display:block" data-w="' + ap + '"></span></span><span class="bv">' + v.actual[i] + " · " + ap + "%</span></div>" +
+          '<div class="brow p"><span class="bl">Predicted</span><span class="bt"><span class="bf" style="display:block" data-w="' + pp + '"></span></span><span class="bv">' + (v.hasPred ? v.predicted[i] + " · " + pp + "%" : "n/a") + "</span></div>" +
+          '<div class="brow b"><span class="bl">Bets</span><span class="bt"><span class="bf" style="display:block" data-w="' + bp + '"></span></span><span class="bv">' + v.bets[i] + " · " + bp + "%</span></div></div>";
       });
       h += '<div class="picks"></div>';
       sec.innerHTML = h;
       const pk = sec.querySelector(".picks");
-      pk.style.gridTemplateColumns = "repeat(" + Math.min(d.candidates.length, 2) + ", 1fr)";
-      d.candidates.forEach((c, i) => {
+      pk.style.gridTemplateColumns = "repeat(" + Math.min(v.names.length, 2) + ", 1fr)";
+      v.names.forEach((c, i) => {
         const btn = document.createElement("button");
-        btn.type = "button"; btn.style.setProperty("--c", "var(--c" + i + ")");
+        btn.type = "button"; btn.style.setProperty("--c", "var(--c" + (i % 4) + ")");
         btn.textContent = mine === c ? "Your pick: " + c : "Pick " + c;
         if (mine === c) btn.className = "mine";
         btn.disabled = !PREDICTIONS_ON || busy || !!mine || called >= 0;
@@ -651,9 +677,11 @@
     busy = true; renderPredict(); toast.textContent = "Saving your pick…";
     try {
       const r = await submitPick(race, cand);
-      savePick(race, cand);
-      toast.textContent = r === "duplicate" ? "This device already has a pick for this race." : "Pick saved: " + cand + ".";
-      await loadTotals();
+      if (r === "ok") { savePick(race, cand); toast.textContent = "Pick saved: " + cand + "."; }
+      else if (r === "duplicate") { savePick(race, "—"); toast.textContent = "This device already has a pick for this race."; }
+      else if (r === "bad_candidate") toast.textContent = "That candidate isn't set up for picks yet.";
+      else toast.textContent = "Could not save your pick (" + r + ").";
+      await loadBoard();
     } catch (e) {
       toast.textContent = "Could not save your pick. Check your connection and try again.";
     }
@@ -665,7 +693,7 @@
     sb.classList.toggle("open", open);
     sb.setAttribute("aria-hidden", String(!open));
     $("notch").setAttribute("aria-expanded", String(open));
-    if (open) { renderPredict(); $("closePredict").focus(); loadTotals().then(renderPredict); }
+    if (open) { renderPredict(); $("closePredict").focus(); loadBoard().then(renderPredict); }
     else $("notch").focus();
   }
   $("notch").addEventListener("click", () => setSidebar(!$("sidebar").classList.contains("open")));
