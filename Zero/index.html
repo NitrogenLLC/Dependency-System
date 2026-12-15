@@ -113,13 +113,13 @@
   .cards[data-n="1"] .foot { text-align: right; }
   .cards[data-n="3"] .total, .cards[data-n="4"] .total { font-size: 84px; }
   .cards[data-n="3"] .name, .cards[data-n="4"] .name { font-size: 21px; }
-  .colornote { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); }
   .empty { margin: 48px 0 0; font-size: 22px; color: var(--muted); max-width: 640px; }
 
   /* ---------- Footer ---------- */
   footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--rule); padding: 8px 0 10px; }
   footer p { margin: 0; font-size: 13px; color: var(--muted); }
   footer p + p { margin-top: 2px; }
+  footer p strong { color: var(--ink); font-weight: 800; }
   footer img { height: 44px; width: auto; max-width: 300px; object-fit: contain; display: block; background: var(--chip); padding: 4px 8px; border-radius: 6px; }
 
   /* ---------- Free predictions (right sidebar, hidden by default) ---------- */
@@ -215,13 +215,13 @@
       <div class="cards" id="cards"></div>
     </div>
     <p class="empty" id="empty">Loading results…</p>
-    <p class="colornote">Note: The colors used here do not relate to any political party. They are used only for design, style, and to tell candidates apart.</p>
   </section>
 
   <footer>
     <div>
       <p>QuantumElection is a trademark of Freedom News, a company of Nitrogen LLC. | All data shown is by Freedom News, an independent and unbiased media company.</p>
       <p>Free predictions are for entertainment only and have no cash value. Problem gambling help: call 1-800-GAMBLER (1-800-426-2537).</p>
+      <p><strong>The colors used on this page do not relate to any political party. They are used only for design, style, and to tell candidates apart.</strong></p>
     </div>
     <img src="https://raw.githubusercontent.com/republic-of-freedom/Quantum-Election/refs/heads/main/Prerequisites/Freedom%20News%20Logo%20(No%20BG).png"
          alt="Freedom News logo" onerror="this.style.display='none'">
