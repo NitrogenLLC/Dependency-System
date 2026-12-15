@@ -113,6 +113,7 @@
   .cards[data-n="1"] .foot { text-align: right; }
   .cards[data-n="3"] .total, .cards[data-n="4"] .total { font-size: 84px; }
   .cards[data-n="3"] .name, .cards[data-n="4"] .name { font-size: 21px; }
+  .colornote { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); }
   .empty { margin: 48px 0 0; font-size: 22px; color: var(--muted); max-width: 640px; }
 
   /* ---------- Footer ---------- */
@@ -214,6 +215,7 @@
       <div class="cards" id="cards"></div>
     </div>
     <p class="empty" id="empty">Loading results…</p>
+    <p class="colornote">Note: The colors used here do not relate to any political party. They are used only for design, style, and to tell candidates apart.</p>
   </section>
 
   <footer>
@@ -597,7 +599,11 @@
       method: "POST", headers: sbHeaders(),
       body: JSON.stringify({ p_device: deviceId(), p_race: race, p_name: cand })
     });
-    if (!res.ok) throw new Error("status " + res.status);
+    if (!res.ok) {
+      let msg = "";
+      try { const j = await res.json(); msg = j.message || j.hint || j.error || ""; } catch (e) {}
+      throw new Error(res.status + (msg ? " " + msg : ""));
+    }
     return await res.json();
   }
 
@@ -683,7 +689,8 @@
       else toast.textContent = "Could not save your pick (" + r + ").";
       await loadBoard();
     } catch (e) {
-      toast.textContent = "Could not save your pick. Check your connection and try again.";
+      console.error("[Predictions] place_bet failed:", e);
+      toast.textContent = "Could not save your pick (" + (e && e.message ? e.message : "no connection") + ").";
     }
     busy = false; renderPredict();
   }
