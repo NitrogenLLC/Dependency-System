@@ -207,45 +207,23 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .ticker { overflow-x: auto; } .track { padding-left: 150px; }
   }
-  /* ===== Tactical HUD additions ===== */
-  .logo .mk{display:grid;place-items:center;width:32px;height:32px;background:var(--blue);font-size:15px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
-  .search{flex:1;max-width:460px;min-width:160px}
-  .hw{display:flex;gap:24px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
-  .stats{display:flex;gap:10px}.st{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--red);padding:10px 16px;min-width:116px}
-  .st b{display:block;font:600 22px var(--mono)}.st span{font:500 10.5px var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
-  .sort{background:var(--surface);border:1px solid var(--rule);padding:7px 10px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
-  .pill{transition:box-shadow .4s,border-color .4s}.pill.up{border-color:var(--yes);box-shadow:0 0 16px rgba(90,155,255,.6)}.pill.dn{border-color:var(--no);box-shadow:0 0 16px rgba(255,84,104,.6)}
-  .btn.go-y{background:var(--blue)}.btn.go-n{background:var(--red)}
-  .hd{display:flex;gap:12px;align-items:flex-start;padding-top:4px}
-  .av{flex:none;width:42px;height:42px;display:grid;place-items:center;font:800 22px var(--display);color:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
-  .q{flex:1;cursor:pointer;font-size:22px}.q:hover{color:var(--blue-t)}
-  .gw{position:relative;flex:none}.gw small{display:block;text-align:center;font:600 9.5px var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:-2px}
-  .gauge{width:72px;height:44px;display:block}.gt,.gf{fill:none;stroke-width:6}.gt{stroke:var(--track)}
-  .gf{stroke:var(--yes);transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 4px rgba(90,155,255,.8))}.gauge text{fill:var(--ink);font:600 15px var(--mono)}
-  .dl{position:absolute;right:-6px;top:-10px;font:700 11px var(--mono);opacity:0}.dl.up{color:var(--yes);animation:dlp 4s both}.dl.dn{color:var(--no);animation:dlp 4s both}
-  .sides b{font-family:var(--mono);margin-left:6px}
-  .fx{position:absolute;inset:0;pointer-events:none}
-  .pf{position:absolute;left:50%;top:44%;font:800 30px var(--display);letter-spacing:.04em;white-space:nowrap;animation:flo 2.2s ease-out forwards;text-shadow:0 0 18px currentColor,0 2px 10px #000}.pf.y{color:var(--yes)}.pf.n{color:var(--no)}
+
+  /* ===== live bet effects (added to the original look) ===== */
+  .odds{position:relative}.fx{position:absolute;inset:0;pointer-events:none}
+  .dl{position:absolute;right:0;top:-8px;font:700 11px var(--mono);opacity:0}.dl.up{color:var(--yes);animation:dlp 4s both}.dl.dn{color:var(--no);animation:dlp 4s both}
+  .pf{position:absolute;left:50%;top:42%;font:800 32px var(--display);letter-spacing:.04em;white-space:nowrap;animation:flo 2.2s ease-out forwards;text-shadow:0 0 18px currentColor,0 2px 10px #000}.pf.y{color:var(--yes)}.pf.n{color:var(--no)}
   .card.fl-yes{border-color:var(--yes);box-shadow:0 0 0 1px var(--yes),0 0 30px rgba(90,155,255,.55)}.card.fl-no{border-color:var(--no);box-shadow:0 0 0 1px var(--no),0 0 30px rgba(255,84,104,.55)}
   .card.fl-yes::after,.card.fl-no::after{content:"";position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.2),transparent);animation:scan .9s ease-out both}
-  .grid.intro .gf{animation:gfill 1s ease-out both}
-  .sk{height:176px;border:1px solid var(--rule);background:linear-gradient(100deg,var(--surface) 30%,var(--raise) 50%,var(--surface) 70%) 0 0/300% 100%;animation:shim 1.4s linear infinite}
+  .pill{transition:box-shadow .4s,border-color .4s}.pill.up{border-color:var(--yes);box-shadow:0 0 16px rgba(90,155,255,.6)}.pill.dn{border-color:var(--no);box-shadow:0 0 16px rgba(255,84,104,.6)}
   #toasts{position:fixed;left:16px;bottom:16px;z-index:120;display:grid;gap:8px;width:min(350px,calc(100vw - 32px))}
   .toast{display:flex;gap:12px;align-items:center;background:var(--raise);border:1px solid var(--rule);border-left:4px solid var(--yes);padding:9px 14px 12px;cursor:pointer;font-size:13px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);animation:tin .35s ease-out both}
-  .toast.n{border-left-color:var(--no)}.toast>b{font:800 28px var(--display);letter-spacing:.02em}.toast.y>b{color:var(--yes)}.toast.n>b{color:var(--no)}
+  .toast.n{border-left-color:var(--no)}.toast>b{font:800 28px var(--display)}.toast.y>b{color:var(--yes)}.toast.n>b{color:var(--no)}
   .toast strong{font-family:var(--mono)}.toast span{display:block;color:var(--muted);font:500 11px var(--mono)}.toast.out{animation:tout .3s forwards}
   .cf{position:fixed;inset:0;pointer-events:none;z-index:200}
-  .mh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.mh h2{margin:0;font-size:26px}.mh .sub{margin:2px 0 0;font:500 11.5px var(--mono);letter-spacing:.04em;text-transform:uppercase}
-  .big{font:800 58px/1 var(--display);color:var(--yes)}.big small{font:500 12px var(--mono);color:var(--muted);margin-left:10px;letter-spacing:.1em;text-transform:uppercase}
-  .pb{height:10px;background:var(--red);margin:10px 0 16px;position:relative;overflow:hidden}.pb i{display:block;height:100%;background:var(--blue);transition:width .6s}
-  .pb::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.6);z-index:1}
-  .qk{display:flex;gap:6px;margin:0 0 10px}.qk button{flex:1;background:var(--surface);border:1px solid var(--rule);padding:6px;font:600 12px var(--mono);letter-spacing:.06em}.qk button:hover{border-color:var(--ink)}
-  @keyframes gfill{from{stroke-dasharray:0 88}}@keyframes shim{to{background-position:-300% 0}}@keyframes scan{from{transform:translateY(-50px)}to{transform:translateY(240px);opacity:0}}
+  @keyframes scan{from{transform:translateY(-50px)}to{transform:translateY(240px);opacity:0}}
   @keyframes dlp{0%{opacity:0;transform:translateY(4px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
   @keyframes flo{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-80px)}}
   @keyframes tin{from{opacity:0;transform:translateX(-30px)}}@keyframes tout{to{opacity:0;transform:translateX(-30px)}}
-  @media(max-width:760px){.search{order:3;max-width:none;flex-basis:100%}.stats{display:none}}
-
 </style>
 </head>
 <body>
@@ -253,11 +231,10 @@
 <header>
   <div class="wrap">
     <div class="bar">
-      <h1 class="logo"><span class="mk">&#9733;</span><span class="nm">America's Bet</span> <span class="free">FREE PLAY</span></h1>
-      <input class="search" id="search" type="search" placeholder="Search markets" aria-label="Search markets">
+      <h1 class="logo"><span class="nm">America's Bet</span> <span class="free">FREE PLAY</span></h1>
       <div class="acct">
-        <span class="pill" id="credits" title="Virtual credits. No cash value."><b id="cv">…</b><small>credits</small></span>
-        <span class="pill" id="tokens" title="Tokens refill 10 per hour, up to 50 a day. Some games are free." hidden><b id="tv">…</b><small>tokens</small></span>
+        <span class="pill" id="credits" title="Virtual credits. No cash value.">… <small>credits</small></span>
+        <span class="pill" id="tokens" title="Tokens refill 10 per hour, up to 50 a day. Some games are free." hidden>… <small>tokens</small></span>
         <button type="button" class="btn" id="bonus" hidden>Claim +200</button>
         <button type="button" class="btn ghost" id="nameBtn">Set name</button>
       </div>
@@ -272,15 +249,12 @@
 </header>
 <div class="ticker" id="ticker" aria-label="Live numbers from Kalshi and Polymarket" hidden><span class="lbl"><i class="live"></i>LIVE INTEL</span><div class="track" id="track"></div></div>
 
-<section class="hero"><div class="wrap hw">
-  <div>
-    <p class="kick"><i class="live" style="background:var(--red-t)"></i> Free-play prediction market</p>
-    <h2>America's <em>Prediction</em> <u>Market</u></h2>
-    <p class="lead">Bet on anything. Sports, games, events, chances, luck. Whatever it is, we are ready!</p>
-    <p class="fine">AMERICA'S BET is a prediction market. You must be 18+ to bet. Read our <button type="button" class="lnk" id="legalBtn">governing legal documents</button> before use.</p>
-    <span class="tk">Some games are free, others cost tokens &middot; 10 tokens per hour &middot; up to 50 tokens a day</span>
-  </div>
-  <div class="stats" id="stats"></div>
+<section class="hero"><div class="wrap">
+  <p class="kick"><i class="live" style="background:var(--red-t)"></i> Free-play prediction market</p>
+  <h2>America's <em>Prediction</em> <u>Market</u></h2>
+  <p class="lead">Bet on anything. Sports, games, events, chances, luck. Whatever it is, we are ready!</p>
+  <p class="fine">AMERICA'S BET is a prediction market. You must be 18+ to bet. Read our <button type="button" class="lnk" id="legalBtn">governing legal documents</button> before use.</p>
+  <span class="tk">Some games are free, others cost tokens &middot; 10 tokens per hour &middot; up to 50 tokens a day</span>
 </div></section>
 
 <main class="wrap" id="main" aria-live="polite"></main>
@@ -353,6 +327,7 @@
   let markets = [], board = [], myBets = [], player = null;
   let tab = "markets", cat = "All", query = "", failed = false, introDone = false;
   let intel = { poly: null, kalshi: null, at: null };
+  let loaded = false, own = {}, pend = [], lastC = null;
 
   const tokenCost = m => Number(m.token_cost || 0);
   const costText = m => tokenCost(m) > 0 ? tokenCost(m) + " tokens to play" : "Free to play";
@@ -369,16 +344,28 @@
     return "Closes in " + Math.round(h / 24) + " days";
   }
 
-  let loaded = false, sort = "hot", lastC = null, own = {};
-  const yp = m => Math.round(yesPrice(m) * 100);
+  async function refresh() {
+    if (!ON) { render(); return; }
+    try {
+      const [m, lb, pl] = await Promise.all([
+        api("ab_markets?select=*&order=closes_at.asc"),
+        api("ab_leaderboard?select=nickname,credits&order=credits.desc"),
+        rpc("ab_player", { p_device: deviceId() })
+      ]);
+      pend = applyMarkets(m); board = lb; player = pl; failed = false;
+      if (tab === "mybets") myBets = await rpc("ab_my_bets", { p_device: deviceId() });
+    } catch (e) { console.warn("[America's Bet]", e.message); failed = true; }
+    renderAccount(); render(); if (!failed) loaded = true; updateOpen(); fx(pend); pend = [];
+  }
+
+  // ====== Live bets: spot new money between refreshes ======
+  const cardEl = k => document.querySelector('.card[data-slug="' + CSS.escape(k) + '"]');
   const sig = () => markets.map(m => m.slug + m.status).join();
-  const cardEl = s => document.querySelector('.card[data-slug="' + CSS.escape(s) + '"]');
   function tween(el, a, b) {
     if (!el) return; if (a === b) { el.textContent = fmt(b); return; }
     const t0 = performance.now();
     (function f(t) { const k = Math.min(1, (t - t0) / 700); el.textContent = fmt(Math.round(a + (b - a) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(f); })(t0);
   }
-  // Compare new data with old: anything that grew is somebody's bet.
   function applyMarkets(n) {
     const old = new Map(markets.map(m => [m.slug, m])), ev = []; markets = n;
     if (!loaded) return ev;
@@ -391,44 +378,30 @@
     });
     return ev;
   }
-  async function refresh() {
-    if (!ON) { render(); return; }
-    try {
-      const [m, lb, pl] = await Promise.all([
-        api("ab_markets?select=*&order=closes_at.asc"),
-        api("ab_leaderboard?select=nickname,credits&order=credits.desc"),
-        rpc("ab_player", { p_device: deviceId() })
-      ]);
-      const ev = applyMarkets(m); board = lb; player = pl; failed = false;
-      if (tab === "mybets") myBets = await rpc("ab_my_bets", { p_device: deviceId() });
-      loaded = true; renderAccount(); render(); updateOpen(); fx(ev); return;
-    } catch (e) { console.warn("[America's Bet]", e.message); failed = true; }
-    renderAccount(); render();
-  }
   async function pollMarkets() {
     if (!ON || document.hidden || !loaded) return;
     let n; try { n = await api("ab_markets?select=*&order=closes_at.asc"); } catch (e) { return; }
-    const s = sig(), ev = applyMarkets(n);
-    if (tab === "markets") { if (sig() !== s) render(); else markets.forEach(patchCard); }
-    renderStats(); updateOpen(); fx(ev);
+    const k = sig(), ev = applyMarkets(n);
+    if (tab === "markets") { if (sig() !== k) render(); else markets.forEach(patchCard); }
+    updateOpen(); fx(ev);
   }
   function patchCard(m) {
     const el = cardEl(m.slug); if (!el) return;
-    const p = yp(m), old = Number(el.dataset.p), vol = m.yes_staked + m.no_staked, pb = el.querySelector(".pool b");
-    el.querySelector(".gf").style.strokeDasharray = (p * .8796).toFixed(1) + " 88";
-    el.querySelector("text").textContent = p + "%";
-    el.querySelector(".by b").textContent = p + "¢"; el.querySelector(".bn b").textContent = (100 - p) + "¢";
+    const y = Math.round(yesPrice(m) * 100), old = Number(el.dataset.p), vol = m.yes_staked + m.no_staked, pb = el.querySelector(".pool b");
+    el.querySelector(".py").textContent = y; el.querySelector(".pn").textContent = 100 - y;
+    el.querySelector(".split .y").style.width = y + "%"; el.querySelector(".split .n").style.width = (100 - y) + "%";
     el.querySelectorAll(".sides button").forEach(b => { b.disabled = !isOpen(m); });
     tween(pb, Number(pb.dataset.v), vol); pb.dataset.v = vol;
     el.querySelector(".bt").textContent = fmt(m.bettors) + (m.bettors === 1 ? " bettor" : " bettors");
     el.querySelector(".cl").textContent = closesText(m);
-    if (p !== old) { const d = el.querySelector(".dl"); d.className = "dl"; void d.offsetWidth; d.textContent = (p > old ? "▲" : "▼") + Math.abs(p - old); d.className = "dl " + (p > old ? "up" : "dn"); }
-    el.dataset.p = p;
+    if (y !== old) { const d = el.querySelector(".dl"); d.className = "dl"; void d.offsetWidth; d.textContent = (y > old ? "▲" : "▼") + Math.abs(y - old); d.className = "dl " + (y > old ? "up" : "dn"); }
+    el.dataset.p = y;
   }
   function toast(e) {
     const box = $("toasts"); while (box.children.length >= 4) box.firstChild.remove();
-    const d = document.createElement("div"); d.className = "toast " + (e.side === "yes" ? "y" : "n"); d.dataset.open = e.slug;
+    const d = document.createElement("div"); d.className = "toast " + (e.side === "yes" ? "y" : "n");
     d.innerHTML = "<b>+" + fmt(e.amt) + "</b><div>" + (e.who || "Someone") + " bet <strong>" + e.side.toUpperCase() + "</strong>" + (e.n > 1 ? " · " + e.n + " bets" : "") + "<span>" + esc(clip(e.q, 56)) + "</span></div>";
+    d.addEventListener("click", () => { if ($("scrim").hidden) openBet(e.slug, e.side); });
     box.appendChild(d); setTimeout(() => { d.classList.add("out"); setTimeout(() => d.remove(), 300); }, 6000);
   }
   function pop(e) {
@@ -453,24 +426,17 @@
     if (!bet || $("scrim").hidden || !$("est")) return;
     const m = markets.find(x => x.slug === bet.mk.slug); if (m) { bet.mk = m; est(); }
   }
-  function renderStats() {
-    const v = m => m.yes_staked + m.no_staked;
-    $("stats").innerHTML = [[markets.filter(isOpen).length, "Live markets"], [fmt(markets.reduce((s, m) => s + v(m), 0)), "Credits in play"], [fmt(markets.reduce((s, m) => s + m.bettors, 0)), "Bets placed"]]
-      .map(x => '<div class="st"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>").join("");
-  }
 
   // ====== Header ======
   function renderAccount() {
-    const ok = player && player.status === "ok", c = ok ? Number(player.credits) : null;
-    if (c != null) {
-      tween($("cv"), lastC == null ? c : lastC, c);
-      if (lastC != null && c !== lastC) { const p = $("credits"); p.classList.add(c > lastC ? "up" : "dn"); setTimeout(() => p.classList.remove("up", "dn"), 900); }
-      lastC = c;
-    } else $("cv").textContent = "…";
-    const tk = $("tokens"), has = ok && player.tokens != null; tk.hidden = !has; if (has) $("tv").textContent = fmt(player.tokens);
+    const nc = player && player.status === "ok" ? Number(player.credits) : null;
+    if (nc != null && lastC != null && nc !== lastC) { const p = $("credits"); p.classList.add(nc > lastC ? "up" : "dn"); setTimeout(() => p.classList.remove("up", "dn"), 900); }
+    if (nc != null) lastC = nc;
+    $("credits").innerHTML = (player && player.status === "ok" ? fmt(player.credits) : "…") + " <small>credits</small>";
+    const tk = $("tokens"), hasTk = player && player.status === "ok" && player.tokens != null;
+    tk.hidden = !hasTk; if (hasTk) tk.innerHTML = fmt(player.tokens) + " <small>tokens</small>";
     $("bonus").hidden = !(player && player.bonus_ready);
     $("nameBtn").textContent = player && player.nickname ? player.nickname : "Set name";
-    renderStats();
   }
 
   // ====== Views ======
@@ -485,31 +451,27 @@
     else main.innerHTML = leadersView();
   }
 
-  function avatar(m) {
-    let h = 0; for (const ch of m.category + m.slug) h = (h * 31 + ch.charCodeAt(0)) % 360;
-    return '<span class="av" style="background:linear-gradient(135deg,hsl(' + h + ' 65% 50%),hsl(' + ((h + 50) % 360) + ' 65% 32%))">' + esc(m.question.replace(/^(will|is|does|who|what)\s+/i, "").charAt(0).toUpperCase()) + "</span>";
-  }
-  function gauge(p) {
-    return '<div class="gw"><svg class="gauge" viewBox="0 0 68 42" aria-hidden="true"><path class="gt" d="M6 36A28 28 0 0 1 62 36"/><path class="gf" d="M6 36A28 28 0 0 1 62 36" style="stroke-dasharray:' + (p * .8796).toFixed(1) + ' 88"/><text x="34" y="34" text-anchor="middle">' + p + '%</text></svg><small>chance</small><span class="dl"></span></div>';
-  }
   function marketsView() {
-    if (!loaded) return '<div class="grid">' + '<div class="sk"></div>'.repeat(8) + "</div>";
-    const cats = ["All", ...new Set(markets.map(m => m.category))], q = query.trim().toLowerCase(), vol = m => m.yes_staked + m.no_staked;
-    const K = { hot: (a, b) => vol(b) + b.bettors * 50 - vol(a) - a.bettors * 50, soon: (a, b) => new Date(a.closes_at) - new Date(b.closes_at), pool: (a, b) => vol(b) - vol(a) };
-    const list = markets.filter(m => (cat === "All" || m.category === cat) && (sort !== "free" || !tokenCost(m)) && (!q || (m.question + " " + (m.description || "")).toLowerCase().includes(q)));
-    list.sort((a, b) => (isOpen(b) - isOpen(a)) || (K[sort] || K.hot)(a, b));
+    const cats = ["All", ...Array.from(new Set(markets.map(m => m.category)))];
+    const q = query.trim().toLowerCase();
+    let list = markets.filter(m => (cat === "All" || m.category === cat) && (!q || (m.question + " " + (m.description || "")).toLowerCase().includes(q)));
+    list = list.slice().sort((a, b) => (isOpen(b) - isOpen(a)) || (new Date(a.closes_at) - new Date(b.closes_at)));
     let h = '<div class="tools"><div class="chips">' + cats.map(c => '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + "</button>").join("") +
-      '</div><select class="sort" id="sort" aria-label="Sort">' + [["hot", "Trending"], ["soon", "Closing soon"], ["pool", "Biggest pool"], ["free", "Free games"]].map(o => '<option value="' + o[0] + '"' + (o[0] === sort ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select></div>";
+            '</div><input class="search" id="search" type="search" placeholder="Search markets" aria-label="Search markets" value="' + esc(query) + '"></div>';
     if (!list.length) return h + '<p class="empty">No markets match.</p>';
     h += '<div class="grid' + (introDone ? "" : " intro") + '">' + list.map(card).join("") + "</div>"; introDone = true;
     return h;
   }
+
   function card(m) {
-    const p = yp(m), dis = isOpen(m) ? "" : " disabled", vol = m.yes_staked + m.no_staked, s = esc(m.slug);
-    return '<article class="card" data-slug="' + s + '" data-p="' + p + '"><i class="br tl"></i><i class="br brr"></i><div class="fx"></div><div class="hd">' + avatar(m) + '<h2 class="q" data-open="' + s + '">' + esc(m.question) + "</h2>" + gauge(p) + "</div>" +
-      '<div class="sides"><button type="button" class="by" data-bet="' + s + '" data-side="yes"' + dis + ">Yes <b>" + p + '¢</b></button><button type="button" class="bn" data-bet="' + s + '" data-side="no"' + dis + ">No <b>" + (100 - p) + "¢</b></button></div>" +
-      '<div class="meta"><span><span class="tag">' + esc(m.category) + '</span> <span class="cost ' + (tokenCost(m) > 0 ? "paid" : "free") + '">' + esc(costText(m)) + '</span></span><span class="pool"><b data-v="' + vol + '">' + fmt(vol) + '</b> cr vol.</span></div>' +
-      '<div class="meta"><span class="bt">' + fmt(m.bettors) + (m.bettors === 1 ? " bettor" : " bettors") + '</span><span class="cl">' + esc(closesText(m)) + "</span></div></article>";
+    const y = Math.round(yesPrice(m) * 100), open = isOpen(m), vol = m.yes_staked + m.no_staked, s = esc(m.slug);
+    return '<article class="card" data-slug="' + s + '" data-p="' + y + '"><i class="br tl"></i><i class="br brr"></i><div class="fx"></div><div class="top"><span class="grp"><span class="tag">' + esc(m.category) + '</span><span class="cost ' + (tokenCost(m) > 0 ? "paid" : "free") + '">' + esc(costText(m)) + '</span></span><span class="state cl">' + esc(closesText(m)) + "</span></div>" +
+      '<h2 class="q">' + esc(m.question) + "</h2>" + (m.description ? '<p class="desc">' + esc(m.description) + "</p>" : "") +
+      '<div class="odds"><span class="dl"></span><div class="pcts"><span class="y">Yes <span class="py">' + y + '</span>%</span><span class="n">No <span class="pn">' + (100 - y) + '</span>%</span></div>' +
+      '<div class="split" role="img" aria-label="Yes ' + y + ' percent, No ' + (100 - y) + ' percent"><i class="y" style="width:' + y + '%"></i><i class="n" style="width:' + (100 - y) + '%"></i></div></div>' +
+      '<div class="sides"><button type="button" class="by" data-bet="' + s + '" data-side="yes"' + (open ? "" : " disabled") + ">Bet Yes</button>" +
+      '<button type="button" class="bn" data-bet="' + s + '" data-side="no"' + (open ? "" : " disabled") + ">Bet No</button></div>" +
+      '<div class="meta"><span class="pool"><b data-v="' + vol + '">' + fmt(vol) + '</b> credits in the pool</span><span class="bt">' + fmt(m.bettors) + (m.bettors === 1 ? " bettor" : " bettors") + "</span></div></article>";
   }
 
   function myBetsView() {
@@ -624,36 +586,30 @@
   let bet = null;
   function openBet(slug, side) {
     if (!ageOK()) { openGate(); return; }
-    const mk = markets.find(x => x.slug === slug); if (!mk) return;
-    const have = player && player.status === "ok" ? Number(player.credits) : 0, max = Math.max(MIN_BET, Math.min(MAX_BET, have)), c = tokenCost(mk);
-    bet = { mk, side, amount: Math.min(50, max) };
-    const m = openModal('<div class="mh">' + avatar(mk) + "<div><h2>" + esc(mk.question) + '</h2><p class="sub">' + esc(mk.category) + " · " + esc(closesText(mk)) + " · " + (c > 0 ? c + " tokens to play" : "Free to play") + "</p></div></div>" +
-      (mk.description ? "<p>" + esc(mk.description) + "</p>" : "") + '<div class="big" id="mp"></div><div class="pb"><i id="mpb"></i></div>' +
-      '<div class="seg2" role="group" aria-label="Your pick"><button type="button" class="y" data-s="yes"></button><button type="button" class="n" data-s="no"></button></div>' +
-      '<div class="amt"><input type="range" id="rng" min="' + MIN_BET + '" max="' + max + '" value="' + bet.amount + '" aria-label="Stake"><input type="number" id="num" min="' + MIN_BET + '" max="' + max + '" value="' + bet.amount + '" aria-label="Stake in credits"></div>' +
-      '<div class="qk"><button type="button" data-add="10">+10</button><button type="button" data-add="50">+50</button><button type="button" data-add="100">+100</button><button type="button" data-add="max">Max</button></div>' +
-      '<div class="est" id="est"></div><p class="msg" id="bmsg" role="status">One bet per market on this device. Stake ' + MIN_BET + " to " + MAX_BET + ' credits. Free play, no cash value.</p>' +
-      '<div class="acts"><button type="button" class="btn ghost" id="bCancel">Cancel</button><button type="button" class="btn" id="bGo">Place free bet</button></div>', true);
-    m.querySelectorAll(".seg2 button").forEach(b => b.addEventListener("click", () => { bet.side = b.dataset.s; est(); }));
-    const set = v => { v = Math.max(MIN_BET, Math.min(max, Math.round(Number(v) || MIN_BET))); bet.amount = v; $("rng").value = v; $("num").value = v; est(); };
+    const mk = markets.find(x => x.slug === slug); if (!mk || !isOpen(mk)) return;
+    const have = player && player.status === "ok" ? Number(player.credits) : 0;
+    const max = Math.min(MAX_BET, have);
+    bet = { mk, side, amount: Math.min(50, Math.max(MIN_BET, max)) };
+    const m = openModal('<h2>' + esc(mk.question) + '</h2><p>One bet per market on this device. Stake ' + MIN_BET + " to " + MAX_BET + ' credits. Free play, no cash value.' + (tokenCost(mk) > 0 ? ' This game costs <strong>' + tokenCost(mk) + ' tokens</strong>.' : ' This game is free.') + '</p>' +
+      '<div class="seg2" role="group" aria-label="Your pick"><button type="button" class="y" data-s="yes" aria-pressed="' + (side === "yes") + '">Yes</button><button type="button" class="n" data-s="no" aria-pressed="' + (side === "no") + '">No</button></div>' +
+      '<div class="amt"><input type="range" id="rng" min="' + MIN_BET + '" max="' + Math.max(max, MIN_BET) + '" value="' + bet.amount + '" aria-label="Stake"><input type="number" id="num" min="' + MIN_BET + '" max="' + Math.max(max, MIN_BET) + '" value="' + bet.amount + '" aria-label="Stake in credits"></div>' +
+      '<div class="est" id="est"></div><p class="msg" id="bmsg" role="status"></p>' +
+      '<div class="acts"><button type="button" class="btn ghost" id="bCancel">Cancel</button><button type="button" class="btn" id="bGo">Place free bet</button></div>');
+    m.querySelectorAll(".seg2 button").forEach(b => b.addEventListener("click", () => { bet.side = b.dataset.s; m.querySelectorAll(".seg2 button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); est(); }));
+    const set = v => { v = Math.max(MIN_BET, Math.min(Math.max(max, MIN_BET), Math.round(Number(v) || MIN_BET))); bet.amount = v; $("rng").value = v; $("num").value = v; est(); };
     $("rng").addEventListener("input", e => set(e.target.value));
     $("num").addEventListener("change", e => set(e.target.value));
-    m.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => set(b.dataset.add === "max" ? max : bet.amount + Number(b.dataset.add))));
     $("bCancel").addEventListener("click", closeModal);
     $("bGo").addEventListener("click", placeBet);
-    if (!isOpen(mk)) { $("bGo").disabled = true; $("bmsg").textContent = closesText(mk) + ". Betting is closed."; }
-    else if (have < MIN_BET) { $("bGo").disabled = true; $("bmsg").textContent = "Not enough credits. Claim your daily bonus or wait for a market to resolve."; }
+    if (have < MIN_BET) { $("bGo").disabled = true; $("bmsg").textContent = "Not enough credits. Claim your daily bonus or wait for a market to resolve."; }
     est();
   }
   function est() {
-    if (!bet || $("scrim").hidden || !$("est")) return;
-    const mk = bet.mk, a = bet.amount, s = bet.side, Y = s === "yes", p = yp(mk);
-    const total = mk.yes_staked + mk.no_staked + a, win = (Y ? mk.yes_staked : mk.no_staked) + a, pay = Math.floor(a * total / win);
-    $("mp").innerHTML = p + "%<small>chance of Yes</small>"; $("mpb").style.width = p + "%";
-    const bs = document.querySelectorAll(".seg2 button"); bs[0].textContent = "Buy Yes " + p + "¢"; bs[1].textContent = "Buy No " + (100 - p) + "¢";
-    bs[0].setAttribute("aria-pressed", String(Y)); bs[1].setAttribute("aria-pressed", String(!Y));
-    $("bGo").className = "btn " + (Y ? "go-y" : "go-n"); $("bGo").textContent = "Buy " + (Y ? "Yes" : "No") + " · " + fmt(a) + " cr";
-    $("est").innerHTML = "If " + s.toUpperCase() + " wins you'd get about <b>" + fmt(pay) + "</b> credits back (<b>" + (pay / a).toFixed(2) + "x</b>, profit <b>+" + fmt(pay - a) + "</b>). This changes as others bet.";
+    const mk = bet.mk, a = bet.amount, ys = mk.yes_staked, ns = mk.no_staked;
+    const total = ys + ns + a, win = (bet.side === "yes" ? ys : ns) + a;
+    const pay = Math.floor(a * total / win), p = yesPrice(mk);
+    const chance = Math.round((bet.side === "yes" ? p : 1 - p) * 100);
+    $("est").innerHTML = "Right now " + esc(bet.side.toUpperCase()) + " is at <b>" + chance + "%</b>. If " + esc(bet.side.toUpperCase()) + " wins you'd get about <b>" + fmt(pay) + "</b> credits back (" + (pay / a).toFixed(2) + "x). This changes as others bet.";
   }
   const ERR = {
     no_tokens: "Not enough tokens. Tokens refill 10 per hour, up to 50 a day.", 
@@ -661,15 +617,11 @@
     bad_amount: "Pick a stake between " + MIN_BET + " and " + MAX_BET + ".", bad_market: "That market no longer exists.", bad_side: "Pick Yes or No.", bad_device: "Could not identify this device."
   };
   async function placeBet() {
-    const msg = $("bmsg"), go = $("bGo"), b = bet;
+    const msg = $("bmsg"), go = $("bGo");
     go.disabled = true; msg.textContent = "Placing your bet…";
     try {
-      const r = await rpc("ab_place_bet", { p_device: deviceId(), p_slug: b.mk.slug, p_side: b.side, p_amount: b.amount });
-      if (r.status === "ok") {
-        const bx = go.getBoundingClientRect(); closeModal(); own[b.mk.slug] = { side: b.side, amount: b.amount };
-        await refresh(); confetti(bx.left + bx.width / 2, bx.top);
-        fx([{ slug: b.mk.slug, side: b.side, amt: b.amount, who: "You", q: b.mk.question }]); return;
-      }
+      const r = await rpc("ab_place_bet", { p_device: deviceId(), p_slug: bet.mk.slug, p_side: bet.side, p_amount: bet.amount });
+      if (r.status === "ok") { const bx = go.getBoundingClientRect(), b = bet; closeModal(); own[b.mk.slug] = { side: b.side, amount: b.amount }; await refresh(); confetti(bx.left + bx.width / 2, bx.top); fx([{ slug: b.mk.slug, side: b.side, amt: b.amount, who: "You", q: b.mk.question }]); return; }
       msg.textContent = ERR[r.status] || "Could not place bet (" + r.status + ").";
       if (r.credits != null && player) { player.credits = r.credits; renderAccount(); }
     } catch (e) { msg.textContent = "Could not place bet (" + e.message + ")."; }
@@ -703,9 +655,7 @@
     else if (t.dataset.cat) { cat = t.dataset.cat; render(); }
     else if (t.dataset.bet) openBet(t.dataset.bet, t.dataset.side);
   });
-  document.addEventListener("input", e => { if (e.target.id === "search") { query = e.target.value; tab = "markets"; render(); } });
-  document.addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) openBet(o.dataset.open, "yes"); });
-  document.addEventListener("change", e => { if (e.target.id === "sort") { sort = e.target.value; render(); } });
+  document.addEventListener("input", e => { if (e.target.id === "search") { query = e.target.value; const pos = e.target.selectionStart; render(); const s = $("search"); s.focus(); try { s.setSelectionRange(pos, pos); } catch (x) {} } });
   $("scrim").addEventListener("click", e => { if (e.target === $("scrim") && ageOK()) closeModal(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("scrim").hidden && ageOK()) closeModal(); });
   document.addEventListener("pointermove", e => {
