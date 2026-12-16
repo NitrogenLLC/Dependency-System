@@ -133,7 +133,13 @@ const SUPABASE_URL = "https://uwmfhftvuooywawkkcxc.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_efjS1JKdBdtgFdXlgS2BZg_jnENKF5h";
 const MAX = 1000;
 const $ = id => document.getElementById(id);
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const mem = {};
+const safeStorage = {
+  getItem: k => { try { return localStorage.getItem(k); } catch { return mem[k] ?? null; } },
+  setItem: (k, v) => { try { localStorage.setItem(k, v); } catch { mem[k] = v; } },
+  removeItem: k => { try { localStorage.removeItem(k); } catch { delete mem[k]; } }
+};
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storage: safeStorage } });
 let session = null, profile = null, posts = [], mode = "in", mine = false, q = "", pv = false;
 
 DOMPurify.addHook("afterSanitizeAttributes", n => { if (n.tagName === "A") { n.setAttribute("target","_blank"); n.setAttribute("rel","noopener noreferrer nofollow"); } });
@@ -242,7 +248,7 @@ $("aGo").onclick = async () => {
   const email = $("aEmail").value.trim(), password = $("aPass").value, msg = $("aMsg"); msg.textContent = ""; msg.style.color = ""; let res;
   if (mode === "up") { const username = $("aName").value.trim();
     if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) { msg.textContent = "Callsign must be 3-20 letters, numbers or _."; return; }
-    res = await sb.auth.signUp({ email, password, options: { data: { username } } });
+    res = await sb.auth.signUp({ email, password, options: { data: { username }, ...(location.protocol.startsWith("http") ? { emailRedirectTo: location.origin + location.pathname } : {}) } });
     if (!res.error && !res.data.session) { msg.style.color = "var(--ok)"; msg.textContent = "Check your email to confirm, then sign in."; return; }
   } else res = await sb.auth.signInWithPassword({ email, password });
   if (res.error) msg.textContent = res.error.message; else $("auth").close(); };
