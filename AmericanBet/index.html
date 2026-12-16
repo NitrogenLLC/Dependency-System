@@ -1,1 +1,399 @@
-COMING SOON - PREPARE FOR GREATNESS!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>America's Bet · Free Prediction Market</title>
+<meta name="description" content="America's Bet is a free-to-play prediction market. Virtual credits only, no cash value.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0f1e; --surface: #121a2f; --raise: #19233f; --track: #1d2744;
+    --ink: #f3f5fb; --muted: #98a2bd; --rule: #25304f;
+    --yes: #2fd486; --no: #ff6b6b; --on-side: #08110d; --brand: #4f86ff; --on-brand: #ffffff; --gold: #ffcc4d;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      color-scheme: light;
+      --bg: #f4f1ea; --surface: #ffffff; --raise: #ece8dd; --track: #e4dfd2;
+      --ink: #14172a; --muted: #5d6479; --rule: #d9d3c4;
+      --yes: #0f8a55; --no: #c93a3a; --on-side: #ffffff; --brand: #1f4fd8; --on-brand: #ffffff; --gold: #8a5a00;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: -0.02em; margin: 0; display: flex; align-items: center; gap: 10px; }
+  .free { font-family: var(--body); font-weight: 600; font-size: 12px; letter-spacing: .06em; background: var(--gold); color: #1a1300; padding: 3px 9px; }
+  .acct { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill { background: var(--surface); border: 1px solid var(--rule); padding: 7px 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pill small { color: var(--muted); font-weight: 600; margin-left: 4px; }
+  .btn { background: var(--brand); color: var(--on-brand); border: 0; padding: 8px 16px; font-weight: 600; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); padding: 6px 14px; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  nav { display: flex; gap: 4px; }
+  .nt { background: none; border: 0; border-bottom: 4px solid transparent; padding: 8px 18px 10px; font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--muted); }
+  .nt[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .help { background: var(--gold); color: #1a1300; font-weight: 600; font-size: 14px; padding: 7px 0; text-align: center; }
+  .help a { color: inherit; }
+
+  /* Markets */
+  main { padding: 22px 0 40px; min-height: 60vh; }
+  .tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+  .chip { background: var(--surface); border: 1px solid var(--rule); padding: 6px 14px; font-weight: 600; font-size: 14px; color: var(--muted); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .search { background: var(--surface); border: 1px solid var(--rule); padding: 8px 12px; min-width: 220px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--rule); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tag { background: var(--raise); padding: 2px 10px; color: var(--ink); }
+  .q { font-family: var(--display); font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; }
+  .desc { margin: 0; color: var(--muted); font-size: 14px; }
+  .odds { display: grid; gap: 6px; }
+  .split { display: flex; height: 14px; background: var(--track); overflow: hidden; }
+  .split i { display: block; height: 100%; transition: width .6s ease; }
+  .split .y { background: var(--yes); } .split .n { background: var(--no); }
+  .pcts { display: flex; justify-content: space-between; font-family: var(--display); font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; }
+  .pcts .y { color: var(--yes); } .pcts .n { color: var(--no); }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sides button { border: 0; padding: 10px; font-weight: 600; font-size: 15px; color: var(--on-side); }
+  .sides .by { background: var(--yes); } .sides .bn { background: var(--no); }
+  .sides button:disabled { opacity: .35; cursor: not-allowed; }
+  .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .state { font-weight: 600; color: var(--ink); }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+
+  /* Lists */
+  .list { display: grid; gap: 10px; max-width: 760px; }
+  .row { background: var(--surface); border: 1px solid var(--rule); padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; }
+  .row .t { font-weight: 600; }
+  .row .s { color: var(--muted); font-size: 14px; }
+  .row .r { font-family: var(--display); font-weight: 800; font-size: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+  .won { color: var(--yes); } .lost { color: var(--no); }
+  .rank { font-family: var(--display); font-weight: 800; font-size: 22px; width: 36px; display: inline-block; color: var(--muted); }
+
+  /* Modal */
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.66); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; overflow-y: auto; }
+  .scrim[hidden] { display: none; }
+  .modal { background: var(--bg); border: 2px solid var(--ink); width: 100%; max-width: 520px; padding: 22px; margin: auto; }
+  .modal.wide { max-width: 640px; }
+  .modal h2 { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.15; }
+  .modal p { margin: 0 0 12px; color: var(--muted); }
+  .seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .seg2 button { border: 2px solid var(--rule); background: var(--surface); padding: 10px; font-weight: 600; }
+  .seg2 button[aria-pressed="true"].y { background: var(--yes); color: var(--on-side); border-color: var(--yes); }
+  .seg2 button[aria-pressed="true"].n { background: var(--no); color: var(--on-side); border-color: var(--no); }
+  .amt { display: grid; grid-template-columns: 1fr 110px; gap: 12px; align-items: center; margin: 8px 0 12px; }
+  .amt input[type="range"] { width: 100%; accent-color: var(--brand); }
+  .amt input[type="number"] { background: var(--surface); border: 1px solid var(--rule); padding: 8px; width: 100%; font-weight: 600; }
+  .est { background: var(--surface); border: 1px solid var(--rule); padding: 10px 14px; margin-bottom: 12px; font-size: 15px; color: var(--ink); }
+  .est b { font-variant-numeric: tabular-nums; }
+  .acts { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+  .msg { min-height: 22px; font-weight: 600; margin: 6px 0 0; color: var(--ink); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: 14px; margin: 12px 0; }
+  .check input { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+  .text { width: 100%; background: var(--surface); border: 1px solid var(--rule); padding: 10px; font-weight: 600; }
+  .gate-legal { font-size: 12px; color: var(--muted); max-height: 190px; overflow-y: auto; border-top: 1px solid var(--rule); padding-top: 10px; margin-top: 10px; }
+  .gate-legal p { font-size: 12px; margin: 0 0 8px; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--rule); padding: 20px 0 36px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  footer p { margin: 0 0 10px; }
+  footer strong { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .split i { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <h1 class="logo">America's Bet <span class="free">FREE PLAY</span></h1>
+      <div class="acct">
+        <span class="pill" id="credits" title="Virtual credits. No cash value.">… <small>credits</small></span>
+        <button type="button" class="btn" id="bonus" hidden>Claim +200</button>
+        <button type="button" class="btn ghost" id="nameBtn">Set name</button>
+      </div>
+    </div>
+    <nav role="tablist" aria-label="Sections">
+      <button type="button" class="nt" role="tab" data-tab="markets" aria-selected="true">Markets</button>
+      <button type="button" class="nt" role="tab" data-tab="mybets" aria-selected="false">My bets</button>
+      <button type="button" class="nt" role="tab" data-tab="leaders" aria-selected="false">Leaderboard</button>
+    </nav>
+  </div>
+  <div class="help">Gambling problem? Call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7. America's Bet uses virtual credits only.</div>
+</header>
+
+<main class="wrap" id="main" aria-live="polite"></main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>America's Bet is free to play.</strong> Credits are virtual, have no cash value, and cannot be bought, sold, redeemed, or withdrawn. You must be 18 or older. No purchase necessary. Odds shown are the community's pool split and are not a forecast, official result, or advice.</p>
+    <p><strong>This international platform is not regulated by the CFTC and operates independently. Trading involves substantial risk of loss.</strong></p>
+    <p>Trading on America's Bet involves risk and may not be appropriate for all. Members risk losing their cost to enter any transaction, including fees. You should carefully consider whether trading on America's Bet is appropriate for you in light of your investment experience and financial resources. Any trading decisions you make are solely your responsibility and at your own risk. Information is provided for convenience only on an "AS IS" basis. Past performance is not necessarily indicative of future results.</p>
+    <p>If you or someone you know has a gambling problem, call 1-800-GAMBLER (1-800-426-2537) or visit <a href="https://www.ncpgambling.org" target="_blank" rel="noopener">ncpgambling.org</a>.</p>
+    <p><strong>The colors used on this site do not relate to any political party. They are used only for design, style, and to tell outcomes apart.</strong></p>
+    <p>Your device is recognized by an anonymous cookie so your credits and one-bet-per-market limit stay with this device. Clearing cookies starts you fresh.</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+
+<script>
+(() => {
+  // ====== SETTINGS ======
+  const SUPABASE_URL = "https://lgftrxebijnlwrmguaxx.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_OduKGOr4gnR6XUpd1aUpEQ_GNd25wPf";
+  const MIN_BET = 10, MAX_BET = 500, REFRESH_SECONDS = 30, COOKIE_DAYS = 400;
+  const ON = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = n => Number(n || 0).toLocaleString("en-US");
+
+  // ====== Device + cookies ======
+  function getCookie(name) { const m = document.cookie.split("; ").find(c => c.startsWith(name + "=")); return m ? decodeURIComponent(m.slice(name.length + 1)) : null; }
+  function setCookie(name, val) {
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = name + "=" + encodeURIComponent(val) + "; max-age=" + COOKIE_DAYS * 86400 + "; path=/; SameSite=Lax" + secure;
+  }
+  function deviceId() {
+    let id = getCookie("ab_device");
+    if (!id) { try { id = localStorage.getItem("ab_device"); } catch (e) {} }
+    if (!id || id.length < 16) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+         : "d" + Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    }
+    setCookie("ab_device", id);
+    try { localStorage.setItem("ab_device", id); } catch (e) {}
+    return id;
+  }
+  const ageOK = () => getCookie("ab_age") === "1" || (() => { try { return localStorage.getItem("ab_age") === "1"; } catch (e) { return false; } })();
+  function setAge() { setCookie("ab_age", "1"); try { localStorage.setItem("ab_age", "1"); } catch (e) {} }
+
+  // ====== Supabase ======
+  const headers = () => {
+    const h = { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+    if (!SUPABASE_ANON_KEY.startsWith("sb_")) h.Authorization = "Bearer " + SUPABASE_ANON_KEY;
+    return h;
+  };
+  async function api(path, opts) {
+    const res = await fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/" + path, Object.assign({ headers: headers() }, opts || {}));
+    if (!res.ok) {
+      let msg = ""; try { const j = await res.json(); msg = j.message || j.hint || ""; } catch (e) {}
+      throw new Error(res.status + (msg ? " " + msg : ""));
+    }
+    return res.json();
+  }
+  const rpc = (fn, args) => api("rpc/" + fn, { method: "POST", body: JSON.stringify(args) });
+
+  // ====== State ======
+  let markets = [], board = [], myBets = [], player = null;
+  let tab = "markets", cat = "All", query = "", failed = false;
+
+  const yesPrice = m => (m.yes_staked + m.seed) / (m.yes_staked + m.no_staked + 2 * m.seed);
+  const isOpen = m => m.status === "open" && new Date(m.closes_at) > new Date();
+  function closesText(m) {
+    if (m.status === "resolved") return "Resolved: " + m.outcome.toUpperCase();
+    if (m.status === "void") return "Voided, bets refunded";
+    const ms = new Date(m.closes_at) - new Date();
+    if (ms <= 0) return "Closed, awaiting result";
+    const h = ms / 36e5;
+    if (h < 1) return "Closes in " + Math.max(1, Math.round(ms / 6e4)) + " min";
+    if (h < 48) return "Closes in " + Math.round(h) + " hr";
+    return "Closes in " + Math.round(h / 24) + " days";
+  }
+
+  async function refresh() {
+    if (!ON) { render(); return; }
+    try {
+      const [m, lb, pl] = await Promise.all([
+        api("ab_markets?select=*&order=closes_at.asc"),
+        api("ab_leaderboard?select=nickname,credits&order=credits.desc"),
+        rpc("ab_player", { p_device: deviceId() })
+      ]);
+      markets = m; board = lb; player = pl; failed = false;
+      if (tab === "mybets") myBets = await rpc("ab_my_bets", { p_device: deviceId() });
+    } catch (e) { console.warn("[America's Bet]", e.message); failed = true; }
+    renderAccount(); render();
+  }
+
+  // ====== Header ======
+  function renderAccount() {
+    $("credits").innerHTML = (player && player.status === "ok" ? fmt(player.credits) : "…") + " <small>credits</small>";
+    $("bonus").hidden = !(player && player.bonus_ready);
+    $("nameBtn").textContent = player && player.nickname ? player.nickname : "Set name";
+  }
+
+  // ====== Views ======
+  function render() {
+    document.querySelectorAll(".nt").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+    const main = $("main");
+    if (!ON) { main.innerHTML = '<p class="empty">America\'s Bet is offline right now. Check back soon.</p>'; return; }
+    if (failed && !markets.length) { main.innerHTML = '<p class="empty">Could not load markets. Check your connection and refresh.</p>'; return; }
+    if (tab === "markets") main.innerHTML = marketsView();
+    else if (tab === "mybets") main.innerHTML = myBetsView();
+    else main.innerHTML = leadersView();
+  }
+
+  function marketsView() {
+    const cats = ["All", ...Array.from(new Set(markets.map(m => m.category)))];
+    const q = query.trim().toLowerCase();
+    let list = markets.filter(m => (cat === "All" || m.category === cat) && (!q || (m.question + " " + (m.description || "")).toLowerCase().includes(q)));
+    list = list.slice().sort((a, b) => (isOpen(b) - isOpen(a)) || (new Date(a.closes_at) - new Date(b.closes_at)));
+    let h = '<div class="tools"><div class="chips">' + cats.map(c => '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + "</button>").join("") +
+            '</div><input class="search" id="search" type="search" placeholder="Search markets" aria-label="Search markets" value="' + esc(query) + '"></div>';
+    if (!list.length) return h + '<p class="empty">No markets match.</p>';
+    h += '<div class="grid">' + list.map(card).join("") + "</div>";
+    return h;
+  }
+
+  function card(m) {
+    const y = Math.round(yesPrice(m) * 100), open = isOpen(m), vol = m.yes_staked + m.no_staked;
+    return '<article class="card"><div class="top"><span class="tag">' + esc(m.category) + "</span><span class=\"state\">" + esc(closesText(m)) + "</span></div>" +
+      '<h2 class="q">' + esc(m.question) + "</h2>" + (m.description ? '<p class="desc">' + esc(m.description) + "</p>" : "") +
+      '<div class="odds"><div class="pcts"><span class="y">Yes ' + y + '%</span><span class="n">No ' + (100 - y) + '%</span></div>' +
+      '<div class="split" role="img" aria-label="Yes ' + y + ' percent, No ' + (100 - y) + ' percent"><i class="y" style="width:' + y + '%"></i><i class="n" style="width:' + (100 - y) + '%"></i></div></div>' +
+      '<div class="sides"><button type="button" class="by" data-bet="' + esc(m.slug) + '" data-side="yes"' + (open ? "" : " disabled") + ">Bet Yes</button>" +
+      '<button type="button" class="bn" data-bet="' + esc(m.slug) + '" data-side="no"' + (open ? "" : " disabled") + ">Bet No</button></div>" +
+      '<div class="meta"><span>' + fmt(vol) + " credits in the pool</span><span>" + fmt(m.bettors) + (m.bettors === 1 ? " bettor" : " bettors") + "</span></div></article>";
+  }
+
+  function myBetsView() {
+    if (!myBets.length) return '<p class="empty">You have not placed any bets yet. Pick a market and make your first free prediction.</p>';
+    return '<div class="list">' + myBets.map(b => {
+      let res, cls = "";
+      if (b.status === "open") res = "Pending";
+      else if (b.status === "void" || (b.payout != null && b.payout === b.amount && b.status === "void")) res = "Refunded +" + fmt(b.payout);
+      else if (b.side === b.outcome) { res = "Won +" + fmt(b.payout); cls = "won"; }
+      else { res = "Lost -" + fmt(b.amount); cls = "lost"; }
+      return '<div class="row"><div class="t">' + esc(b.question) + '</div><div class="r ' + cls + '">' + esc(res) + "</div>" +
+        '<div class="s">You bet ' + fmt(b.amount) + " on " + esc(b.side.toUpperCase()) + " at " + Math.round(b.price * 100) + "%</div><div class=\"s\"></div></div>";
+    }).join("") + "</div>";
+  }
+
+  function leadersView() {
+    if (!board.length) return '<p class="empty">No names on the board yet. Tap "Set name" to join the leaderboard.</p>';
+    return '<div class="list">' + board.map((p, i) => '<div class="row"><div class="t"><span class="rank">' + (i + 1) + "</span>" + esc(p.nickname) +
+      '</div><div class="r">' + fmt(p.credits) + '</div><div class="s"></div><div class="s" style="text-align:right">credits</div></div>').join("") + "</div>";
+  }
+
+  // ====== Modal ======
+  function openModal(html, wide) {
+    const m = $("modal"); m.className = "modal" + (wide ? " wide" : ""); m.innerHTML = html;
+    $("scrim").hidden = false; return m;
+  }
+  function closeModal() { $("scrim").hidden = true; $("modal").innerHTML = ""; }
+
+  function openGate() {
+    const m = openModal('<h2>Welcome to America\'s Bet</h2><p>A free prediction market. Pick Yes or No on real questions using virtual credits. No money, no prizes, no cash value.</p>' +
+      '<p><strong>Gambling problem? Call 1-800-GAMBLER (1-800-426-2537).</strong></p>' +
+      '<label class="check"><input type="checkbox" id="gateAge"> <span>I am 18 or older and I understand America\'s Bet is free play with no cash value.</span></label>' +
+      '<div class="acts"><button type="button" class="btn" id="gateGo" disabled>Enter</button></div>' +
+      '<div class="gate-legal"><p><strong>This international platform is not regulated by the CFTC and operates independently. Trading involves substantial risk of loss.</strong></p>' +
+      '<p>Trading on America\'s Bet involves risk and may not be appropriate for all. Members risk losing their cost to enter any transaction, including fees. You should carefully consider whether trading on America\'s Bet is appropriate for you in light of your investment experience and financial resources. Any trading decisions you make are solely your responsibility and at your own risk. Information is provided for convenience only on an "AS IS" basis. Past performance is not necessarily indicative of future results.</p></div>');
+    $("gateAge").addEventListener("change", e => { $("gateGo").disabled = !e.target.checked; });
+    $("gateGo").addEventListener("click", () => { setAge(); closeModal(); });
+  }
+
+  let bet = null;
+  function openBet(slug, side) {
+    if (!ageOK()) { openGate(); return; }
+    const mk = markets.find(x => x.slug === slug); if (!mk || !isOpen(mk)) return;
+    const have = player && player.status === "ok" ? Number(player.credits) : 0;
+    const max = Math.min(MAX_BET, have);
+    bet = { mk, side, amount: Math.min(50, Math.max(MIN_BET, max)) };
+    const m = openModal('<h2>' + esc(mk.question) + '</h2><p>One bet per market on this device. Stake ' + MIN_BET + " to " + MAX_BET + ' credits. Free play, no cash value.</p>' +
+      '<div class="seg2" role="group" aria-label="Your pick"><button type="button" class="y" data-s="yes" aria-pressed="' + (side === "yes") + '">Yes</button><button type="button" class="n" data-s="no" aria-pressed="' + (side === "no") + '">No</button></div>' +
+      '<div class="amt"><input type="range" id="rng" min="' + MIN_BET + '" max="' + Math.max(max, MIN_BET) + '" value="' + bet.amount + '" aria-label="Stake"><input type="number" id="num" min="' + MIN_BET + '" max="' + Math.max(max, MIN_BET) + '" value="' + bet.amount + '" aria-label="Stake in credits"></div>' +
+      '<div class="est" id="est"></div><p class="msg" id="bmsg" role="status"></p>' +
+      '<div class="acts"><button type="button" class="btn ghost" id="bCancel">Cancel</button><button type="button" class="btn" id="bGo">Place free bet</button></div>');
+    m.querySelectorAll(".seg2 button").forEach(b => b.addEventListener("click", () => { bet.side = b.dataset.s; m.querySelectorAll(".seg2 button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); est(); }));
+    const set = v => { v = Math.max(MIN_BET, Math.min(Math.max(max, MIN_BET), Math.round(Number(v) || MIN_BET))); bet.amount = v; $("rng").value = v; $("num").value = v; est(); };
+    $("rng").addEventListener("input", e => set(e.target.value));
+    $("num").addEventListener("change", e => set(e.target.value));
+    $("bCancel").addEventListener("click", closeModal);
+    $("bGo").addEventListener("click", placeBet);
+    if (have < MIN_BET) { $("bGo").disabled = true; $("bmsg").textContent = "Not enough credits. Claim your daily bonus or wait for a market to resolve."; }
+    est();
+  }
+  function est() {
+    const mk = bet.mk, a = bet.amount, ys = mk.yes_staked, ns = mk.no_staked;
+    const total = ys + ns + a, win = (bet.side === "yes" ? ys : ns) + a;
+    const pay = Math.floor(a * total / win), p = yesPrice(mk);
+    const chance = Math.round((bet.side === "yes" ? p : 1 - p) * 100);
+    $("est").innerHTML = "Right now " + esc(bet.side.toUpperCase()) + " is at <b>" + chance + "%</b>. If " + esc(bet.side.toUpperCase()) + " wins you'd get about <b>" + fmt(pay) + "</b> credits back (" + (pay / a).toFixed(2) + "x). This changes as others bet.";
+  }
+  const ERR = {
+    duplicate: "This device already has a bet on this market.", closed: "This market is closed.", no_credits: "Not enough credits.",
+    bad_amount: "Pick a stake between " + MIN_BET + " and " + MAX_BET + ".", bad_market: "That market no longer exists.", bad_side: "Pick Yes or No.", bad_device: "Could not identify this device."
+  };
+  async function placeBet() {
+    const msg = $("bmsg"), go = $("bGo");
+    go.disabled = true; msg.textContent = "Placing your bet…";
+    try {
+      const r = await rpc("ab_place_bet", { p_device: deviceId(), p_slug: bet.mk.slug, p_side: bet.side, p_amount: bet.amount });
+      if (r.status === "ok") { closeModal(); await refresh(); return; }
+      msg.textContent = ERR[r.status] || "Could not place bet (" + r.status + ").";
+      if (r.credits != null && player) { player.credits = r.credits; renderAccount(); }
+    } catch (e) { msg.textContent = "Could not place bet (" + e.message + ")."; }
+    go.disabled = false;
+  }
+
+  function openName() {
+    const m = openModal('<h2>Your leaderboard name</h2><p>2 to 20 letters, numbers, spaces, dots, dashes or underscores. It shows publicly next to your credits.</p>' +
+      '<input class="text" id="nm" maxlength="20" value="' + esc(player && player.nickname || "") + '" aria-label="Name"><p class="msg" id="nmsg" role="status"></p>' +
+      '<div class="acts"><button type="button" class="btn ghost" id="nCancel">Cancel</button><button type="button" class="btn" id="nGo">Save name</button></div>');
+    $("nCancel").addEventListener("click", closeModal);
+    $("nGo").addEventListener("click", async () => {
+      $("nmsg").textContent = "Saving…";
+      try {
+        const r = await rpc("ab_set_name", { p_device: deviceId(), p_name: $("nm").value });
+        if (r.status === "ok") { closeModal(); await refresh(); } else $("nmsg").textContent = r.status === "bad_name" ? "Use 2 to 20 letters, numbers, spaces, dots, dashes or underscores." : "Could not save (" + r.status + ").";
+      } catch (e) { $("nmsg").textContent = "Could not save (" + e.message + ")."; }
+    });
+    $("nm").focus();
+  }
+
+  async function claimBonus() {
+    try { const r = await rpc("ab_claim_bonus", { p_device: deviceId() }); if (r.status === "ok" || r.status === "too_soon") await refresh(); }
+    catch (e) { console.warn(e.message); }
+  }
+
+  // ====== Events ======
+  document.addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.tab) { tab = t.dataset.tab; refresh(); }
+    else if (t.dataset.cat) { cat = t.dataset.cat; render(); }
+    else if (t.dataset.bet) openBet(t.dataset.bet, t.dataset.side);
+  });
+  document.addEventListener("input", e => { if (e.target.id === "search") { query = e.target.value; const pos = e.target.selectionStart; render(); const s = $("search"); s.focus(); try { s.setSelectionRange(pos, pos); } catch (x) {} } });
+  $("scrim").addEventListener("click", e => { if (e.target === $("scrim") && ageOK()) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("scrim").hidden && ageOK()) closeModal(); });
+  $("bonus").addEventListener("click", claimBonus);
+  $("nameBtn").addEventListener("click", () => { if (!ageOK()) openGate(); else openName(); });
+
+  // ====== Start ======
+  render();
+  if (!ageOK()) openGate();
+  refresh();
+  setInterval(() => { if (!document.hidden && $("scrim").hidden) refresh(); }, REFRESH_SECONDS * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && $("scrim").hidden) refresh(); });
+})();
+</script>
+</body>
+</html>
