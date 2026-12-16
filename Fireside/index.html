@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireside</title>
+<style>
+:root{--bg:#000;--hover:#0a0a0a;--line:#2a2a2a;--text:#fff;--dim:#8b8b8b;--blue:#2f6bff;--blue2:#5b8cff;--red:#ff2d3d;--ok:#5b8cff;--panel:#141414;
+--font:"Chirp","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 var(--font)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.shell{display:grid;grid-template-columns:260px minmax(0,600px) 350px;justify-content:center;min-height:100vh}
+.nav{position:sticky;top:0;height:100vh;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;padding:12px;margin-bottom:4px}
+.flame{width:26px;height:26px;background:linear-gradient(160deg,var(--red),var(--blue));border-radius:50% 50% 50% 8px;transform:rotate(-45deg)}
+.nav a,.nav .item{display:flex;align-items:center;gap:16px;padding:12px 16px;border-radius:999px;font-size:19px;color:var(--text);background:none;border:0;text-align:left;text-decoration:none}
+.nav a:hover,.nav .item:hover{background:#161616}
+.nav .on{font-weight:800}
+.pill{border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:0 20px;height:36px}
+.pill:hover:not(:disabled){background:var(--blue2)}
+.pill:disabled{opacity:.5;cursor:default}
+.pill.ghost{background:none;border:1px solid var(--line);color:var(--text)}
+.pill.ghost:hover{background:#161616}
+.nav .pill{height:52px;font-size:17px;margin:16px 0;width:90%}
+.chip{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:999px;cursor:pointer;background:none;border:0;text-align:left}
+.chip:hover{background:#161616}
+.chip small{display:block;color:var(--dim)}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.col{border-inline:1px solid var(--line);min-height:100vh}
+.top{position:sticky;top:0;z-index:4;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top h1{margin:0;padding:14px 16px 4px;font-size:20px}
+.tabs{display:flex}
+.tabs button{flex:1;background:none;border:0;padding:14px 0;color:var(--dim);font-weight:600;position:relative}
+.tabs button:hover{background:#161616}
+.tabs .on{color:var(--text);font-weight:800}
+.tabs .on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:56px;height:4px;border-radius:4px;background:var(--red)}
+.comp{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.comp .body{flex:1;min-width:0}
+textarea{width:100%;background:none;border:0;resize:none;font-size:19px;padding:8px 0;min-height:56px;outline:0}
+textarea::placeholder{color:var(--dim)}
+.prev{min-height:56px;padding:8px 0}
+.bar{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.bar .t{background:none;border:0;color:var(--blue2);font-weight:600;padding:4px 8px;border-radius:999px}
+.bar .t:hover{background:rgba(47,107,255,.18)}
+.cnt{margin-left:auto;font-size:13px;color:var(--dim)} .cnt.over{color:var(--red)}
+.post{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.post:hover{background:var(--hover)}
+.post .c{flex:1;min-width:0}
+.meta{display:flex;gap:6px;align-items:baseline;color:var(--dim)}
+.meta b{color:var(--text)}
+.meta .del{margin-left:auto;background:none;border:0;color:var(--dim);font-size:13px;padding:2px 8px;border-radius:999px}
+.meta .del:hover{color:var(--red);background:rgba(255,45,61,.15)}
+.md{overflow-wrap:anywhere;font-size:15px}
+.md>*:first-child{margin-top:2px}.md>*:last-child{margin-bottom:0}
+.md p{margin:.4em 0}
+.md a{color:var(--blue2);text-decoration:none}.md a:hover{text-decoration:underline}
+.md code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:13px}
+.md pre{background:var(--panel);padding:10px 12px;overflow-x:auto;border-radius:12px}.md pre code{padding:0}
+.md blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--red);color:var(--dim)}
+.md h1,.md h2,.md h3{font-size:1.1em;margin:.7em 0 .3em}
+.note{padding:36px 16px;text-align:center;color:var(--dim)}.note.err{color:var(--red)}
+.join{padding:16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between}
+.join b{font-size:17px}
+.side{position:sticky;top:0;height:100vh;padding:8px 24px;overflow:auto}
+.search{display:flex;align-items:center;background:var(--panel);border:1px solid transparent;border-radius:999px;padding:0 16px;margin:4px 0 14px}
+.search:focus-within{border-color:var(--blue);background:var(--bg)}
+.search input{flex:1;background:none;border:0;outline:0;padding:12px 8px}
+.box{border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.box h2{margin:0;padding:12px 16px;font-size:20px}
+.box button.row{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 16px}
+.box button.row:hover{background:#161616}
+.box small{display:block;color:var(--dim)}
+.foot{color:var(--dim);font-size:13px;padding:0 16px}
+dialog{background:#000;color:var(--text);border:1px solid var(--line);border-radius:16px;padding:28px;width:min(400px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{margin:0 0 4px;font-size:26px}dialog p{margin:0 0 8px;color:var(--dim)}
+label{display:block;color:var(--dim);font-size:13px;margin:14px 0 4px}
+dialog input{width:100%;background:none;border:1px solid var(--line);border-radius:6px;padding:12px}
+dialog input:focus{border-color:var(--blue);outline:0}
+.msg{min-height:20px;margin-top:10px;font-size:13px;color:var(--red)}
+.swap{background:none;border:0;color:var(--blue2);padding:0}
+.drow{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.bottom{display:none}
+@media (max-width:1100px){.shell{grid-template-columns:76px minmax(0,600px)}.side{display:none}.nav span,.nav .chip div,.logo span{display:none}.nav .pill{width:52px;padding:0}.nav a,.nav .item{padding:12px}}
+@media (max-width:700px){.shell{grid-template-columns:1fr}.nav{display:none}.col{border:0;padding-bottom:60px}
+.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid var(--line);justify-content:space-around;padding:8px;z-index:5}
+.bottom button{background:none;border:0;padding:8px 16px;font-weight:600}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav" aria-label="Main">
+    <div class="logo"><i class="flame"></i><span>Fireside</span></div>
+    <button class="item on" id="nHome">&#8962;<span>Home</span></button>
+    <button class="item" id="nSearch">&#9906;<span>Search</span></button>
+    <button class="item" id="nProfile">&#9786;<span>Profile</span></button>
+    <button class="pill" id="nPost">Post</button>
+    <div id="chip" style="margin-top:auto"></div>
+  </nav>
+  <main class="col">
+    <div class="top"><h1>Home</h1>
+      <div class="tabs" role="tablist"><button class="on" id="tAll" role="tab">For you</button><button id="tMine" role="tab">Mine</button></div></div>
+    <div id="main"></div>
+  </main>
+  <aside class="side">
+    <label class="search" for="q" style="margin-top:4px">&#9906;<input id="q" placeholder="Search posts or @callsigns" autocomplete="off"></label>
+    <div class="box" id="trends"></div>
+    <div class="box" id="people"></div>
+    <div class="foot">Fireside: text-only posts, Markdown and links.</div>
+  </aside>
+</div>
+<div class="bottom"><button id="bHome">Home</button><button id="bMine">Mine</button><button id="bAuth">Sign in</button></div>
+
+<dialog id="auth">
+  <h2 id="aTitle">Sign in</h2><p id="aSub">Welcome back to the fire.</p>
+  <div id="nameWrap" hidden><label for="aName">Callsign (3-20 letters, numbers, _)</label><input id="aName" autocomplete="username" maxlength="20"></div>
+  <label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email">
+  <label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password">
+  <div class="msg" id="aMsg" role="alert"></div>
+  <div class="drow"><button class="swap" id="aSwap" type="button">Create an account</button>
+    <span><button class="pill ghost" type="button" id="aCancel">Cancel</button> <button class="pill" type="button" id="aGo">Sign in</button></span></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+const SUPABASE_URL = "https://uwmfhftvuooywawkkcxc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_efjS1JKdBdtgFdXlgS2BZg_jnENKF5h";
+const MAX = 1000;
+const $ = id => document.getElementById(id);
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let session = null, profile = null, posts = [], mode = "in", mine = false, q = "", pv = false;
+
+DOMPurify.addHook("afterSanitizeAttributes", n => { if (n.tagName === "A") { n.setAttribute("target","_blank"); n.setAttribute("rel","noopener noreferrer nofollow"); } });
+const md = t => DOMPurify.sanitize(marked.parse(t, { breaks: true, gfm: true }), {
+  FORBID_TAGS: ["img","picture","video","audio","iframe","svg","style","form","input"], ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|#)/i });
+const ago = d => { const s = (Date.now() - new Date(d)) / 1000;
+  if (s < 60) return "now"; if (s < 3600) return Math.floor(s/60) + "m"; if (s < 86400) return Math.floor(s/3600) + "h";
+  return new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
+function av(name) { const d = document.createElement("div"); d.className = "av"; d.textContent = (name || "?")[0].toUpperCase();
+  let h = 0; for (const c of name || "") h = (h * 31 + c.charCodeAt(0)) % 360; d.style.background = ["#2f6bff","#ff2d3d","#1a1a1a"][h % 3]; if (h % 3 === 2) d.style.border = "1px solid #fff"; return d; }
+const myName = () => profile ? profile.username : "";
+
+function renderChip() {
+  const c = $("chip"); c.innerHTML = "";
+  if (session) {
+    const b = document.createElement("button"); b.className = "chip"; b.title = "Sign out"; b.append(av(myName()));
+    const t = document.createElement("div"); t.innerHTML = "<b></b><small>Sign out</small>"; t.firstChild.textContent = "@" + myName(); b.append(t);
+    b.onclick = () => sb.auth.signOut(); c.append(b);
+  } else { const b = document.createElement("button"); b.className = "pill"; b.style.cssText = "width:90%;height:44px"; b.textContent = "Sign in"; b.onclick = () => openAuth("in"); c.append(b); }
+  $("bAuth").textContent = session ? "Sign out" : "Sign in";
+}
+
+function renderMain() {
+  const m = $("main"); m.innerHTML = "";
+  if (session) m.append(composer());
+  else { const j = document.createElement("div"); j.className = "join";
+    j.innerHTML = '<div><b>Join the conversation</b><div style="color:var(--dim)">Sign in to post. Reading is open to everyone.</div></div>';
+    const b = document.createElement("button"); b.className = "pill"; b.textContent = "Sign in"; b.onclick = () => openAuth("in"); j.append(b); m.append(j); }
+  const f = document.createElement("div"); f.id = "feed"; m.append(f); renderFeed();
+}
+
+function composer() {
+  const c = document.createElement("div"); c.className = "comp"; c.append(av(myName()));
+  const b = document.createElement("div"); b.className = "body";
+  b.innerHTML = `<textarea id="body" rows="2" placeholder="What's happening?" aria-label="Post text"></textarea>
+   <div class="prev md" id="pv" hidden></div>
+   <div class="bar"><button class="t" id="tg" type="button">Preview</button><span class="cnt" id="cnt"></span><button class="pill" id="send">Post</button></div>
+   <div class="msg" id="pMsg" role="alert"></div>`;
+  c.append(b);
+  const ta = b.querySelector("#body"), pvw = b.querySelector("#pv"), cnt = b.querySelector("#cnt"), send = b.querySelector("#send"), tg = b.querySelector("#tg");
+  const upd = () => { const n = ta.value.length; cnt.textContent = n + "/" + MAX; cnt.className = "cnt" + (n > MAX ? " over" : ""); send.disabled = !ta.value.trim() || n > MAX;
+    ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 300) + "px"; };
+  tg.onclick = () => { pv = !pv; ta.hidden = pv; pvw.hidden = !pv; tg.textContent = pv ? "Edit" : "Preview";
+    if (pv) pvw.innerHTML = ta.value.trim() ? md(ta.value) : '<span style="color:var(--dim)">Nothing to preview.</span>'; };
+  ta.oninput = upd; upd();
+  const post = async () => { if (send.disabled) return; send.disabled = true;
+    const { error } = await sb.from("posts").insert({ body: ta.value.trim() });
+    if (error) { b.querySelector("#pMsg").textContent = error.message; upd(); return; }
+    ta.value = ""; b.querySelector("#pMsg").textContent = ""; if (pv) tg.click(); upd(); loadPosts(); };
+  send.onclick = post; ta.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) post(); };
+  return c;
+}
+
+function renderFeed() {
+  const f = $("feed"); if (!f) return; f.innerHTML = "";
+  const ql = q.toLowerCase();
+  const list = posts.filter(p => (!mine || (session && p.user_id === session.user.id)) &&
+    (!ql || (p.body + " @" + (p.profiles?.username || "")).toLowerCase().includes(ql)));
+  if (!list.length) { f.innerHTML = '<div class="note">' + (mine && !session ? "Sign in to see your posts." : q || mine ? "Nothing matches yet." : "No posts yet. Start the first conversation.") + "</div>"; return; }
+  for (const p of list) {
+    const name = p.profiles?.username || "unknown", el = document.createElement("article"); el.className = "post"; el.append(av(name));
+    const c = document.createElement("div"); c.className = "c";
+    const meta = document.createElement("div"); meta.className = "meta";
+    const b = document.createElement("b"); b.textContent = name; const h = document.createElement("span"); h.textContent = "@" + name + " · " + ago(p.created_at);
+    meta.append(b, h);
+    if (session && p.user_id === session.user.id) { const d = document.createElement("button"); d.className = "del"; d.textContent = "Delete";
+      d.onclick = async () => { if (!d.dataset.s) { d.dataset.s = 1; d.textContent = "Confirm?"; return; }
+        const { error } = await sb.from("posts").delete().eq("id", p.id); if (!error) loadPosts(); }; meta.append(d); }
+    const body = document.createElement("div"); body.className = "md"; body.innerHTML = md(p.body);
+    c.append(meta, body); el.append(c); f.append(el);
+  }
+}
+
+function renderSide() {
+  const tags = {}, people = {};
+  for (const p of posts) { (p.body.match(/#[A-Za-z][\w]{1,29}/g) || []).forEach(t => tags[t.toLowerCase()] = (tags[t.toLowerCase()] || 0) + 1);
+    const u = p.profiles?.username; if (u) people[u] = (people[u] || 0) + 1; }
+  const fill = (id, title, items, fmt, empty) => { const el = $(id); el.innerHTML = "<h2></h2>"; el.firstChild.textContent = title;
+    if (!items.length) { const n = document.createElement("div"); n.className = "note"; n.style.padding = "8px 16px 16px"; n.textContent = empty; el.append(n); return; }
+    for (const [k, v] of items) { const b = document.createElement("button"); b.className = "row"; b.onclick = () => { setQ(fmt(k)); };
+      b.innerHTML = "<b></b><small></small>"; b.firstChild.textContent = fmt(k); b.lastChild.textContent = v + (v === 1 ? " post" : " posts"); el.append(b); } };
+  const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  fill("trends", "What's happening", top(tags), k => k, "Hashtags in posts show up here.");
+  fill("people", "Active callsigns", top(people), k => "@" + k, "No one has posted yet.");
+}
+function setQ(v) { q = v; $("q").value = v; renderFeed(); window.scrollTo(0, 0); }
+function setMine(v) { mine = v; $("tMine").classList.toggle("on", v); $("tAll").classList.toggle("on", !v); $("nProfile").classList.toggle("on", v); $("nHome").classList.toggle("on", !v); renderFeed(); }
+
+async function loadPosts() {
+  const { data, error } = await sb.from("posts").select("id,body,created_at,user_id,profiles(username)").order("created_at", { ascending: false }).limit(100);
+  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts: " + error.message; } return; }
+  posts = data; renderFeed(); renderSide();
+}
+async function loadProfile() { profile = null;
+  if (session) { const { data } = await sb.from("profiles").select("username").eq("id", session.user.id).maybeSingle(); profile = data; } renderChip(); }
+
+function openAuth(m) { mode = m; const up = m === "up";
+  $("aTitle").textContent = up ? "Create your account" : "Sign in to Fireside";
+  $("aSub").textContent = up ? "Pick a callsign. It's how others see you." : "Welcome back to the fire.";
+  $("nameWrap").hidden = !up; $("aGo").textContent = up ? "Sign up" : "Sign in";
+  $("aSwap").textContent = up ? "I have an account" : "Create an account"; $("aMsg").textContent = "";
+  if (!$("auth").open) $("auth").showModal(); }
+$("aSwap").onclick = () => openAuth(mode === "in" ? "up" : "in");
+$("aCancel").onclick = () => $("auth").close();
+$("aGo").onclick = async () => {
+  const email = $("aEmail").value.trim(), password = $("aPass").value, msg = $("aMsg"); msg.textContent = ""; msg.style.color = ""; let res;
+  if (mode === "up") { const username = $("aName").value.trim();
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) { msg.textContent = "Callsign must be 3-20 letters, numbers or _."; return; }
+    res = await sb.auth.signUp({ email, password, options: { data: { username } } });
+    if (!res.error && !res.data.session) { msg.style.color = "var(--ok)"; msg.textContent = "Check your email to confirm, then sign in."; return; }
+  } else res = await sb.auth.signInWithPassword({ email, password });
+  if (res.error) msg.textContent = res.error.message; else $("auth").close(); };
+
+$("q").oninput = e => { q = e.target.value; renderFeed(); };
+$("tAll").onclick = $("nHome").onclick = $("bHome").onclick = () => { setMine(false); setQ(""); };
+$("tMine").onclick = $("nProfile").onclick = $("bMine").onclick = () => { if (!session) openAuth("in"); else setMine(true); };
+$("nSearch").onclick = () => $("q").focus();
+$("nPost").onclick = () => { if (!session) openAuth("in"); else { window.scrollTo(0, 0); $("body")?.focus(); } };
+$("bAuth").onclick = () => session ? sb.auth.signOut() : openAuth("in");
+
+(async function () {
+  renderChip(); renderMain(); renderSide();
+  const { data } = await sb.auth.getSession(); session = data.session;
+  await loadProfile(); renderMain(); loadPosts();
+  sb.auth.onAuthStateChange(async (_e, s) => { const ch = s?.user?.id !== session?.user?.id; session = s;
+    if (ch) { if (!s) setMine(false); await loadProfile(); renderMain(); loadPosts(); } });
+  sb.channel("posts").on("postgres_changes", { event: "*", schema: "public", table: "posts" }, loadPosts).subscribe();
+})();
+</script>
+</body>
+</html>
