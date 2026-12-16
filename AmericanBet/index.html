@@ -3,149 +3,253 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>America's Bet · Free Prediction Market</title>
-<meta name="description" content="America's Bet is a free-to-play prediction market. Virtual credits only, no cash value.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070b">
+<title>America's Bet | America's Prediction Market</title>
+<meta name="description" content="Bet on anything. Sports, games, events, chances, luck. America's Bet is a free-to-play prediction market. 18+. Virtual credits only, no cash value.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: dark;
-    --bg: #0a0f1e; --surface: #121a2f; --raise: #19233f; --track: #1d2744;
-    --ink: #f3f5fb; --muted: #98a2bd; --rule: #25304f;
-    --yes: #2fd486; --no: #ff6b6b; --on-side: #08110d; --brand: #4f86ff; --on-brand: #ffffff; --gold: #ffcc4d;
-    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-    --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      color-scheme: light;
-      --bg: #f4f1ea; --surface: #ffffff; --raise: #ece8dd; --track: #e4dfd2;
-      --ink: #14172a; --muted: #5d6479; --rule: #d9d3c4;
-      --yes: #0f8a55; --no: #c93a3a; --on-side: #ffffff; --brand: #1f4fd8; --on-brand: #ffffff; --gold: #8a5a00;
-    }
+    --bg: #05070b; --surface: #0b0f17; --raise: #111826; --track: #161e2e;
+    --ink: #f4f6fa; --muted: #8f9ab0; --rule: #1f2a3d;
+    --blue: #1f6bff; --blue-t: #5a9bff; --red: #e5122d; --red-t: #ff5468;
+    --yes: var(--blue-t); --no: var(--red-t);
+    --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 72px; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
+  html { scroll-padding-top: 90px; }
+  body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; min-height: 100vh;
+    background:
+      radial-gradient(900px 500px at 8% -8%, rgba(31,107,255,.20), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(229,18,45,.16), transparent 55%),
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
+      var(--bg);
+    background-attachment: fixed; }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); mix-blend-mode: overlay; }
   button, input, select { font: inherit; color: inherit; }
   button { cursor: pointer; }
   a { color: inherit; }
-  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .mono { font-family: var(--mono); }
 
-  /* Header */
-  header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--rule); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; flex-wrap: wrap; }
-  .logo { font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: -0.02em; margin: 0; display: flex; align-items: center; gap: 10px; }
-  .free { font-family: var(--body); font-weight: 600; font-size: 12px; letter-spacing: .06em; background: var(--gold); color: #1a1300; padding: 3px 9px; }
-  .acct { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .pill { background: var(--surface); border: 1px solid var(--rule); padding: 7px 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .pill small { color: var(--muted); font-weight: 600; margin-left: 4px; }
-  .btn { background: var(--brand); color: var(--on-brand); border: 0; padding: 8px 16px; font-weight: 600; }
-  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); padding: 6px 14px; }
-  .btn:disabled { opacity: .4; cursor: not-allowed; }
-  nav { display: flex; gap: 4px; }
-  .nt { background: none; border: 0; border-bottom: 4px solid transparent; padding: 8px 18px 10px; font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--muted); }
-  .nt[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-  .help { background: var(--gold); color: #1a1300; font-weight: 600; font-size: 14px; padding: 7px 0; text-align: center; }
+  /* Alert strip */
+  .help { background: var(--red); color: #fff; font-weight: 600; font-size: 13px; padding: 6px 12px; text-align: center; letter-spacing: .02em;
+    background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.18) 0 10px, transparent 10px 20px); }
   .help a { color: inherit; }
 
+  /* Header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(5,7,11,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--ink) 50%, var(--red)); opacity: .9; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0 6px; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-weight: 800; font-size: 34px; letter-spacing: .02em; text-transform: uppercase; margin: 0; display: flex; align-items: center; gap: 12px; line-height: 1; }
+  .logo span.nm { position: relative; display: inline-block; transition: text-shadow .15s; }
+  .logo:hover span.nm { animation: glitch .45s steps(2) 1; text-shadow: 2px 0 var(--red), -2px 0 var(--blue); }
+  .free { font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .12em; background: var(--ink); color: #05070b; padding: 3px 8px; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%); padding-right: 14px; }
+  .acct { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill { font-family: var(--mono); font-size: 14px; background: var(--surface); border: 1px solid var(--rule); padding: 6px 12px; font-weight: 600; font-variant-numeric: tabular-nums; position: relative; }
+  .pill::before { content: ""; position: absolute; left: -1px; top: -1px; width: 8px; height: 8px; border-left: 2px solid var(--blue-t); border-top: 2px solid var(--blue-t); }
+  #tokens::before { border-color: var(--red-t); }
+  .pill small { color: var(--muted); font-weight: 500; margin-left: 4px; text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+  .btn { background: var(--blue); color: #fff; border: 0; padding: 8px 18px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding-right: 24px; transition: filter .15s, transform .15s; }
+  .btn:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); clip-path: none; padding: 7px 16px; }
+  .btn.ghost:hover:not(:disabled) { background: var(--ink); color: #05070b; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  nav { display: flex; gap: 2px; overflow-x: auto; }
+  .nt { background: none; border: 0; border-bottom: 3px solid transparent; padding: 6px 18px 8px; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); transition: color .15s; white-space: nowrap; }
+  .nt:hover { color: var(--ink); }
+  .nt[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--red); }
+
+  /* Ticker */
+  .ticker { border-bottom: 1px solid var(--rule); background: #070a10; overflow: hidden; white-space: nowrap; position: relative; font-family: var(--mono); font-size: 12.5px; }
+  .ticker[hidden] { display: none; }
+  .ticker .lbl { position: absolute; left: 0; top: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--red); color: #fff; font-weight: 600; letter-spacing: .1em; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding-right: 22px; }
+  .live { width: 8px; height: 8px; background: #fff; border-radius: 50%; animation: pulse 1.4s ease-in-out infinite; }
+  .track { display: inline-flex; gap: 38px; padding: 8px 0 8px 150px; animation: scroll 70s linear infinite; }
+  .ticker:hover .track { animation-play-state: paused; }
+  .tk-i b { color: var(--muted); font-weight: 600; margin-right: 6px; letter-spacing: .06em; }
+  .tk-i .p { font-weight: 600; margin-left: 8px; color: var(--blue-t); }
+  .tk-i .src { color: var(--red-t); margin-right: 8px; font-weight: 600; }
+
+  /* Hero */
+  .hero { border-bottom: 1px solid var(--rule); padding: 26px 0 22px; position: relative; }
+  .hero .kick { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; color: var(--red-t); font-weight: 600; margin: 0 0 8px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .hero h2 { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 5.6vw, 68px); line-height: .98; letter-spacing: .005em; text-transform: uppercase; margin: 0 0 14px; max-width: 22ch; }
+  .hero h2 em { font-style: normal; color: var(--blue-t); } .hero h2 u { text-decoration: none; color: var(--red-t); }
+  .hero p { margin: 0 0 6px; max-width: 64ch; color: var(--muted); font-size: 17px; }
+  .hero p.lead { color: var(--ink); font-size: 19px; }
+  .hero .fine { font-size: 14px; }
+  .hero .fine a, .lnk { color: var(--ink); font-weight: 600; background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--red-t); text-underline-offset: 3px; cursor: pointer; font-size: inherit; }
+  .tk { font-family: var(--mono); font-size: 13px; color: var(--ink); margin-top: 12px; display: inline-block; padding: 6px 12px; border: 1px solid var(--rule); border-left: 3px solid var(--red); background: var(--surface); }
+
   /* Markets */
-  main { padding: 22px 0 40px; min-height: 60vh; }
-  .tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
-  .chip { background: var(--surface); border: 1px solid var(--rule); padding: 6px 14px; font-weight: 600; font-size: 14px; color: var(--muted); }
-  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .search { background: var(--surface); border: 1px solid var(--rule); padding: 8px 12px; min-width: 220px; }
+  main { padding: 24px 0 44px; min-height: 60vh; }
+  .tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+  .chip { background: var(--surface); border: 1px solid var(--rule); padding: 5px 12px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); transition: all .15s; }
+  .chip:hover { color: var(--ink); border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #05070b; border-color: var(--ink); }
+  .search { background: var(--surface); border: 1px solid var(--rule); padding: 8px 12px; min-width: 240px; font-family: var(--mono); font-size: 13px; }
+  .search:focus { border-color: var(--blue-t); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--rule); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px; }
-  .card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
-  .tag { background: var(--raise); padding: 2px 10px; color: var(--ink); }
-  .q { font-family: var(--display); font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; }
-  .desc { margin: 0; color: var(--muted); font-size: 14px; }
+  .card { --mx: 50%; --my: 0%; position: relative; background: linear-gradient(180deg, var(--surface), #080b12); border: 1px solid var(--rule); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px; transition: border-color .2s, transform .2s, box-shadow .2s; overflow: hidden; }
+  .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(260px circle at var(--mx) var(--my), rgba(90,155,255,.16), transparent 65%); }
+  .card:hover { border-color: #33466b; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(31,107,255,.25); }
+  .card:hover::before { opacity: 1; }
+  .card .br { position: absolute; width: 12px; height: 12px; pointer-events: none; transition: all .2s; }
+  .card .br.tl { left: 6px; top: 6px; border-left: 2px solid var(--blue-t); border-top: 2px solid var(--blue-t); }
+  .card .br.brr { right: 6px; bottom: 6px; border-right: 2px solid var(--red-t); border-bottom: 2px solid var(--red-t); }
+  .card:hover .br { width: 20px; height: 20px; }
+  .card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; padding-top: 2px; }
+  .grp { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .tag { background: var(--raise); padding: 2px 8px; color: var(--ink); border: 1px solid var(--rule); }
+  .cost { padding: 2px 8px; font-weight: 600; }
+  .cost.free { background: var(--ink); color: #05070b; }
+  .cost.paid { background: transparent; color: var(--red-t); border: 1px solid var(--red); }
+  .q { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.12; letter-spacing: .005em; margin: 0; }
+  .desc { margin: 0; color: var(--muted); font-size: 13.5px; }
   .odds { display: grid; gap: 6px; }
-  .split { display: flex; height: 14px; background: var(--track); overflow: hidden; }
+  .split { display: flex; height: 12px; background: var(--track); overflow: hidden; position: relative; }
   .split i { display: block; height: 100%; transition: width .6s ease; }
-  .split .y { background: var(--yes); } .split .n { background: var(--no); }
-  .pcts { display: flex; justify-content: space-between; font-family: var(--display); font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; }
+  .split .y { background: var(--blue); } .split .n { background: var(--red); }
+  .split::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); transform: translateX(-100%); animation: sweep 3.6s ease-in-out infinite; }
+  .split::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.5); z-index: 1; }
+  .pcts { display: flex; justify-content: space-between; font-family: var(--mono); font-weight: 600; font-size: 24px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
   .pcts .y { color: var(--yes); } .pcts .n { color: var(--no); }
   .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .sides button { border: 0; padding: 10px; font-weight: 600; font-size: 15px; color: var(--on-side); }
-  .sides .by { background: var(--yes); } .sides .bn { background: var(--no); }
-  .sides button:disabled { opacity: .35; cursor: not-allowed; }
-  .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .sides button { border: 0; padding: 10px; font-weight: 600; font-size: 14px; color: #fff; text-transform: uppercase; letter-spacing: .08em; transition: filter .15s, transform .1s; }
+  .sides button:active:not(:disabled) { transform: scale(.97); }
+  .sides .by { background: var(--blue); clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%); }
+  .sides .bn { background: var(--red); clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%); }
+  .sides button:hover:not(:disabled) { filter: brightness(1.2); }
+  .sides button:disabled { opacity: .3; cursor: not-allowed; }
+  .meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
   .state { font-weight: 600; color: var(--ink); }
-  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; font-family: var(--mono); }
+  .grid.intro .card { animation: rise .5s both; }
+  .grid.intro .card:nth-child(2) { animation-delay: .04s; } .grid.intro .card:nth-child(3) { animation-delay: .08s; }
+  .grid.intro .card:nth-child(4) { animation-delay: .12s; } .grid.intro .card:nth-child(5) { animation-delay: .16s; } .grid.intro .card:nth-child(6) { animation-delay: .2s; }
+  .grid.intro .split .y { animation: fill .9s ease-out both; }
 
   /* Lists */
-  .list { display: grid; gap: 10px; max-width: 760px; }
-  .row { background: var(--surface); border: 1px solid var(--rule); padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; }
+  .list { display: grid; gap: 10px; max-width: 780px; }
+  .row { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--blue); padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; }
   .row .t { font-weight: 600; }
-  .row .s { color: var(--muted); font-size: 14px; }
-  .row .r { font-family: var(--display); font-weight: 800; font-size: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+  .row .s { color: var(--muted); font-size: 13px; font-family: var(--mono); }
+  .row .r { font-family: var(--mono); font-weight: 600; font-size: 20px; text-align: right; font-variant-numeric: tabular-nums; }
   .won { color: var(--yes); } .lost { color: var(--no); }
-  .rank { font-family: var(--display); font-weight: 800; font-size: 22px; width: 36px; display: inline-block; color: var(--muted); }
+  .rank { font-family: var(--display); font-weight: 800; font-size: 26px; width: 40px; display: inline-block; color: var(--red-t); }
+
+  /* Intel */
+  .intel-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .intel-h h2 { font-family: var(--display); font-weight: 800; font-size: 32px; letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+  .intel-h p { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
+  .intel { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+  .src-box { background: var(--surface); border: 1px solid var(--rule); }
+  .src-box h3 { margin: 0; padding: 12px 16px; font-family: var(--display); font-size: 22px; letter-spacing: .12em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--rule); }
+  .src-box.k h3 { border-top: 3px solid var(--blue); } .src-box.pm h3 { border-top: 3px solid var(--red); }
+  .src-box h3 small { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  .ir { padding: 10px 16px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; }
+  .ir:last-child { border-bottom: 0; }
+  .ir .t { font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+  .ir .n { font-family: var(--mono); font-weight: 600; font-size: 20px; color: var(--yes); text-align: right; }
+  .ir .bar2 { grid-column: 1 / -1; height: 4px; background: var(--track); } .ir .bar2 i { display: block; height: 100%; background: var(--blue); }
+  .src-box.pm .ir .n { color: var(--ink); } .src-box.pm .bar2 i { background: var(--red); }
+  .ir .v { grid-column: 1 / -1; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+  .note { padding: 18px 16px; color: var(--muted); font-family: var(--mono); font-size: 13px; }
 
   /* Modal */
-  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.66); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; overflow-y: auto; }
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.78); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 150; overflow-y: auto; }
   .scrim[hidden] { display: none; }
-  .modal { background: var(--bg); border: 2px solid var(--ink); width: 100%; max-width: 520px; padding: 22px; margin: auto; }
+  .modal { background: var(--bg); border: 1px solid var(--ink); border-top: 3px solid var(--red); width: 100%; max-width: 520px; padding: 22px; margin: auto; box-shadow: 0 0 0 1px var(--blue), 0 30px 80px rgba(0,0,0,.7); animation: rise .25s both; }
   .modal.wide { max-width: 640px; }
-  .modal h2 { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.15; }
+  .modal h2 { font-family: var(--display); font-weight: 800; font-size: 32px; letter-spacing: .03em; text-transform: uppercase; margin: 0 0 6px; line-height: 1.05; }
   .modal p { margin: 0 0 12px; color: var(--muted); }
   .seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
-  .seg2 button { border: 2px solid var(--rule); background: var(--surface); padding: 10px; font-weight: 600; }
-  .seg2 button[aria-pressed="true"].y { background: var(--yes); color: var(--on-side); border-color: var(--yes); }
-  .seg2 button[aria-pressed="true"].n { background: var(--no); color: var(--on-side); border-color: var(--no); }
+  .seg2 button { border: 1px solid var(--rule); background: var(--surface); padding: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  .seg2 button[aria-pressed="true"].y { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .seg2 button[aria-pressed="true"].n { background: var(--red); color: #fff; border-color: var(--red); }
   .amt { display: grid; grid-template-columns: 1fr 110px; gap: 12px; align-items: center; margin: 8px 0 12px; }
-  .amt input[type="range"] { width: 100%; accent-color: var(--brand); }
-  .amt input[type="number"] { background: var(--surface); border: 1px solid var(--rule); padding: 8px; width: 100%; font-weight: 600; }
-  .est { background: var(--surface); border: 1px solid var(--rule); padding: 10px 14px; margin-bottom: 12px; font-size: 15px; color: var(--ink); }
-  .est b { font-variant-numeric: tabular-nums; }
+  .amt input[type="range"] { width: 100%; accent-color: var(--red); }
+  .amt input[type="number"] { background: var(--surface); border: 1px solid var(--rule); padding: 8px; width: 100%; font-family: var(--mono); font-weight: 600; }
+  .est { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--blue); padding: 10px 14px; margin-bottom: 12px; font-size: 15px; color: var(--ink); }
+  .est b { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .acts { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
   .msg { min-height: 22px; font-weight: 600; margin: 6px 0 0; color: var(--ink); }
   .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: 14px; margin: 12px 0; }
-  .check input { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+  .check input { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--red); }
   .text { width: 100%; background: var(--surface); border: 1px solid var(--rule); padding: 10px; font-weight: 600; }
   .gate-legal { font-size: 12px; color: var(--muted); max-height: 190px; overflow-y: auto; border-top: 1px solid var(--rule); padding-top: 10px; margin-top: 10px; }
   .gate-legal p { font-size: 12px; margin: 0 0 8px; }
 
   /* Footer */
-  footer { border-top: 1px solid var(--rule); padding: 20px 0 36px; color: var(--muted); font-size: 13px; line-height: 1.5; }
-  footer p { margin: 0 0 10px; }
+  footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; color: var(--muted); font-size: 13px; line-height: 1.55; background: rgba(0,0,0,.35); }
+  footer p { margin: 0 0 10px; max-width: 120ch; }
   footer strong { color: var(--ink); }
-  @media (prefers-reduced-motion: reduce) { .split i { transition: none; } }
+
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  @keyframes pulse { 50% { opacity: .25; transform: scale(.7); } }
+  @keyframes sweep { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes fill { from { width: 0 !important; } }
+  @keyframes glitch { 0% { transform: translate(0); } 25% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 75% { transform: translate(-1px, 0); } 100% { transform: translate(0); } }
+  @media (max-width: 560px) { .logo { font-size: 28px; } .intel { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .ticker { overflow-x: auto; } .track { padding-left: 150px; }
+  }
 </style>
 </head>
 <body>
+<div class="help">Gambling problem? Call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7. America's Bet uses virtual credits only.</div>
 <header>
   <div class="wrap">
     <div class="bar">
-      <h1 class="logo">America's Bet <span class="free">FREE PLAY</span></h1>
+      <h1 class="logo"><span class="nm">America's Bet</span> <span class="free">FREE PLAY</span></h1>
       <div class="acct">
         <span class="pill" id="credits" title="Virtual credits. No cash value.">… <small>credits</small></span>
+        <span class="pill" id="tokens" title="Tokens refill 10 per hour, up to 50 a day. Some games are free." hidden>… <small>tokens</small></span>
         <button type="button" class="btn" id="bonus" hidden>Claim +200</button>
         <button type="button" class="btn ghost" id="nameBtn">Set name</button>
       </div>
     </div>
     <nav role="tablist" aria-label="Sections">
       <button type="button" class="nt" role="tab" data-tab="markets" aria-selected="true">Markets</button>
+      <button type="button" class="nt" role="tab" data-tab="intel" aria-selected="false">Intel</button>
       <button type="button" class="nt" role="tab" data-tab="mybets" aria-selected="false">My bets</button>
       <button type="button" class="nt" role="tab" data-tab="leaders" aria-selected="false">Leaderboard</button>
     </nav>
   </div>
-  <div class="help">Gambling problem? Call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7. America's Bet uses virtual credits only.</div>
 </header>
+<div class="ticker" id="ticker" aria-label="Live numbers from Kalshi and Polymarket" hidden><span class="lbl"><i class="live"></i>LIVE INTEL</span><div class="track" id="track"></div></div>
+
+<section class="hero"><div class="wrap">
+  <p class="kick"><i class="live" style="background:var(--red-t)"></i> Free-play prediction market</p>
+  <h2>America's <em>Prediction</em> <u>Market</u></h2>
+  <p class="lead">Bet on anything. Sports, games, events, chances, luck. Whatever it is, we are ready!</p>
+  <p class="fine">AMERICA'S BET is a prediction market. You must be 18+ to bet. Read our <button type="button" class="lnk" id="legalBtn">governing legal documents</button> before use.</p>
+  <span class="tk">Some games are free, others cost tokens &middot; 10 tokens per hour &middot; up to 50 tokens a day</span>
+</div></section>
 
 <main class="wrap" id="main" aria-live="polite"></main>
 
 <footer>
   <div class="wrap">
-    <p><strong>America's Bet is free to play.</strong> Credits are virtual, have no cash value, and cannot be bought, sold, redeemed, or withdrawn. You must be 18 or older. No purchase necessary. Odds shown are the community's pool split and are not a forecast, official result, or advice.</p>
+    <p>AMERICA'S BET is a prediction market. You must be 18+ to bet. Read our <button type="button" class="lnk" id="legalBtn2">governing legal documents</button> before use.</p>
+    <p><strong>America's Bet is free to play.</strong> Credits are virtual, have no cash value, and cannot be bought, sold, redeemed, or withdrawn. Some games are free and others cost tokens. Tokens refill at 10 per hour, up to 50 a day, and also have no cash value. You must be 18 or older. No purchase necessary. Odds shown are the community's pool split and are not a forecast, official result, or advice.</p>
     <p><strong>This international platform is not regulated by the CFTC and operates independently. Trading involves substantial risk of loss.</strong></p>
     <p>Trading on America's Bet involves risk and may not be appropriate for all. Members risk losing their cost to enter any transaction, including fees. You should carefully consider whether trading on America's Bet is appropriate for you in light of your investment experience and financial resources. Any trading decisions you make are solely your responsibility and at your own risk. Information is provided for convenience only on an "AS IS" basis. Past performance is not necessarily indicative of future results.</p>
     <p>If you or someone you know has a gambling problem, call 1-800-GAMBLER (1-800-426-2537) or visit <a href="https://www.ncpgambling.org" target="_blank" rel="noopener">ncpgambling.org</a>.</p>
+    <p>Intel numbers come from public Kalshi and Polymarket data. They are shown for reference only, may be delayed or unavailable, and are not affiliated with or endorsed by either company. Nothing here can be traded for money.</p>
     <p><strong>The colors used on this site do not relate to any political party. They are used only for design, style, and to tell outcomes apart.</strong></p>
     <p>Your device is recognized by an anonymous cookie so your credits and one-bet-per-market limit stay with this device. Clearing cookies starts you fresh.</p>
   </div>
@@ -156,8 +260,8 @@
 <script>
 (() => {
   // ====== SETTINGS ======
-  const SUPABASE_URL = "https://lgftrxebijnlwrmguaxx.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_OduKGOr4gnR6XUpd1aUpEQ_GNd25wPf";
+  const SUPABASE_URL = "https://wdyujdthrlpgnjridmrt.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_j_cCI6GSHK9w5bAbj0tx3g_okePNARC";
   const MIN_BET = 10, MAX_BET = 500, REFRESH_SECONDS = 30, COOKIE_DAYS = 400;
   const ON = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
 
@@ -203,8 +307,11 @@
 
   // ====== State ======
   let markets = [], board = [], myBets = [], player = null;
-  let tab = "markets", cat = "All", query = "", failed = false;
+  let tab = "markets", cat = "All", query = "", failed = false, introDone = false;
+  let intel = { poly: null, kalshi: null, at: null };
 
+  const tokenCost = m => Number(m.token_cost || 0);
+  const costText = m => tokenCost(m) > 0 ? tokenCost(m) + " tokens to play" : "Free to play";
   const yesPrice = m => (m.yes_staked + m.seed) / (m.yes_staked + m.no_staked + 2 * m.seed);
   const isOpen = m => m.status === "open" && new Date(m.closes_at) > new Date();
   function closesText(m) {
@@ -235,6 +342,8 @@
   // ====== Header ======
   function renderAccount() {
     $("credits").innerHTML = (player && player.status === "ok" ? fmt(player.credits) : "…") + " <small>credits</small>";
+    const tk = $("tokens"), hasTk = player && player.status === "ok" && player.tokens != null;
+    tk.hidden = !hasTk; if (hasTk) tk.innerHTML = fmt(player.tokens) + " <small>tokens</small>";
     $("bonus").hidden = !(player && player.bonus_ready);
     $("nameBtn").textContent = player && player.nickname ? player.nickname : "Set name";
   }
@@ -246,6 +355,7 @@
     if (!ON) { main.innerHTML = '<p class="empty">America\'s Bet is offline right now. Check back soon.</p>'; return; }
     if (failed && !markets.length) { main.innerHTML = '<p class="empty">Could not load markets. Check your connection and refresh.</p>'; return; }
     if (tab === "markets") main.innerHTML = marketsView();
+    else if (tab === "intel") main.innerHTML = intelView();
     else if (tab === "mybets") main.innerHTML = myBetsView();
     else main.innerHTML = leadersView();
   }
@@ -258,13 +368,13 @@
     let h = '<div class="tools"><div class="chips">' + cats.map(c => '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + "</button>").join("") +
             '</div><input class="search" id="search" type="search" placeholder="Search markets" aria-label="Search markets" value="' + esc(query) + '"></div>';
     if (!list.length) return h + '<p class="empty">No markets match.</p>';
-    h += '<div class="grid">' + list.map(card).join("") + "</div>";
+    h += '<div class="grid' + (introDone ? "" : " intro") + '">' + list.map(card).join("") + "</div>"; introDone = true;
     return h;
   }
 
   function card(m) {
     const y = Math.round(yesPrice(m) * 100), open = isOpen(m), vol = m.yes_staked + m.no_staked;
-    return '<article class="card"><div class="top"><span class="tag">' + esc(m.category) + "</span><span class=\"state\">" + esc(closesText(m)) + "</span></div>" +
+    return '<article class="card"><i class="br tl"></i><i class="br brr"></i><div class="top"><span class="grp"><span class="tag">' + esc(m.category) + '</span><span class="cost ' + (tokenCost(m) > 0 ? "paid" : "free") + '">' + esc(costText(m)) + '</span></span><span class="state">' + esc(closesText(m)) + "</span></div>" +
       '<h2 class="q">' + esc(m.question) + "</h2>" + (m.description ? '<p class="desc">' + esc(m.description) + "</p>" : "") +
       '<div class="odds"><div class="pcts"><span class="y">Yes ' + y + '%</span><span class="n">No ' + (100 - y) + '%</span></div>' +
       '<div class="split" role="img" aria-label="Yes ' + y + ' percent, No ' + (100 - y) + ' percent"><i class="y" style="width:' + y + '%"></i><i class="n" style="width:' + (100 - y) + '%"></i></div></div>' +
@@ -292,6 +402,64 @@
       '</div><div class="r">' + fmt(p.credits) + '</div><div class="s"></div><div class="s" style="text-align:right">credits</div></div>').join("") + "</div>";
   }
 
+  // ====== Intel: public numbers from Kalshi and Polymarket ======
+  const pc = v => Math.round(Number(v) * 100);
+  const money = n => n >= 1e6 ? "$" + (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? "$" + Math.round(n / 1e3) + "K" : "$" + Math.round(n);
+  const clip = (t, n) => { t = String(t || ""); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
+  async function getJSON(url) {
+    const c = new AbortController(), id = setTimeout(() => c.abort(), 9000);
+    try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+    finally { clearTimeout(id); }
+  }
+  async function loadPoly() {
+    const a = await getJSON("https://gamma-api.polymarket.com/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=14");
+    return a.map(x => {
+      let op = x.outcomePrices; try { if (typeof op === "string") op = JSON.parse(op); } catch (e) { op = null; }
+      const p = Array.isArray(op) ? Number(op[0]) : NaN;
+      return { t: x.question, p, v: Number(x.volume24hr || 0) };
+    }).filter(x => x.t && x.p > 0 && x.p < 1).slice(0, 10);
+  }
+  async function loadKalshi() {
+    const j = await getJSON("https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=300&mve_filter=exclude");
+    const seen = new Set();
+    return (j.markets || []).map(m => {
+      const p = m.last_price_dollars != null ? parseFloat(m.last_price_dollars) : (m.last_price != null ? m.last_price / 100 : NaN);
+      const v = parseFloat(m.volume_24h_fp != null ? m.volume_24h_fp : (m.volume_24h || 0)) || 0;
+      return { t: m.title || m.yes_sub_title || "", p, v };
+    }).filter(x => x.t && x.t.length < 120 && !/^(yes|no) /i.test(x.t) && x.p > 0 && x.p < 1 && !seen.has(x.t) && seen.add(x.t))
+      .sort((a, b) => b.v - a.v).slice(0, 10);
+  }
+  async function refreshIntel() {
+    const [po, ka] = await Promise.allSettled([loadPoly(), loadKalshi()]);
+    intel.poly = po.status === "fulfilled" ? po.value : null;
+    intel.kalshi = ka.status === "fulfilled" ? ka.value : null;
+    intel.at = new Date();
+    renderTicker();
+    if (tab === "intel") render();
+  }
+  function renderTicker() {
+    const items = [];
+    (intel.kalshi || []).slice(0, 8).forEach(x => items.push({ s: "KALSHI", x }));
+    (intel.poly || []).slice(0, 8).forEach(x => items.push({ s: "POLYMARKET", x }));
+    const t = $("ticker");
+    if (!items.length) { t.hidden = true; return; }
+    items.sort((a, b) => (a.x.t.length % 5) - (b.x.t.length % 5));
+    const html = items.map(i => '<span class="tk-i"><span class="src">' + i.s + "</span><b>" + esc(clip(i.x.t, 70)) + '</b><span class="p">YES ' + pc(i.x.p) + "%</span></span>").join("");
+    $("track").innerHTML = html + html; t.hidden = false;
+  }
+  function intelBox(cls, name, url, rows) {
+    let h = '<section class="src-box ' + cls + '"><h3>' + name + "<small>YES PRICE · 24H VOLUME</small></h3>";
+    if (rows === null) h += '<p class="note">Feed unavailable right now. The source may be blocking browser requests or you may be offline.</p>';
+    else if (!rows.length) h += '<p class="note">No markets returned.</p>';
+    else h += rows.map(r => '<div class="ir"><div class="t">' + esc(clip(r.t, 110)) + '</div><div class="n">' + pc(r.p) + '%</div><div class="bar2"><i style="width:' + pc(r.p) + '%"></i></div><div class="v">24H VOL ' + esc(money(r.v)) + "</div></div>").join("");
+    return h + "</section>";
+  }
+  function intelView() {
+    const when = intel.at ? "Updated " + intel.at.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Loading…";
+    return '<div class="intel-h"><h2>Market intel</h2><p>What traders on other exchanges are pricing right now. Reference only, not affiliated. ' + esc(when) + ".</p></div>" +
+      '<div class="intel">' + intelBox("k", "Kalshi", "", intel.at ? intel.kalshi : []) + intelBox("pm", "Polymarket", "", intel.at ? intel.poly : []) + "</div>";
+  }
+
   // ====== Modal ======
   function openModal(html, wide) {
     const m = $("modal"); m.className = "modal" + (wide ? " wide" : ""); m.innerHTML = html;
@@ -300,14 +468,28 @@
   function closeModal() { $("scrim").hidden = true; $("modal").innerHTML = ""; }
 
   function openGate() {
-    const m = openModal('<h2>Welcome to America\'s Bet</h2><p>A free prediction market. Pick Yes or No on real questions using virtual credits. No money, no prizes, no cash value.</p>' +
+    const m = openModal('<h2>Welcome to America\'s Bet</h2><p>Bet on anything. Sports, games, events, chances, luck. Pick Yes or No using virtual credits. No money, no prizes, no cash value.</p>' +
       '<p><strong>Gambling problem? Call 1-800-GAMBLER (1-800-426-2537).</strong></p>' +
-      '<label class="check"><input type="checkbox" id="gateAge"> <span>I am 18 or older and I understand America\'s Bet is free play with no cash value.</span></label>' +
+      '<label class="check"><input type="checkbox" id="gateAge"> <span>I am 18 or older, I have read the governing legal documents, and I understand America\'s Bet is free play with no cash value.</span></label>' +
       '<div class="acts"><button type="button" class="btn" id="gateGo" disabled>Enter</button></div>' +
       '<div class="gate-legal"><p><strong>This international platform is not regulated by the CFTC and operates independently. Trading involves substantial risk of loss.</strong></p>' +
       '<p>Trading on America\'s Bet involves risk and may not be appropriate for all. Members risk losing their cost to enter any transaction, including fees. You should carefully consider whether trading on America\'s Bet is appropriate for you in light of your investment experience and financial resources. Any trading decisions you make are solely your responsibility and at your own risk. Information is provided for convenience only on an "AS IS" basis. Past performance is not necessarily indicative of future results.</p></div>');
     $("gateAge").addEventListener("change", e => { $("gateGo").disabled = !e.target.checked; });
     $("gateGo").addEventListener("click", () => { setAge(); closeModal(); });
+  }
+
+  function openLegal() {
+    openModal('<h2>Governing legal documents</h2><p>Please read before using America\'s Bet.</p>' +
+      '<div class="gate-legal" style="max-height:60vh">' +
+      '<p><strong>Eligibility.</strong> You must be 18 or older to bet. America\'s Bet is a prediction market played with virtual credits and tokens only.</p>' +
+      '<p><strong>No cash value.</strong> Credits and tokens are virtual, have no cash value, and cannot be bought, sold, redeemed, or withdrawn. Some games are free and others cost tokens. Tokens refill at 10 per hour, up to 50 a day.</p>' +
+      '<p><strong>Regulation.</strong> This international platform is not regulated by the CFTC and operates independently. Trading involves substantial risk of loss.</p>' +
+      '<p>Trading on America\'s Bet involves risk and may not be appropriate for all. Members risk losing their cost to enter any transaction, including fees. You should carefully consider whether trading on America\'s Bet is appropriate for you in light of your investment experience and financial resources. Any trading decisions you make are solely your responsibility and at your own risk. Information is provided for convenience only on an "AS IS" basis. Past performance is not necessarily indicative of future results.</p>' +
+      '<p><strong>Odds.</strong> Odds shown are the community\'s pool split and are not a forecast, official result, or advice.</p>' +
+      '<p><strong>Device and cookies.</strong> Your device is recognized by an anonymous cookie so your credits, tokens, and one-bet-per-market limit stay with this device.</p>' +
+      '<p><strong>Help.</strong> If you or someone you know has a gambling problem, call 1-800-GAMBLER (1-800-426-2537) or visit ncpgambling.org.</p></div>' +
+      '<div class="acts"><button type="button" class="btn" id="legalClose">Close</button></div>');
+    $("legalClose").addEventListener("click", closeModal);
   }
 
   let bet = null;
@@ -317,7 +499,7 @@
     const have = player && player.status === "ok" ? Number(player.credits) : 0;
     const max = Math.min(MAX_BET, have);
     bet = { mk, side, amount: Math.min(50, Math.max(MIN_BET, max)) };
-    const m = openModal('<h2>' + esc(mk.question) + '</h2><p>One bet per market on this device. Stake ' + MIN_BET + " to " + MAX_BET + ' credits. Free play, no cash value.</p>' +
+    const m = openModal('<h2>' + esc(mk.question) + '</h2><p>One bet per market on this device. Stake ' + MIN_BET + " to " + MAX_BET + ' credits. Free play, no cash value.' + (tokenCost(mk) > 0 ? ' This game costs <strong>' + tokenCost(mk) + ' tokens</strong>.' : ' This game is free.') + '</p>' +
       '<div class="seg2" role="group" aria-label="Your pick"><button type="button" class="y" data-s="yes" aria-pressed="' + (side === "yes") + '">Yes</button><button type="button" class="n" data-s="no" aria-pressed="' + (side === "no") + '">No</button></div>' +
       '<div class="amt"><input type="range" id="rng" min="' + MIN_BET + '" max="' + Math.max(max, MIN_BET) + '" value="' + bet.amount + '" aria-label="Stake"><input type="number" id="num" min="' + MIN_BET + '" max="' + Math.max(max, MIN_BET) + '" value="' + bet.amount + '" aria-label="Stake in credits"></div>' +
       '<div class="est" id="est"></div><p class="msg" id="bmsg" role="status"></p>' +
@@ -339,6 +521,7 @@
     $("est").innerHTML = "Right now " + esc(bet.side.toUpperCase()) + " is at <b>" + chance + "%</b>. If " + esc(bet.side.toUpperCase()) + " wins you'd get about <b>" + fmt(pay) + "</b> credits back (" + (pay / a).toFixed(2) + "x). This changes as others bet.";
   }
   const ERR = {
+    no_tokens: "Not enough tokens. Tokens refill 10 per hour, up to 50 a day.", 
     duplicate: "This device already has a bet on this market.", closed: "This market is closed.", no_credits: "Not enough credits.",
     bad_amount: "Pick a stake between " + MIN_BET + " and " + MAX_BET + ".", bad_market: "That market no longer exists.", bad_side: "Pick Yes or No.", bad_device: "Could not identify this device."
   };
@@ -363,7 +546,7 @@
       $("nmsg").textContent = "Saving…";
       try {
         const r = await rpc("ab_set_name", { p_device: deviceId(), p_name: $("nm").value });
-        if (r.status === "ok") { closeModal(); await refresh(); } else $("nmsg").textContent = r.status === "bad_name" ? "Use 2 to 20 letters, numbers, spaces, dots, dashes or underscores." : "Could not save (" + r.status + ").";
+        if (r.status === "ok") { closeModal(); await refresh(); } else $("nmsg").textContent = r.status === "bad_name" ? "Use 2 to 20 letters, numbers, spaces, dots, dashes or underscores." : r.status === "taken" ? "That name is taken. Try another." : "Could not save (" + r.status + ").";
       } catch (e) { $("nmsg").textContent = "Could not save (" + e.message + ")."; }
     });
     $("nm").focus();
@@ -384,13 +567,21 @@
   document.addEventListener("input", e => { if (e.target.id === "search") { query = e.target.value; const pos = e.target.selectionStart; render(); const s = $("search"); s.focus(); try { s.setSelectionRange(pos, pos); } catch (x) {} } });
   $("scrim").addEventListener("click", e => { if (e.target === $("scrim") && ageOK()) closeModal(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("scrim").hidden && ageOK()) closeModal(); });
+  document.addEventListener("pointermove", e => {
+    const c = e.target.closest && e.target.closest(".card"); if (!c) return;
+    const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
   $("bonus").addEventListener("click", claimBonus);
+  $("legalBtn").addEventListener("click", openLegal);
+  $("legalBtn2").addEventListener("click", openLegal);
   $("nameBtn").addEventListener("click", () => { if (!ageOK()) openGate(); else openName(); });
 
   // ====== Start ======
   render();
   if (!ageOK()) openGate();
   refresh();
+  refreshIntel();
+  setInterval(refreshIntel, 60000);
   setInterval(() => { if (!document.hidden && $("scrim").hidden) refresh(); }, REFRESH_SECONDS * 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && $("scrim").hidden) refresh(); });
 })();
