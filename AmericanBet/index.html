@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,1,0&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: dark;
@@ -224,6 +225,12 @@
   @keyframes dlp{0%{opacity:0;transform:translateY(4px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
   @keyframes flo{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-80px)}}
   @keyframes tin{from{opacity:0;transform:translateX(-30px)}}@keyframes tout{to{opacity:0;transform:translateX(-30px)}}
+
+  /* ===== market icon tile (Google Material Symbols) ===== */
+  .hd{display:flex;gap:12px;align-items:flex-start}.hd .q,.hd h2{flex:1;margin:0}
+  .ico{--ac:var(--blue-t);flex:none;width:46px;height:46px;display:grid;place-items:center;color:var(--ac);border:1px solid var(--ac);background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 70%),var(--raise);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);box-shadow:inset 0 0 14px rgba(255,255,255,.05);transition:transform .2s,box-shadow .2s}
+  .ico.r{--ac:var(--red-t)}.card:hover .ico{transform:scale(1.08);box-shadow:inset 0 0 18px var(--ac)}
+  .ico .material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:500;font-size:28px;line-height:1;width:1em;height:1em;overflow:hidden;white-space:nowrap;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";text-transform:none;letter-spacing:normal;filter:drop-shadow(0 0 6px var(--ac))}
 </style>
 </head>
 <body>
@@ -463,10 +470,27 @@
     return h;
   }
 
+  const ICONS = [
+    [/\bnba\b|\bnfl\b|\bmlb\b|\bnhl\b|soccer|football|basketball|baseball|hockey|tennis|golf|ufc|\bf1\b|olympic|championship|playoff|super bowl|world cup|sport/, "sports_score"],
+    [/elect|president|senate|congress|governor|vote|poll|trump|biden|party|politic/, "how_to_vote"],
+    [/weather|rain|snow|temperature|hurricane|storm|tornado/, "thunderstorm"],
+    [/bitcoin|\bbtc\b|crypto|\beth\b|stock|price|inflation|\bfed\b|dow|nasdaq|s&p|economy|gas/, "trending_up"],
+    [/roblox|minecraft|fortnite|video game|gaming|esports/, "sports_esports"],
+    [/\bai\b|gpt|openai|tech|apple|google|iphone|launch|release|robot/, "memory"],
+    [/movie|film|oscar|album|song|grammy|netflix|youtube|music|celebrity|tv show/, "movie"],
+    [/space|nasa|spacex|moon|mars|rocket/, "rocket_launch"],
+    [/coin|flip|dice|luck|lottery|random|chance|roll/, "casino"]
+  ];
+  function icon(m) {
+    const t = (m.category + " " + m.question).toLowerCase(); let name = "bolt", h = 0;
+    for (const r of ICONS) if (r[0].test(t)) { name = r[1]; break; }
+    for (const ch of m.slug) h = (h * 31 + ch.charCodeAt(0)) % 997;
+    return '<span class="ico' + (h % 2 ? " r" : "") + '" aria-hidden="true"><span class="material-symbols-outlined">' + name + "</span></span>";
+  }
   function card(m) {
     const y = Math.round(yesPrice(m) * 100), open = isOpen(m), vol = m.yes_staked + m.no_staked, s = esc(m.slug);
     return '<article class="card" data-slug="' + s + '" data-p="' + y + '"><i class="br tl"></i><i class="br brr"></i><div class="fx"></div><div class="top"><span class="grp"><span class="tag">' + esc(m.category) + '</span><span class="cost ' + (tokenCost(m) > 0 ? "paid" : "free") + '">' + esc(costText(m)) + '</span></span><span class="state cl">' + esc(closesText(m)) + "</span></div>" +
-      '<h2 class="q">' + esc(m.question) + "</h2>" + (m.description ? '<p class="desc">' + esc(m.description) + "</p>" : "") +
+      '<div class="hd">' + icon(m) + '<h2 class="q">' + esc(m.question) + "</h2></div>" + (m.description ? '<p class="desc">' + esc(m.description) + "</p>" : "") +
       '<div class="odds"><span class="dl"></span><div class="pcts"><span class="y">Yes <span class="py">' + y + '</span>%</span><span class="n">No <span class="pn">' + (100 - y) + '</span>%</span></div>' +
       '<div class="split" role="img" aria-label="Yes ' + y + ' percent, No ' + (100 - y) + ' percent"><i class="y" style="width:' + y + '%"></i><i class="n" style="width:' + (100 - y) + '%"></i></div></div>' +
       '<div class="sides"><button type="button" class="by" data-bet="' + s + '" data-side="yes"' + (open ? "" : " disabled") + ">Bet Yes</button>" +
@@ -590,7 +614,7 @@
     const have = player && player.status === "ok" ? Number(player.credits) : 0;
     const max = Math.min(MAX_BET, have);
     bet = { mk, side, amount: Math.min(50, Math.max(MIN_BET, max)) };
-    const m = openModal('<h2>' + esc(mk.question) + '</h2><p>One bet per market on this device. Stake ' + MIN_BET + " to " + MAX_BET + ' credits. Free play, no cash value.' + (tokenCost(mk) > 0 ? ' This game costs <strong>' + tokenCost(mk) + ' tokens</strong>.' : ' This game is free.') + '</p>' +
+    const m = openModal('<div class="hd">' + icon(mk) + '<h2>' + esc(mk.question) + '</h2></div><p>One bet per market on this device. Stake ' + MIN_BET + " to " + MAX_BET + ' credits. Free play, no cash value.' + (tokenCost(mk) > 0 ? ' This game costs <strong>' + tokenCost(mk) + ' tokens</strong>.' : ' This game is free.') + '</p>' +
       '<div class="seg2" role="group" aria-label="Your pick"><button type="button" class="y" data-s="yes" aria-pressed="' + (side === "yes") + '">Yes</button><button type="button" class="n" data-s="no" aria-pressed="' + (side === "no") + '">No</button></div>' +
       '<div class="amt"><input type="range" id="rng" min="' + MIN_BET + '" max="' + Math.max(max, MIN_BET) + '" value="' + bet.amount + '" aria-label="Stake"><input type="number" id="num" min="' + MIN_BET + '" max="' + Math.max(max, MIN_BET) + '" value="' + bet.amount + '" aria-label="Stake in credits"></div>' +
       '<div class="est" id="est"></div><p class="msg" id="bmsg" role="status"></p>' +
