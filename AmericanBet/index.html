@@ -10,99 +10,113 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,1,0&display=swap" rel="stylesheet">
 <style>
+  @property --p { syntax: '<number>'; inherits: false; initial-value: 50; }
   :root {
     color-scheme: dark;
     --bg: #05070b; --surface: #0b0f17; --raise: #111826; --track: #161e2e;
     --ink: #f4f6fa; --muted: #8f9ab0; --rule: #1f2a3d;
     --blue: #1f6bff; --blue-t: #5a9bff; --red: #e5122d; --red-t: #ff5468;
-    --yes: var(--blue-t); --no: var(--red-t);
     --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 90px; }
+  html { scroll-padding-top: 130px; }
   body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; min-height: 100vh;
     background:
       radial-gradient(900px 500px at 8% -8%, rgba(31,107,255,.20), transparent 60%),
       radial-gradient(900px 500px at 100% 0%, rgba(229,18,45,.16), transparent 55%),
-      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
-      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 44px 44px,
       var(--bg);
     background-attachment: fixed; }
-  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100;
-    background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); mix-blend-mode: overlay; }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 300;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px); mix-blend-mode: overlay; }
   button, input, select { font: inherit; color: inherit; }
   button { cursor: pointer; }
   a { color: inherit; }
   button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
-  .mono { font-family: var(--mono); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
 
   /* Alert strip */
   .help { background: var(--red); color: #fff; font-weight: 600; font-size: 13px; padding: 6px 12px; text-align: center; letter-spacing: .02em;
     background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.18) 0 10px, transparent 10px 20px); }
-  .help a { color: inherit; }
 
   /* Header */
-  header { position: sticky; top: 0; z-index: 10; background: rgba(5,7,11,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
-  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
-    background: linear-gradient(90deg, var(--blue), var(--ink) 50%, var(--red)); opacity: .9; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0 6px; flex-wrap: wrap; }
-  .logo { font-family: var(--display); font-weight: 800; font-size: 34px; letter-spacing: .02em; text-transform: uppercase; margin: 0; display: flex; align-items: center; gap: 12px; line-height: 1; }
-  .logo span.nm { position: relative; display: inline-block; transition: text-shadow .15s; }
-  .logo:hover span.nm { animation: glitch .45s steps(2) 1; text-shadow: 2px 0 var(--red), -2px 0 var(--blue); }
-  .free { font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .12em; background: var(--ink); color: #05070b; padding: 3px 8px; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%); padding-right: 14px; }
-  .acct { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(5,7,11,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--ink) 50%, var(--red)); }
+  .bar { display: grid; grid-template-columns: auto minmax(180px, 520px) 1fr; align-items: center; gap: 18px; padding: 10px 0 4px; }
+  .logo { font-family: var(--display); font-weight: 800; font-size: 32px; letter-spacing: .02em; text-transform: uppercase; margin: 0; display: flex; align-items: center; gap: 12px; line-height: 1; white-space: nowrap; }
+  .logo .nm { display: inline-block; }
+  .logo:hover .nm { animation: glitch .45s steps(2) 1; text-shadow: 2px 0 var(--red), -2px 0 var(--blue); }
+  .free { font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .12em; background: var(--ink); color: #05070b; padding: 3px 14px 3px 8px; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%); }
+  .sbox { position: relative; }
+  .sbox::before { content: "⌕"; position: absolute; left: 12px; top: 50%; transform: translateY(-52%); color: var(--muted); font-size: 20px; pointer-events: none; }
+  .search { width: 100%; background: var(--surface); border: 1px solid var(--rule); padding: 9px 12px 9px 36px; font-family: var(--mono); font-size: 13px; transition: border-color .15s, box-shadow .15s; }
+  .search:focus { border-color: var(--blue-t); box-shadow: 0 0 0 3px rgba(31,107,255,.25); outline: none; }
+  .acct { display: flex; align-items: center; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
   .pill { font-family: var(--mono); font-size: 14px; background: var(--surface); border: 1px solid var(--rule); padding: 6px 12px; font-weight: 600; font-variant-numeric: tabular-nums; position: relative; }
   .pill::before { content: ""; position: absolute; left: -1px; top: -1px; width: 8px; height: 8px; border-left: 2px solid var(--blue-t); border-top: 2px solid var(--blue-t); }
   #tokens::before { border-color: var(--red-t); }
   .pill small { color: var(--muted); font-weight: 500; margin-left: 4px; text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
-  .btn { background: var(--blue); color: #fff; border: 0; padding: 8px 18px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding-right: 24px; transition: filter .15s, transform .15s; }
+  .btn { background: var(--blue); color: #fff; border: 0; padding: 8px 24px 8px 18px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transition: filter .15s, transform .15s; }
   .btn:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(-1px); }
   .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); clip-path: none; padding: 7px 16px; }
   .btn.ghost:hover:not(:disabled) { background: var(--ink); color: #05070b; }
   .btn:disabled { opacity: .4; cursor: not-allowed; }
   nav { display: flex; gap: 2px; overflow-x: auto; }
-  .nt { background: none; border: 0; border-bottom: 3px solid transparent; padding: 6px 18px 8px; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); transition: color .15s; white-space: nowrap; }
+  .nt { background: none; border: 0; border-bottom: 3px solid transparent; padding: 4px 18px 7px; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); transition: color .15s; white-space: nowrap; }
   .nt:hover { color: var(--ink); }
   .nt[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--red); }
 
   /* Ticker */
   .ticker { border-bottom: 1px solid var(--rule); background: #070a10; overflow: hidden; white-space: nowrap; position: relative; font-family: var(--mono); font-size: 12.5px; }
   .ticker[hidden] { display: none; }
-  .ticker .lbl { position: absolute; left: 0; top: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--red); color: #fff; font-weight: 600; letter-spacing: .1em; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding-right: 22px; }
-  .live { width: 8px; height: 8px; background: #fff; border-radius: 50%; animation: pulse 1.4s ease-in-out infinite; }
-  .track { display: inline-flex; gap: 38px; padding: 8px 0 8px 150px; animation: scroll 70s linear infinite; }
+  .ticker .lbl { position: absolute; left: 0; top: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 0 22px 0 14px; background: var(--red); color: #fff; font-weight: 600; letter-spacing: .1em; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+  .live { width: 8px; height: 8px; background: #fff; border-radius: 50%; animation: pulse 1.4s ease-in-out infinite; display: inline-block; }
+  .track { display: inline-flex; gap: 38px; padding: 8px 0 8px 150px; animation: scroll 80s linear infinite; }
   .ticker:hover .track { animation-play-state: paused; }
   .tk-i b { color: var(--muted); font-weight: 600; margin-right: 6px; letter-spacing: .06em; }
   .tk-i .p { font-weight: 600; margin-left: 8px; color: var(--blue-t); }
   .tk-i .src { color: var(--red-t); margin-right: 8px; font-weight: 600; }
 
   /* Hero */
-  .hero { border-bottom: 1px solid var(--rule); padding: 26px 0 22px; position: relative; }
-  .hero .kick { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; color: var(--red-t); font-weight: 600; margin: 0 0 8px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
-  .hero h2 { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 5.6vw, 68px); line-height: .98; letter-spacing: .005em; text-transform: uppercase; margin: 0 0 14px; max-width: 22ch; }
+  .hero { border-bottom: 1px solid var(--rule); padding: 22px 0 18px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; align-items: end; }
+  .hero .kick { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; color: var(--red-t); font-weight: 600; margin: 0 0 6px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .hero .kick .live { background: var(--red-t); }
+  .hero h2 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4.6vw, 58px); line-height: .98; text-transform: uppercase; margin: 0 0 10px; }
   .hero h2 em { font-style: normal; color: var(--blue-t); } .hero h2 u { text-decoration: none; color: var(--red-t); }
-  .hero p { margin: 0 0 6px; max-width: 64ch; color: var(--muted); font-size: 17px; }
-  .hero p.lead { color: var(--ink); font-size: 19px; }
+  .hero p { margin: 0 0 4px; max-width: 66ch; color: var(--muted); }
+  .hero p.lead { color: var(--ink); font-size: 18px; }
   .hero .fine { font-size: 14px; }
-  .hero .fine a, .lnk { color: var(--ink); font-weight: 600; background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--red-t); text-underline-offset: 3px; cursor: pointer; font-size: inherit; }
-  .tk { font-family: var(--mono); font-size: 13px; color: var(--ink); margin-top: 12px; display: inline-block; padding: 6px 12px; border: 1px solid var(--rule); border-left: 3px solid var(--red); background: var(--surface); }
+  .lnk { color: var(--ink); font-weight: 600; background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--red-t); text-underline-offset: 3px; cursor: pointer; font-size: inherit; }
+  .tk { font-family: var(--mono); font-size: 12.5px; color: var(--ink); margin-top: 10px; display: inline-block; padding: 6px 12px; border: 1px solid var(--rule); border-left: 3px solid var(--red); background: var(--surface); }
+  .hstats { display: flex; gap: 12px; }
+  .hstats div { border: 1px solid var(--rule); background: var(--surface); padding: 10px 16px; min-width: 128px; position: relative; }
+  .hstats div::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 8px; height: 8px; border-right: 2px solid var(--red-t); border-bottom: 2px solid var(--red-t); }
+  .hstats b { display: block; font-family: var(--mono); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hstats span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
 
-  /* Markets */
-  main { padding: 24px 0 44px; min-height: 60vh; }
-  .tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
-  .chip { background: var(--surface); border: 1px solid var(--rule); padding: 5px 12px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); transition: all .15s; }
+  /* Layout */
+  .lay { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; padding-top: 18px; padding-bottom: 44px; align-items: start; }
+  .lay.nofeed { grid-template-columns: minmax(0, 1fr); }
+  main { min-height: 60vh; min-width: 0; }
+  .tools { display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; justify-content: space-between; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; flex: 1 1 420px; scrollbar-width: thin; }
+  .chip { background: var(--surface); border: 1px solid var(--rule); padding: 5px 12px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); transition: all .15s; white-space: nowrap; }
   .chip:hover { color: var(--ink); border-color: var(--ink); }
   .chip[aria-pressed="true"] { background: var(--ink); color: #05070b; border-color: var(--ink); }
-  .search { background: var(--surface); border: 1px solid var(--rule); padding: 8px 12px; min-width: 240px; font-family: var(--mono); font-size: 13px; }
-  .search:focus { border-color: var(--blue-t); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
-  .card { --mx: 50%; --my: 0%; position: relative; background: linear-gradient(180deg, var(--surface), #080b12); border: 1px solid var(--rule); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px; transition: border-color .2s, transform .2s, box-shadow .2s; overflow: hidden; }
+  .sorts { display: flex; gap: 0; border: 1px solid var(--rule); background: var(--surface); }
+  .sorts button { background: none; border: 0; padding: 6px 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); border-right: 1px solid var(--rule); white-space: nowrap; }
+  .sorts button:last-child { border-right: 0; }
+  .sorts button:hover { color: var(--ink); }
+  .sorts button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+
+  /* Cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  .card { --mx: 50%; --my: 0%; position: relative; background: linear-gradient(180deg, var(--surface), #080b12); border: 1px solid var(--rule); padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 12px; transition: border-color .2s, transform .2s, box-shadow .2s; overflow: hidden; cursor: pointer; }
   .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(260px circle at var(--mx) var(--my), rgba(90,155,255,.16), transparent 65%); }
   .card:hover { border-color: #33466b; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(31,107,255,.25); }
   .card:hover::before { opacity: 1; }
@@ -110,36 +124,75 @@
   .card .br.tl { left: 6px; top: 6px; border-left: 2px solid var(--blue-t); border-top: 2px solid var(--blue-t); }
   .card .br.brr { right: 6px; bottom: 6px; border-right: 2px solid var(--red-t); border-bottom: 2px solid var(--red-t); }
   .card:hover .br { width: 20px; height: 20px; }
-  .card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; padding-top: 2px; }
+  .card.ping { animation: ping 1s ease-out; }
+  .card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; padding-top: 2px; }
   .grp { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .tag { background: var(--raise); padding: 2px 8px; color: var(--ink); border: 1px solid var(--rule); }
   .cost { padding: 2px 8px; font-weight: 600; }
   .cost.free { background: var(--ink); color: #05070b; }
-  .cost.paid { background: transparent; color: var(--red-t); border: 1px solid var(--red); }
-  .q { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.12; letter-spacing: .005em; margin: 0; }
-  .desc { margin: 0; color: var(--muted); font-size: 13.5px; }
-  .odds { display: grid; gap: 6px; }
-  .split { display: flex; height: 12px; background: var(--track); overflow: hidden; position: relative; }
-  .split i { display: block; height: 100%; transition: width .6s ease; }
-  .split .y { background: var(--blue); } .split .n { background: var(--red); }
-  .split::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); transform: translateX(-100%); animation: sweep 3.6s ease-in-out infinite; }
-  .split::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.5); z-index: 1; }
-  .pcts { display: flex; justify-content: space-between; font-family: var(--mono); font-weight: 600; font-size: 24px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-  .pcts .y { color: var(--yes); } .pcts .n { color: var(--no); }
+  .cost.paid { color: var(--red-t); border: 1px solid var(--red); }
+  .hot { background: var(--red); color: #fff; padding: 2px 8px; font-weight: 600; letter-spacing: .1em; animation: hotpulse 1.8s ease-in-out infinite; }
+  .state { font-weight: 600; color: var(--ink); text-align: right; }
+  .hd { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+  .q { font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1.12; margin: 0; }
+  .qb { background: none; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .qb:hover { color: var(--blue-t); }
+  .gauge { --p: 50; width: 66px; height: 66px; border-radius: 50%; background: conic-gradient(var(--blue) calc(var(--p) * 1%), var(--red) 0); display: grid; place-items: center; position: relative; flex: none; transition: --p .9s ease; }
+  .gauge::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #090d15; }
+  .gi { position: relative; text-align: center; line-height: 1; }
+  .gn { display: block; font-family: var(--mono); font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .gi small { font-size: 8.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-family: var(--mono); }
   .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .sides button { border: 0; padding: 10px; font-weight: 600; font-size: 14px; color: #fff; text-transform: uppercase; letter-spacing: .08em; transition: filter .15s, transform .1s; }
+  .sides button { border: 1px solid transparent; padding: 9px 10px; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; transition: all .15s; display: flex; justify-content: space-between; align-items: center; }
+  .sides b { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .sides .by { background: rgba(31,107,255,.14); color: var(--blue-t); border-color: rgba(31,107,255,.5); }
+  .sides .bn { background: rgba(229,18,45,.14); color: var(--red-t); border-color: rgba(229,18,45,.5); }
+  .sides .by:hover:not(:disabled) { background: var(--blue); color: #fff; box-shadow: 0 0 18px rgba(31,107,255,.5); }
+  .sides .bn:hover:not(:disabled) { background: var(--red); color: #fff; box-shadow: 0 0 18px rgba(229,18,45,.5); }
   .sides button:active:not(:disabled) { transform: scale(.97); }
-  .sides .by { background: var(--blue); clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%); }
-  .sides .bn { background: var(--red); clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%); }
-  .sides button:hover:not(:disabled) { filter: brightness(1.2); }
   .sides button:disabled { opacity: .3; cursor: not-allowed; }
+  .split { display: flex; height: 5px; background: var(--track); overflow: hidden; position: relative; }
+  .split i { display: block; height: 100%; transition: width .8s ease; }
+  .split .y { background: var(--blue); } .split .n { background: var(--red); }
+  .split::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.3) 50%, transparent 70%); transform: translateX(-100%); animation: sweep 3.6s ease-in-out infinite; }
   .meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
-  .state { font-weight: 600; color: var(--ink); }
+  .fl { position: absolute; right: 14px; bottom: 34px; font-family: var(--mono); font-weight: 700; font-size: 24px; pointer-events: none; animation: floatup 1.7s ease-out forwards; z-index: 3; text-shadow: 0 0 14px currentColor; }
+  .fl.y { color: var(--blue-t); } .fl.n { color: var(--red-t); }
   .empty { color: var(--muted); padding: 40px 0; text-align: center; font-family: var(--mono); }
+  .more { display: block; margin: 20px auto 0; }
   .grid.intro .card { animation: rise .5s both; }
   .grid.intro .card:nth-child(2) { animation-delay: .04s; } .grid.intro .card:nth-child(3) { animation-delay: .08s; }
   .grid.intro .card:nth-child(4) { animation-delay: .12s; } .grid.intro .card:nth-child(5) { animation-delay: .16s; } .grid.intro .card:nth-child(6) { animation-delay: .2s; }
-  .grid.intro .split .y { animation: fill .9s ease-out both; }
+
+  /* Live feed */
+  .side { position: sticky; top: 124px; max-height: calc(100vh - 140px); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--red); }
+  .side[hidden] { display: none; }
+  .side h3 { margin: 0; padding: 12px 14px; font-family: var(--display); font-size: 21px; letter-spacing: .12em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--rule); }
+  .side h3 small { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: .08em; display: flex; align-items: center; gap: 6px; }
+  .side h3 .live { background: var(--red-t); }
+  #feed { overflow-y: auto; }
+  .fr { padding: 10px 14px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; cursor: pointer; position: relative; border-left: 3px solid transparent; }
+  .fr:hover { background: var(--raise); }
+  .fr.y { border-left-color: var(--blue); } .fr.n { border-left-color: var(--red); }
+  .fr.new { animation: slidein .5s both, flash 1.6s ease-out; }
+  .fr .w { font-weight: 600; font-size: 13.5px; }
+  .fr .w i { font-style: normal; font-family: var(--mono); font-size: 10.5px; padding: 1px 6px; margin-left: 6px; letter-spacing: .08em; }
+  .fr.y .w i { background: var(--blue); color: #fff; } .fr.n .w i { background: var(--red); color: #fff; }
+  .fr .a { font-family: var(--mono); font-weight: 600; font-size: 17px; text-align: right; }
+  .fr.y .a { color: var(--blue-t); } .fr.n .a { color: var(--red-t); }
+  .fr .qq { font-size: 12.5px; color: var(--muted); line-height: 1.25; }
+  .fr .ago { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: right; }
+  .fr.mine .w::after { content: " (you)"; color: var(--muted); font-weight: 400; }
+  .feed-empty { padding: 22px 14px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+
+  /* Toasts */
+  .toasts { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 200; width: min(340px, calc(100vw - 32px)); pointer-events: none; }
+  .toast { background: rgba(11,15,23,.96); border: 1px solid var(--rule); border-left: 4px solid var(--blue); padding: 10px 14px; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center; font-size: 13px; animation: slidein .35s both; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+  .toast b { grid-row: span 2; font-family: var(--mono); font-size: 24px; color: var(--blue-t); font-weight: 600; }
+  .toast.n { border-left-color: var(--red); } .toast.n b { color: var(--red-t); }
+  .toast.me { border-left-color: var(--ink); } .toast.me b { color: var(--ink); }
+  .toast small { color: var(--muted); font-size: 12px; }
+  .toast.out { animation: slideout .3s both; }
 
   /* Lists */
   .list { display: grid; gap: 10px; max-width: 780px; }
@@ -147,14 +200,14 @@
   .row .t { font-weight: 600; }
   .row .s { color: var(--muted); font-size: 13px; font-family: var(--mono); }
   .row .r { font-family: var(--mono); font-weight: 600; font-size: 20px; text-align: right; font-variant-numeric: tabular-nums; }
-  .won { color: var(--yes); } .lost { color: var(--no); }
+  .won { color: var(--blue-t); } .lost { color: var(--red-t); }
   .rank { font-family: var(--display); font-weight: 800; font-size: 26px; width: 40px; display: inline-block; color: var(--red-t); }
 
   /* Intel */
   .intel-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
   .intel-h h2 { font-family: var(--display); font-weight: 800; font-size: 32px; letter-spacing: .04em; text-transform: uppercase; margin: 0; }
   .intel-h p { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
-  .intel { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+  .intel { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
   .src-box { background: var(--surface); border: 1px solid var(--rule); }
   .src-box h3 { margin: 0; padding: 12px 16px; font-family: var(--display); font-size: 22px; letter-spacing: .12em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--rule); }
   .src-box.k h3 { border-top: 3px solid var(--blue); } .src-box.pm h3 { border-top: 3px solid var(--red); }
@@ -162,19 +215,34 @@
   .ir { padding: 10px 16px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; }
   .ir:last-child { border-bottom: 0; }
   .ir .t { font-size: 14.5px; font-weight: 600; line-height: 1.25; }
-  .ir .n { font-family: var(--mono); font-weight: 600; font-size: 20px; color: var(--yes); text-align: right; }
+  .ir .n { font-family: var(--mono); font-weight: 600; font-size: 20px; color: var(--blue-t); text-align: right; }
   .ir .bar2 { grid-column: 1 / -1; height: 4px; background: var(--track); } .ir .bar2 i { display: block; height: 100%; background: var(--blue); }
   .src-box.pm .ir .n { color: var(--ink); } .src-box.pm .bar2 i { background: var(--red); }
   .ir .v { grid-column: 1 / -1; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; }
   .note { padding: 18px 16px; color: var(--muted); font-family: var(--mono); font-size: 13px; }
 
   /* Modal */
-  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.78); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 150; overflow-y: auto; }
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.78); backdrop-filter: blur(3px); display: flex; align-items: flex-start; justify-content: center; padding: 16px; z-index: 150; overflow-y: auto; }
   .scrim[hidden] { display: none; }
   .modal { background: var(--bg); border: 1px solid var(--ink); border-top: 3px solid var(--red); width: 100%; max-width: 520px; padding: 22px; margin: auto; box-shadow: 0 0 0 1px var(--blue), 0 30px 80px rgba(0,0,0,.7); animation: rise .25s both; }
-  .modal.wide { max-width: 640px; }
-  .modal h2 { font-family: var(--display); font-weight: 800; font-size: 32px; letter-spacing: .03em; text-transform: uppercase; margin: 0 0 6px; line-height: 1.05; }
+  .modal.wide { max-width: 760px; }
+  .modal h2 { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 6px; line-height: 1.05; }
+  .modal h4 { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; font-weight: 600; }
   .modal p { margin: 0 0 12px; color: var(--muted); }
+  .dm { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; color: var(--muted); }
+  .bigp { display: flex; align-items: baseline; gap: 12px; margin: 6px 0 2px; font-family: var(--mono); }
+  .bigp b { font-size: 44px; font-weight: 600; color: var(--blue-t); line-height: 1; font-variant-numeric: tabular-nums; }
+  .bigp span { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+  .bigp .dl { font-weight: 600; font-size: 14px; } .dl.up { color: var(--blue-t); } .dl.dn { color: var(--red-t); }
+  .chartbox { position: relative; background: var(--surface); border: 1px solid var(--rule); height: 220px; }
+  .chartbox svg { width: 100%; height: 100%; display: block; }
+  .cload { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-family: var(--mono); font-size: 13px; margin: 0; }
+  .ctip { position: absolute; top: 8px; left: 8px; font-family: var(--mono); font-size: 12px; background: rgba(5,7,11,.9); border: 1px solid var(--rule); padding: 3px 8px; pointer-events: none; opacity: 0; transition: opacity .1s; }
+  .chartbox:hover .ctip { opacity: 1; }
+  .dstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 10px 0 4px; }
+  .dstats div { background: var(--surface); border: 1px solid var(--rule); padding: 8px 10px; }
+  .dstats b { display: block; font-family: var(--mono); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .dstats span { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
   .seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
   .seg2 button { border: 1px solid var(--rule); background: var(--surface); padding: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
   .seg2 button[aria-pressed="true"].y { background: var(--blue); color: #fff; border-color: var(--blue); }
@@ -186,6 +254,7 @@
   .est b { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .acts { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
   .msg { min-height: 22px; font-weight: 600; margin: 6px 0 0; color: var(--ink); }
+  .trades .fr { cursor: default; } .trades .fr:hover { background: none; }
   .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: 14px; margin: 12px 0; }
   .check input { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--red); }
   .text { width: 100%; background: var(--surface); border: 1px solid var(--rule); padding: 10px; font-weight: 600; }
@@ -199,38 +268,22 @@
 
   @keyframes scroll { to { transform: translateX(-50%); } }
   @keyframes pulse { 50% { opacity: .25; transform: scale(.7); } }
+  @keyframes hotpulse { 50% { box-shadow: 0 0 12px rgba(229,18,45,.9); } }
   @keyframes sweep { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  @keyframes fill { from { width: 0 !important; } }
+  @keyframes slidein { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  @keyframes slideout { to { opacity: 0; transform: translateX(24px); } }
+  @keyframes flash { 0% { background: rgba(90,155,255,.3); } 100% { background: transparent; } }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(90,155,255,.7); border-color: var(--ink); } 100% { box-shadow: 0 0 0 14px rgba(90,155,255,0); } }
+  @keyframes floatup { 0% { opacity: 0; transform: translateY(10px) scale(.8); } 15% { opacity: 1; transform: translateY(0) scale(1.15); } 100% { opacity: 0; transform: translateY(-64px) scale(1); } }
   @keyframes glitch { 0% { transform: translate(0); } 25% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 75% { transform: translate(-1px, 0); } 100% { transform: translate(0); } }
-  @media (max-width: 560px) { .logo { font-size: 28px; } .intel { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } }
+  @keyframes dot { 50% { r: 9; opacity: .2; } }
+  @media (max-width: 1100px) { .lay { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .hero .wrap { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .bar { grid-template-columns: 1fr; gap: 8px; } .acct { justify-content: flex-start; } .logo { font-size: 28px; } .grid { grid-template-columns: 1fr; } .intel { grid-template-columns: 1fr; } .hstats div { min-width: 0; flex: 1; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .ticker { overflow-x: auto; } .track { padding-left: 150px; }
+    .ticker { overflow-x: auto; } .fl { display: none; }
   }
-
-  /* ===== live bet effects (added to the original look) ===== */
-  .odds{position:relative}.fx{position:absolute;inset:0;pointer-events:none}
-  .dl{position:absolute;right:0;top:-8px;font:700 11px var(--mono);opacity:0}.dl.up{color:var(--yes);animation:dlp 4s both}.dl.dn{color:var(--no);animation:dlp 4s both}
-  .pf{position:absolute;left:50%;top:42%;font:800 32px var(--display);letter-spacing:.04em;white-space:nowrap;animation:flo 2.2s ease-out forwards;text-shadow:0 0 18px currentColor,0 2px 10px #000}.pf.y{color:var(--yes)}.pf.n{color:var(--no)}
-  .card.fl-yes{border-color:var(--yes);box-shadow:0 0 0 1px var(--yes),0 0 30px rgba(90,155,255,.55)}.card.fl-no{border-color:var(--no);box-shadow:0 0 0 1px var(--no),0 0 30px rgba(255,84,104,.55)}
-  .card.fl-yes::after,.card.fl-no::after{content:"";position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.2),transparent);animation:scan .9s ease-out both}
-  .pill{transition:box-shadow .4s,border-color .4s}.pill.up{border-color:var(--yes);box-shadow:0 0 16px rgba(90,155,255,.6)}.pill.dn{border-color:var(--no);box-shadow:0 0 16px rgba(255,84,104,.6)}
-  #toasts{position:fixed;left:16px;bottom:16px;z-index:120;display:grid;gap:8px;width:min(350px,calc(100vw - 32px))}
-  .toast{display:flex;gap:12px;align-items:center;background:var(--raise);border:1px solid var(--rule);border-left:4px solid var(--yes);padding:9px 14px 12px;cursor:pointer;font-size:13px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);animation:tin .35s ease-out both}
-  .toast.n{border-left-color:var(--no)}.toast>b{font:800 28px var(--display)}.toast.y>b{color:var(--yes)}.toast.n>b{color:var(--no)}
-  .toast strong{font-family:var(--mono)}.toast span{display:block;color:var(--muted);font:500 11px var(--mono)}.toast.out{animation:tout .3s forwards}
-  .cf{position:fixed;inset:0;pointer-events:none;z-index:200}
-  @keyframes scan{from{transform:translateY(-50px)}to{transform:translateY(240px);opacity:0}}
-  @keyframes dlp{0%{opacity:0;transform:translateY(4px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
-  @keyframes flo{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-80px)}}
-  @keyframes tin{from{opacity:0;transform:translateX(-30px)}}@keyframes tout{to{opacity:0;transform:translateX(-30px)}}
-
-  /* ===== market icon tile (Google Material Symbols) ===== */
-  .hd{display:flex;gap:12px;align-items:flex-start}.hd .q,.hd h2{flex:1;margin:0}
-  .ico{--ac:var(--blue-t);flex:none;width:46px;height:46px;display:grid;place-items:center;color:var(--ac);border:1px solid var(--ac);background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 70%),var(--raise);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);box-shadow:inset 0 0 14px rgba(255,255,255,.05);transition:transform .2s,box-shadow .2s}
-  .ico.r{--ac:var(--red-t)}.card:hover .ico{transform:scale(1.08);box-shadow:inset 0 0 18px var(--ac)}
-  .ico .material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:500;font-size:28px;line-height:1;width:1em;height:1em;overflow:hidden;white-space:nowrap;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";text-transform:none;letter-spacing:normal;filter:drop-shadow(0 0 6px var(--ac))}
 </style>
 </head>
 <body>
@@ -239,6 +292,7 @@
   <div class="wrap">
     <div class="bar">
       <h1 class="logo"><span class="nm">America's Bet</span> <span class="free">FREE PLAY</span></h1>
+      <div class="sbox"><input class="search" id="search" type="search" placeholder="Search markets" aria-label="Search markets" autocomplete="off"></div>
       <div class="acct">
         <span class="pill" id="credits" title="Virtual credits. No cash value.">… <small>credits</small></span>
         <span class="pill" id="tokens" title="Tokens refill 10 per hour, up to 50 a day. Some games are free." hidden>… <small>tokens</small></span>
@@ -257,14 +311,27 @@
 <div class="ticker" id="ticker" aria-label="Live numbers from Kalshi and Polymarket" hidden><span class="lbl"><i class="live"></i>LIVE INTEL</span><div class="track" id="track"></div></div>
 
 <section class="hero"><div class="wrap">
-  <p class="kick"><i class="live" style="background:var(--red-t)"></i> Free-play prediction market</p>
-  <h2>America's <em>Prediction</em> <u>Market</u></h2>
-  <p class="lead">Bet on anything. Sports, games, events, chances, luck. Whatever it is, we are ready!</p>
-  <p class="fine">AMERICA'S BET is a prediction market. You must be 18+ to bet. Read our <button type="button" class="lnk" id="legalBtn">governing legal documents</button> before use.</p>
-  <span class="tk">Some games are free, others cost tokens &middot; 10 tokens per hour &middot; up to 50 tokens a day</span>
+  <div>
+    <p class="kick"><i class="live"></i> Free-play prediction market</p>
+    <h2>America's <em>Prediction</em> <u>Market</u></h2>
+    <p class="lead">Bet on anything. Sports, games, events, chances, luck. Whatever it is, we are ready!</p>
+    <p class="fine">AMERICA'S BET is a prediction market. You must be 18+ to bet. Read our <button type="button" class="lnk" id="legalBtn">governing legal documents</button> before use.</p>
+    <span class="tk">Some games are free, others cost tokens &middot; 10 tokens per hour &middot; up to 50 tokens a day</span>
+  </div>
+  <div class="hstats" aria-label="Site stats">
+    <div><b id="sM">0</b><span>Open markets</span></div>
+    <div><b id="sV">0</b><span>Credits in play</span></div>
+    <div><b id="sB">0</b><span>Bets placed</span></div>
+  </div>
 </div></section>
 
-<main class="wrap" id="main" aria-live="polite"></main>
+<div class="wrap lay" id="lay">
+  <main id="main" aria-live="polite"></main>
+  <aside class="side" id="aside" hidden aria-label="Live bets">
+    <h3>Live bets <small><i class="live"></i>LIVE</small></h3>
+    <div id="feed"></div>
+  </aside>
+</div>
 
 <footer>
   <div class="wrap">
@@ -275,24 +342,32 @@
     <p>If you or someone you know has a gambling problem, call 1-800-GAMBLER (1-800-426-2537) or visit <a href="https://www.ncpgambling.org" target="_blank" rel="noopener">ncpgambling.org</a>.</p>
     <p>Intel numbers come from public Kalshi and Polymarket data. They are shown for reference only, may be delayed or unavailable, and are not affiliated with or endorsed by either company. Nothing here can be traded for money.</p>
     <p><strong>The colors used on this site do not relate to any political party. They are used only for design, style, and to tell outcomes apart.</strong></p>
-    <p>Your device is recognized by an anonymous cookie so your credits and one-bet-per-market limit stay with this device. Clearing cookies starts you fresh.</p>
+    <p>Your device is recognized by an anonymous cookie so your credits, tokens and one-bet-per-market limit stay with this device. Clearing cookies starts you fresh. Your leaderboard name, if you set one, is shown next to your bets in the live feed.</p>
   </div>
 </footer>
 
-<div id="toasts" aria-live="polite"></div>
 <div class="scrim" id="scrim" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>
 (() => {
   // ====== SETTINGS ======
   const SUPABASE_URL = "https://wdyujdthrlpgnjridmrt.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_j_cCI6GSHK9w5bAbj0tx3g_okePNARC";
-  const MIN_BET = 10, MAX_BET = 500, REFRESH_SECONDS = 30, COOKIE_DAYS = 400;
+  const MIN_BET = 10, MAX_BET = 500, REFRESH_SECONDS = 30, ACTIVITY_SECONDS = 5, PAGE = 36, COOKIE_DAYS = 400;
   const ON = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+  const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const $ = id => document.getElementById(id);
   const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = n => Number(n || 0).toLocaleString("en-US");
+  const clip = (t, n) => { t = String(t || ""); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
+  function ago(t) {
+    const s = Math.max(0, (Date.now() - new Date(t).getTime()) / 1000);
+    if (s < 10) return "just now"; if (s < 60) return Math.floor(s) + "s ago";
+    if (s < 3600) return Math.floor(s / 60) + "m ago"; if (s < 86400) return Math.floor(s / 3600) + "h ago";
+    return Math.floor(s / 86400) + "d ago";
+  }
 
   // ====== Device + cookies ======
   function getCookie(name) { const m = document.cookie.split("; ").find(c => c.startsWith(name + "=")); return m ? decodeURIComponent(m.slice(name.length + 1)) : null; }
@@ -332,16 +407,17 @@
 
   // ====== State ======
   let markets = [], board = [], myBets = [], player = null;
-  let tab = "markets", cat = "All", query = "", failed = false, introDone = false;
+  let tab = "markets", cat = "All", query = "", sort = "trending", shown = PAGE, failed = false, introDone = false;
   let intel = { poly: null, kalshi: null, at: null };
-  let loaded = false, own = {}, pend = [], lastC = null;
+  let feed = [], lastId = 0, actOK = true, actReady = false, newIds = new Set();
 
-  const tokenCost = m => Number(m.token_cost || 0);
-  const costText = m => tokenCost(m) > 0 ? tokenCost(m) + " tokens to play" : "Free to play";
   const yesPrice = m => (m.yes_staked + m.seed) / (m.yes_staked + m.no_staked + 2 * m.seed);
   const isOpen = m => m.status === "open" && new Date(m.closes_at) > new Date();
+  const tokenCost = m => Number(m.token_cost || 0);
+  const costText = m => tokenCost(m) > 0 ? tokenCost(m) + " tokens to play" : "Free to play";
+  const vol = m => m.yes_staked + m.no_staked;
   function closesText(m) {
-    if (m.status === "resolved") return "Resolved: " + m.outcome.toUpperCase();
+    if (m.status === "resolved") return "Resolved: " + String(m.outcome).toUpperCase();
     if (m.status === "void") return "Voided, bets refunded";
     const ms = new Date(m.closes_at) - new Date();
     if (ms <= 0) return "Closed, awaiting result";
@@ -351,6 +427,7 @@
     return "Closes in " + Math.round(h / 24) + " days";
   }
 
+  async function loadMarkets() { markets = await api("ab_markets?select=*&order=closes_at.asc"); updateStats(); }
   async function refresh() {
     if (!ON) { render(); return; }
     try {
@@ -359,143 +436,107 @@
         api("ab_leaderboard?select=nickname,credits&order=credits.desc"),
         rpc("ab_player", { p_device: deviceId() })
       ]);
-      pend = applyMarkets(m); board = lb; player = pl; failed = false;
+      markets = m; board = lb; player = pl; failed = false; updateStats();
       if (tab === "mybets") myBets = await rpc("ab_my_bets", { p_device: deviceId() });
     } catch (e) { console.warn("[America's Bet]", e.message); failed = true; }
-    renderAccount(); render(); if (!failed) loaded = true; updateOpen(); fx(pend); pend = [];
+    renderAccount(); render();
   }
 
-  // ====== Live bets: spot new money between refreshes ======
-  const cardEl = k => document.querySelector('.card[data-slug="' + CSS.escape(k) + '"]');
-  const sig = () => markets.map(m => m.slug + m.status).join();
-  function tween(el, a, b) {
-    if (!el) return; if (a === b) { el.textContent = fmt(b); return; }
-    const t0 = performance.now();
-    (function f(t) { const k = Math.min(1, (t - t0) / 700); el.textContent = fmt(Math.round(a + (b - a) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(f); })(t0);
-  }
-  function applyMarkets(n) {
-    const old = new Map(markets.map(m => [m.slug, m])), ev = []; markets = n;
-    if (!loaded) return ev;
-    n.forEach(m => {
-      const o = old.get(m.slug); if (!o) return;
-      let dy = m.yes_staked - o.yes_staked, dn = m.no_staked - o.no_staked, db = m.bettors - o.bettors; const w = own[m.slug];
-      if (w) { if (w.side === "yes") dy -= w.amount; else dn -= w.amount; db--; delete own[m.slug]; }
-      if (dy > 0) ev.push({ slug: m.slug, side: "yes", amt: dy, n: dn > 0 ? 0 : db, q: m.question });
-      if (dn > 0) ev.push({ slug: m.slug, side: "no", amt: dn, n: dy > 0 ? 0 : db, q: m.question });
-    });
-    return ev;
-  }
-  async function pollMarkets() {
-    if (!ON || document.hidden || !loaded) return;
-    let n; try { n = await api("ab_markets?select=*&order=closes_at.asc"); } catch (e) { return; }
-    const k = sig(), ev = applyMarkets(n);
-    if (tab === "markets") { if (sig() !== k) render(); else markets.forEach(patchCard); }
-    updateOpen(); fx(ev);
-  }
-  function patchCard(m) {
-    const el = cardEl(m.slug); if (!el) return;
-    const y = Math.round(yesPrice(m) * 100), old = Number(el.dataset.p), vol = m.yes_staked + m.no_staked, pb = el.querySelector(".pool b");
-    el.querySelector(".py").textContent = y; el.querySelector(".pn").textContent = 100 - y;
-    el.querySelector(".split .y").style.width = y + "%"; el.querySelector(".split .n").style.width = (100 - y) + "%";
-    el.querySelectorAll(".sides button").forEach(b => { b.disabled = !isOpen(m); });
-    tween(pb, Number(pb.dataset.v), vol); pb.dataset.v = vol;
-    el.querySelector(".bt").textContent = fmt(m.bettors) + (m.bettors === 1 ? " bettor" : " bettors");
-    el.querySelector(".cl").textContent = closesText(m);
-    if (y !== old) { const d = el.querySelector(".dl"); d.className = "dl"; void d.offsetWidth; d.textContent = (y > old ? "▲" : "▼") + Math.abs(y - old); d.className = "dl " + (y > old ? "up" : "dn"); }
-    el.dataset.p = y;
-  }
-  function toast(e) {
-    const box = $("toasts"); while (box.children.length >= 4) box.firstChild.remove();
-    const d = document.createElement("div"); d.className = "toast " + (e.side === "yes" ? "y" : "n");
-    d.innerHTML = "<b>+" + fmt(e.amt) + "</b><div>" + (e.who || "Someone") + " bet <strong>" + e.side.toUpperCase() + "</strong>" + (e.n > 1 ? " · " + e.n + " bets" : "") + "<span>" + esc(clip(e.q, 56)) + "</span></div>";
-    d.addEventListener("click", () => { if ($("scrim").hidden) openBet(e.slug, e.side); });
-    box.appendChild(d); setTimeout(() => { d.classList.add("out"); setTimeout(() => d.remove(), 300); }, 6000);
-  }
-  function pop(e) {
-    const c = cardEl(e.slug); if (!c) return;
-    const s = document.createElement("span"); s.className = "pf " + (e.side === "yes" ? "y" : "n"); s.textContent = "+" + fmt(e.amt) + " " + e.side.toUpperCase();
-    c.querySelector(".fx").appendChild(s); setTimeout(() => s.remove(), 2300);
-    const k = "fl-" + e.side; c.classList.add(k); setTimeout(() => c.classList.remove(k), 900);
-  }
-  const fx = ev => ev.forEach((e, i) => setTimeout(() => { toast(e); pop(e); }, i * 400));
-  function confetti(x, y) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const c = document.createElement("canvas"); c.className = "cf"; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
-    const g = c.getContext("2d"), cols = ["#1f6bff", "#5a9bff", "#e5122d", "#ff5468", "#fff"];
-    const P = Array.from({ length: 90 }, () => ({ x, y, vx: (Math.random() - .5) * 12, vy: -Math.random() * 13 - 3, s: 4 + Math.random() * 5, c: cols[Math.random() * 5 | 0], r: Math.random() * 6, l: 1 })); let f = 0;
-    (function a() {
-      g.clearRect(0, 0, c.width, c.height);
-      P.forEach(p => { p.vy += .45; p.x += p.vx; p.y += p.vy; p.r += .2; p.l -= .011; g.globalAlpha = Math.max(p.l, 0); g.fillStyle = p.c; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); g.restore(); });
-      if (++f < 95) requestAnimationFrame(a); else c.remove();
-    })();
-  }
-  function updateOpen() {
-    if (!bet || $("scrim").hidden || !$("est")) return;
-    const m = markets.find(x => x.slug === bet.mk.slug); if (m) { bet.mk = m; est(); }
-  }
-
-  // ====== Header ======
+  // ====== Header + stats ======
   function renderAccount() {
-    const nc = player && player.status === "ok" ? Number(player.credits) : null;
-    if (nc != null && lastC != null && nc !== lastC) { const p = $("credits"); p.classList.add(nc > lastC ? "up" : "dn"); setTimeout(() => p.classList.remove("up", "dn"), 900); }
-    if (nc != null) lastC = nc;
     $("credits").innerHTML = (player && player.status === "ok" ? fmt(player.credits) : "…") + " <small>credits</small>";
     const tk = $("tokens"), hasTk = player && player.status === "ok" && player.tokens != null;
     tk.hidden = !hasTk; if (hasTk) tk.innerHTML = fmt(player.tokens) + " <small>tokens</small>";
     $("bonus").hidden = !(player && player.bonus_ready);
     $("nameBtn").textContent = player && player.nickname ? player.nickname : "Set name";
   }
+  function countTo(el, target) {
+    const from = Number(el.dataset.v || 0); el.dataset.v = target;
+    if (REDUCED || from === target) { el.textContent = fmt(target); return; }
+    const t0 = performance.now(), dur = 800;
+    (function step(t) { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (target - from) * e)); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+  function updateStats() {
+    countTo($("sM"), markets.filter(isOpen).length);
+    countTo($("sV"), markets.reduce((a, m) => a + vol(m), 0));
+    countTo($("sB"), markets.reduce((a, m) => a + (m.bettors || 0), 0));
+  }
 
   // ====== Views ======
+  function filtered() {
+    const q = query.trim().toLowerCase();
+    let list = markets.filter(m => (cat === "All" || m.category === cat) && (!q || (m.question + " " + (m.description || "")).toLowerCase().includes(q)));
+    if (sort === "free") list = list.filter(m => tokenCost(m) === 0);
+    if (sort === "tokens") list = list.filter(m => tokenCost(m) > 0);
+    const byClose = (a, b) => new Date(a.closes_at) - new Date(b.closes_at);
+    const cmp = sort === "closing" ? byClose
+      : sort === "new" ? (a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0) || byClose(a, b)
+      : (a, b) => vol(b) - vol(a) || (b.bettors || 0) - (a.bettors || 0) || byClose(a, b);
+    return list.slice().sort((a, b) => (isOpen(b) - isOpen(a)) || cmp(a, b));
+  }
+
   function render() {
     document.querySelectorAll(".nt").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+    $("aside").hidden = !(tab === "markets" && actOK && ON);
+    $("lay").classList.toggle("nofeed", !(tab === "markets" && actOK && ON));
     const main = $("main");
     if (!ON) { main.innerHTML = '<p class="empty">America\'s Bet is offline right now. Check back soon.</p>'; return; }
     if (failed && !markets.length) { main.innerHTML = '<p class="empty">Could not load markets. Check your connection and refresh.</p>'; return; }
-    if (tab === "markets") main.innerHTML = marketsView();
+    if (tab === "markets") {
+      const list = filtered(), page = list.slice(0, shown);
+      const sig = [cat, sort, query, shown, list.length].join("~") + "~" + page.map(m => m.slug).join("|");
+      const g = $("grid");
+      if (g && g.dataset.sig === sig) { patchCards(page); return; }
+      main.innerHTML = marketsView(list, page, sig);
+    }
     else if (tab === "intel") main.innerHTML = intelView();
     else if (tab === "mybets") main.innerHTML = myBetsView();
     else main.innerHTML = leadersView();
   }
 
-  function marketsView() {
+  function marketsView(list, page, sig) {
     const cats = ["All", ...Array.from(new Set(markets.map(m => m.category)))];
-    const q = query.trim().toLowerCase();
-    let list = markets.filter(m => (cat === "All" || m.category === cat) && (!q || (m.question + " " + (m.description || "")).toLowerCase().includes(q)));
-    list = list.slice().sort((a, b) => (isOpen(b) - isOpen(a)) || (new Date(a.closes_at) - new Date(b.closes_at)));
-    let h = '<div class="tools"><div class="chips">' + cats.map(c => '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + "</button>").join("") +
-            '</div><input class="search" id="search" type="search" placeholder="Search markets" aria-label="Search markets" value="' + esc(query) + '"></div>';
+    const sorts = [["trending", "Trending"], ["closing", "Closing soon"], ["new", "New"], ["free", "Free"], ["tokens", "Tokens"]];
+    let h = '<div class="tools"><div class="chips" role="group" aria-label="Category">' + cats.map(c => '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + "</button>").join("") +
+            '</div><div class="sorts" role="group" aria-label="Sort">' + sorts.map(s => '<button type="button" data-sort="' + s[0] + '" aria-pressed="' + (s[0] === sort) + '">' + s[1] + "</button>").join("") + "</div></div>";
     if (!list.length) return h + '<p class="empty">No markets match.</p>';
-    h += '<div class="grid' + (introDone ? "" : " intro") + '">' + list.map(card).join("") + "</div>"; introDone = true;
+    const hot = new Set(markets.filter(m => isOpen(m) && vol(m) > 0).sort((a, b) => vol(b) - vol(a)).slice(0, 3).map(m => m.slug));
+    h += '<div class="grid' + (introDone ? "" : " intro") + '" id="grid" data-sig="' + esc(sig) + '">' + page.map(m => card(m, hot.has(m.slug))).join("") + "</div>";
+    if (list.length > page.length) h += '<button type="button" class="btn ghost more" id="more">Show more (' + (list.length - page.length) + ")</button>";
+    introDone = true;
     return h;
   }
 
-  const ICONS = [
-    [/\bnba\b|\bnfl\b|\bmlb\b|\bnhl\b|soccer|football|basketball|baseball|hockey|tennis|golf|ufc|\bf1\b|olympic|championship|playoff|super bowl|world cup|sport/, "sports_score"],
-    [/elect|president|senate|congress|governor|vote|poll|trump|biden|party|politic/, "how_to_vote"],
-    [/weather|rain|snow|temperature|hurricane|storm|tornado/, "thunderstorm"],
-    [/bitcoin|\bbtc\b|crypto|\beth\b|stock|price|inflation|\bfed\b|dow|nasdaq|s&p|economy|gas/, "trending_up"],
-    [/roblox|minecraft|fortnite|video game|gaming|esports/, "sports_esports"],
-    [/\bai\b|gpt|openai|tech|apple|google|iphone|launch|release|robot/, "memory"],
-    [/movie|film|oscar|album|song|grammy|netflix|youtube|music|celebrity|tv show/, "movie"],
-    [/space|nasa|spacex|moon|mars|rocket/, "rocket_launch"],
-    [/coin|flip|dice|luck|lottery|random|chance|roll/, "casino"]
-  ];
-  function icon(m) {
-    const t = (m.category + " " + m.question).toLowerCase(); let name = "bolt", h = 0;
-    for (const r of ICONS) if (r[0].test(t)) { name = r[1]; break; }
-    for (const ch of m.slug) h = (h * 31 + ch.charCodeAt(0)) % 997;
-    return '<span class="ico' + (h % 2 ? " r" : "") + '" aria-hidden="true"><span class="material-symbols-outlined">' + name + "</span></span>";
+  function parts(m) {
+    const y = Math.round(yesPrice(m) * 100);
+    return { y, n: 100 - y, vol: fmt(vol(m)) + " vol", bt: fmt(m.bettors) + (m.bettors === 1 ? " bettor" : " bettors"), st: closesText(m), open: isOpen(m) };
   }
-  function card(m) {
-    const y = Math.round(yesPrice(m) * 100), open = isOpen(m), vol = m.yes_staked + m.no_staked, s = esc(m.slug);
-    return '<article class="card" data-slug="' + s + '" data-p="' + y + '"><i class="br tl"></i><i class="br brr"></i><div class="fx"></div><div class="top"><span class="grp"><span class="tag">' + esc(m.category) + '</span><span class="cost ' + (tokenCost(m) > 0 ? "paid" : "free") + '">' + esc(costText(m)) + '</span></span><span class="state cl">' + esc(closesText(m)) + "</span></div>" +
-      '<div class="hd">' + icon(m) + '<h2 class="q">' + esc(m.question) + "</h2></div>" + (m.description ? '<p class="desc">' + esc(m.description) + "</p>" : "") +
-      '<div class="odds"><span class="dl"></span><div class="pcts"><span class="y">Yes <span class="py">' + y + '</span>%</span><span class="n">No <span class="pn">' + (100 - y) + '</span>%</span></div>' +
-      '<div class="split" role="img" aria-label="Yes ' + y + ' percent, No ' + (100 - y) + ' percent"><i class="y" style="width:' + y + '%"></i><i class="n" style="width:' + (100 - y) + '%"></i></div></div>' +
-      '<div class="sides"><button type="button" class="by" data-bet="' + s + '" data-side="yes"' + (open ? "" : " disabled") + ">Bet Yes</button>" +
-      '<button type="button" class="bn" data-bet="' + s + '" data-side="no"' + (open ? "" : " disabled") + ">Bet No</button></div>" +
-      '<div class="meta"><span class="pool"><b data-v="' + vol + '">' + fmt(vol) + '</b> credits in the pool</span><span class="bt">' + fmt(m.bettors) + (m.bettors === 1 ? " bettor" : " bettors") + "</span></div></article>";
+  function card(m, hot) {
+    const p = parts(m), s = esc(m.slug);
+    return '<article class="card" data-slug="' + s + '"><i class="br tl"></i><i class="br brr"></i>' +
+      '<div class="top"><span class="grp"><span class="tag">' + esc(m.category) + '</span><span class="cost ' + (tokenCost(m) > 0 ? "paid" : "free") + '">' + esc(costText(m)) + "</span>" + (hot ? '<span class="hot">HOT</span>' : "") + '</span><span class="state">' + esc(p.st) + "</span></div>" +
+      '<div class="hd"><h2 class="q"><button type="button" class="qb" data-open="' + s + '">' + esc(m.question) + '</button></h2>' +
+      '<div class="gauge" style="--p:' + p.y + '" role="img" aria-label="' + p.y + ' percent chance of Yes"><span class="gi"><span class="gn">' + p.y + '%</span><small>chance</small></span></div></div>' +
+      '<div class="sides"><button type="button" class="by" data-bet="' + s + '" data-side="yes"' + (p.open ? "" : " disabled") + '>Yes <b class="yb">' + p.y + '%</b></button>' +
+      '<button type="button" class="bn" data-bet="' + s + '" data-side="no"' + (p.open ? "" : " disabled") + '>No <b class="nb">' + p.n + "%</b></button></div>" +
+      '<div class="split"><i class="y" style="width:' + p.y + '%"></i><i class="n" style="width:' + p.n + '%"></i></div>' +
+      '<div class="meta"><span class="vol">' + esc(p.vol) + '</span><span class="bt">' + esc(p.bt) + "</span></div></article>";
+  }
+  function patchCards(page) {
+    page.forEach(m => {
+      const el = document.querySelector('.card[data-slug="' + CSS.escape(m.slug) + '"]'); if (!el) return;
+      const p = parts(m), set = (sel, t) => { const n = el.querySelector(sel); if (n && n.textContent !== t) n.textContent = t; };
+      const g = el.querySelector(".gauge"); g.style.setProperty("--p", p.y); g.setAttribute("aria-label", p.y + " percent chance of Yes");
+      set(".gn", p.y + "%"); set(".yb", p.y + "%"); set(".nb", p.n + "%"); set(".vol", p.vol); set(".bt", p.bt); set(".state", p.st);
+      el.querySelector(".split .y").style.width = p.y + "%"; el.querySelector(".split .n").style.width = p.n + "%";
+      el.querySelectorAll(".sides button").forEach(b => { b.disabled = !p.open; });
+    });
+  }
+  function floatAdd(r) {
+    const el = document.querySelector('.card[data-slug="' + CSS.escape(r.slug) + '"]'); if (!el || REDUCED) return;
+    const f = document.createElement("span"); f.className = "fl " + r.side; f.textContent = "+" + fmt(r.amount); el.appendChild(f);
+    setTimeout(() => f.remove(), 1800);
+    el.classList.remove("ping"); void el.offsetWidth; el.classList.add("ping"); setTimeout(() => el.classList.remove("ping"), 1100);
   }
 
   function myBetsView() {
@@ -503,14 +544,13 @@
     return '<div class="list">' + myBets.map(b => {
       let res, cls = "";
       if (b.status === "open") res = "Pending";
-      else if (b.status === "void" || (b.payout != null && b.payout === b.amount && b.status === "void")) res = "Refunded +" + fmt(b.payout);
+      else if (b.status === "void") res = "Refunded +" + fmt(b.payout != null ? b.payout : b.amount);
       else if (b.side === b.outcome) { res = "Won +" + fmt(b.payout); cls = "won"; }
       else { res = "Lost -" + fmt(b.amount); cls = "lost"; }
       return '<div class="row"><div class="t">' + esc(b.question) + '</div><div class="r ' + cls + '">' + esc(res) + "</div>" +
-        '<div class="s">You bet ' + fmt(b.amount) + " on " + esc(b.side.toUpperCase()) + " at " + Math.round(b.price * 100) + "%</div><div class=\"s\"></div></div>";
+        '<div class="s">You bet ' + fmt(b.amount) + " on " + esc(b.side.toUpperCase()) + " at " + Math.round(b.price * 100) + '%</div><div class="s"></div></div>';
     }).join("") + "</div>";
   }
-
   function leadersView() {
     if (!board.length) return '<p class="empty">No names on the board yet. Tap "Set name" to join the leaderboard.</p>';
     return '<div class="list">' + board.map((p, i) => '<div class="row"><div class="t"><span class="rank">' + (i + 1) + "</span>" + esc(p.nickname) +
@@ -520,7 +560,6 @@
   // ====== Intel: public numbers from Kalshi and Polymarket ======
   const pc = v => Math.round(Number(v) * 100);
   const money = n => n >= 1e6 ? "$" + (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? "$" + Math.round(n / 1e3) + "K" : "$" + Math.round(n);
-  const clip = (t, n) => { t = String(t || ""); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
   async function getJSON(url) {
     const c = new AbortController(), id = setTimeout(() => c.abort(), 9000);
     try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); }
@@ -530,8 +569,7 @@
     const a = await getJSON("https://gamma-api.polymarket.com/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=14");
     return a.map(x => {
       let op = x.outcomePrices; try { if (typeof op === "string") op = JSON.parse(op); } catch (e) { op = null; }
-      const p = Array.isArray(op) ? Number(op[0]) : NaN;
-      return { t: x.question, p, v: Number(x.volume24hr || 0) };
+      return { t: x.question, p: Array.isArray(op) ? Number(op[0]) : NaN, v: Number(x.volume24hr || 0) };
     }).filter(x => x.t && x.p > 0 && x.p < 1).slice(0, 10);
   }
   async function loadKalshi() {
@@ -548,8 +586,7 @@
     const [po, ka] = await Promise.allSettled([loadPoly(), loadKalshi()]);
     intel.poly = po.status === "fulfilled" ? po.value : null;
     intel.kalshi = ka.status === "fulfilled" ? ka.value : null;
-    intel.at = new Date();
-    renderTicker();
+    intel.at = new Date(); renderTicker();
     if (tab === "intel") render();
   }
   function renderTicker() {
@@ -562,7 +599,7 @@
     const html = items.map(i => '<span class="tk-i"><span class="src">' + i.s + "</span><b>" + esc(clip(i.x.t, 70)) + '</b><span class="p">YES ' + pc(i.x.p) + "%</span></span>").join("");
     $("track").innerHTML = html + html; t.hidden = false;
   }
-  function intelBox(cls, name, url, rows) {
+  function intelBox(cls, name, rows) {
     let h = '<section class="src-box ' + cls + '"><h3>' + name + "<small>YES PRICE · 24H VOLUME</small></h3>";
     if (rows === null) h += '<p class="note">Feed unavailable right now. The source may be blocking browser requests or you may be offline.</p>';
     else if (!rows.length) h += '<p class="note">No markets returned.</p>';
@@ -572,7 +609,46 @@
   function intelView() {
     const when = intel.at ? "Updated " + intel.at.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Loading…";
     return '<div class="intel-h"><h2>Market intel</h2><p>What traders on other exchanges are pricing right now. Reference only, not affiliated. ' + esc(when) + ".</p></div>" +
-      '<div class="intel">' + intelBox("k", "Kalshi", "", intel.at ? intel.kalshi : []) + intelBox("pm", "Polymarket", "", intel.at ? intel.poly : []) + "</div>";
+      '<div class="intel">' + intelBox("k", "Kalshi", intel.at ? intel.kalshi : []) + intelBox("pm", "Polymarket", intel.at ? intel.poly : []) + "</div>";
+  }
+
+  // ====== Live activity: feed, toasts, floating +amounts ======
+  function feedRow(r, extra) {
+    return '<div class="fr ' + r.side + (r.mine ? " mine" : "") + (extra || "") + '" data-open="' + esc(r.slug) + '"><div class="w">' + esc(r.who) + "<i>" + r.side.toUpperCase() + '</i></div><div class="a">+' + fmt(r.amount) + '</div><div class="qq">' + esc(clip(r.question, 70)) + '</div><div class="ago">' + esc(ago(r.t)) + "</div></div>";
+  }
+  function renderFeed() {
+    $("feed").innerHTML = feed.length ? feed.slice(0, 24).map(r => feedRow(r, newIds.has(r.id) ? " new" : "")).join("") : '<p class="feed-empty">No bets yet. Be the first to move a market.</p>';
+    newIds = new Set();
+  }
+  function toast(r) {
+    const box = $("toasts"), el = document.createElement("div");
+    el.className = "toast " + (r.mine ? "me" : r.side);
+    el.innerHTML = '<b>+' + fmt(r.amount) + "</b><span><strong>" + esc(r.mine ? "You" : r.who) + "</strong> bet " + esc(r.side.toUpperCase()) + "</span><small>" + esc(clip(r.question, 64)) + "</small>";
+    box.appendChild(el); while (box.children.length > 4) box.firstChild.remove();
+    setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 320); }, 5200);
+  }
+  let polling = false;
+  async function pollActivity() {
+    if (!ON || !actOK || document.hidden || polling) return;
+    polling = true;
+    try { await pollOnce(); } finally { polling = false; }
+  }
+  async function pollOnce() {
+    let rows;
+    try { rows = await rpc("ab_activity", { p_device: deviceId(), p_after: lastId, p_slug: null, p_limit: 40 }); }
+    catch (e) { if (!actReady) { actOK = false; render(); } return; }
+    if (!Array.isArray(rows)) return;
+    if (!actReady) { feed = rows; lastId = rows.reduce((a, r) => Math.max(a, r.id), 0); actReady = true; if (tab === "markets") renderFeed(); return; }
+    if (!rows.length) { if (tab === "markets") renderFeed(); return; }
+    const fresh = rows.slice().sort((a, b) => a.id - b.id);
+    lastId = Math.max(lastId, fresh[fresh.length - 1].id);
+    newIds = new Set(fresh.map(r => r.id));
+    feed = fresh.slice().reverse().concat(feed).slice(0, 40);
+    if (tab === "markets") renderFeed();
+    try { await loadMarkets(); } catch (e) {}
+    if (tab === "markets") render();
+    fresh.filter(r => !r.mine).slice(-3).forEach(toast);
+    fresh.forEach(r => { if (tab === "markets") floatAdd(r); });
   }
 
   // ====== Modal ======
@@ -583,7 +659,7 @@
   function closeModal() { $("scrim").hidden = true; $("modal").innerHTML = ""; }
 
   function openGate() {
-    const m = openModal('<h2>Welcome to America\'s Bet</h2><p>Bet on anything. Sports, games, events, chances, luck. Pick Yes or No using virtual credits. No money, no prizes, no cash value.</p>' +
+    openModal('<h2>Welcome to America\'s Bet</h2><p>Bet on anything. Sports, games, events, chances, luck. Pick Yes or No using virtual credits. No money, no prizes, no cash value.</p>' +
       '<p><strong>Gambling problem? Call 1-800-GAMBLER (1-800-426-2537).</strong></p>' +
       '<label class="check"><input type="checkbox" id="gateAge"> <span>I am 18 or older, I have read the governing legal documents, and I understand America\'s Bet is free play with no cash value.</span></label>' +
       '<div class="acts"><button type="button" class="btn" id="gateGo" disabled>Enter</button></div>' +
@@ -592,7 +668,6 @@
     $("gateAge").addEventListener("change", e => { $("gateGo").disabled = !e.target.checked; });
     $("gateGo").addEventListener("click", () => { setAge(); closeModal(); });
   }
-
   function openLegal() {
     openModal('<h2>Governing legal documents</h2><p>Please read before using America\'s Bet.</p>' +
       '<div class="gate-legal" style="max-height:60vh">' +
@@ -601,32 +676,75 @@
       '<p><strong>Regulation.</strong> This international platform is not regulated by the CFTC and operates independently. Trading involves substantial risk of loss.</p>' +
       '<p>Trading on America\'s Bet involves risk and may not be appropriate for all. Members risk losing their cost to enter any transaction, including fees. You should carefully consider whether trading on America\'s Bet is appropriate for you in light of your investment experience and financial resources. Any trading decisions you make are solely your responsibility and at your own risk. Information is provided for convenience only on an "AS IS" basis. Past performance is not necessarily indicative of future results.</p>' +
       '<p><strong>Odds.</strong> Odds shown are the community\'s pool split and are not a forecast, official result, or advice.</p>' +
-      '<p><strong>Device and cookies.</strong> Your device is recognized by an anonymous cookie so your credits, tokens, and one-bet-per-market limit stay with this device.</p>' +
+      '<p><strong>Device, cookies and public activity.</strong> Your device is recognized by an anonymous cookie so your credits, tokens, and one-bet-per-market limit stay with this device. Your bets appear in the public live feed under your leaderboard name, or an anonymous "Player" tag if you have not set one.</p>' +
       '<p><strong>Help.</strong> If you or someone you know has a gambling problem, call 1-800-GAMBLER (1-800-426-2537) or visit ncpgambling.org.</p></div>' +
       '<div class="acts"><button type="button" class="btn" id="legalClose">Close</button></div>');
     $("legalClose").addEventListener("click", closeModal);
   }
 
+  // ----- Market detail + bet panel -----
   let bet = null;
   function openBet(slug, side) {
     if (!ageOK()) { openGate(); return; }
-    const mk = markets.find(x => x.slug === slug); if (!mk || !isOpen(mk)) return;
+    const mk = markets.find(x => x.slug === slug); if (!mk) return;
+    const open = isOpen(mk);
     const have = player && player.status === "ok" ? Number(player.credits) : 0;
-    const max = Math.min(MAX_BET, have);
-    bet = { mk, side, amount: Math.min(50, Math.max(MIN_BET, max)) };
-    const m = openModal('<div class="hd">' + icon(mk) + '<h2>' + esc(mk.question) + '</h2></div><p>One bet per market on this device. Stake ' + MIN_BET + " to " + MAX_BET + ' credits. Free play, no cash value.' + (tokenCost(mk) > 0 ? ' This game costs <strong>' + tokenCost(mk) + ' tokens</strong>.' : ' This game is free.') + '</p>' +
-      '<div class="seg2" role="group" aria-label="Your pick"><button type="button" class="y" data-s="yes" aria-pressed="' + (side === "yes") + '">Yes</button><button type="button" class="n" data-s="no" aria-pressed="' + (side === "no") + '">No</button></div>' +
-      '<div class="amt"><input type="range" id="rng" min="' + MIN_BET + '" max="' + Math.max(max, MIN_BET) + '" value="' + bet.amount + '" aria-label="Stake"><input type="number" id="num" min="' + MIN_BET + '" max="' + Math.max(max, MIN_BET) + '" value="' + bet.amount + '" aria-label="Stake in credits"></div>' +
+    const max = Math.min(MAX_BET, have), hi = Math.max(max, MIN_BET);
+    bet = { mk, side: side || "yes", amount: Math.min(50, Math.max(MIN_BET, max)) };
+    const y = Math.round(yesPrice(mk) * 100);
+    const m = openModal('<h2>' + esc(mk.question) + '</h2>' +
+      '<div class="dm"><span class="tag">' + esc(mk.category) + '</span><span class="cost ' + (tokenCost(mk) > 0 ? "paid" : "free") + '">' + esc(costText(mk)) + '</span><span>' + esc(closesText(mk)) + '</span></div>' +
+      '<div class="bigp"><b id="dp">' + y + '%</b><span>chance of Yes</span><span class="dl" id="dd"></span></div>' +
+      '<div class="chartbox" id="chart"><p class="cload">Loading chart…</p></div>' +
+      '<div class="dstats"><div><b>' + fmt(vol(mk)) + '</b><span>Credits in pool</span></div><div><b>' + fmt(mk.bettors) + '</b><span>Bettors</span></div><div><b>' + fmt(mk.yes_staked) + '</b><span>On Yes</span></div><div><b>' + fmt(mk.no_staked) + '</b><span>On No</span></div></div>' +
+      (mk.description ? '<p style="margin-top:10px">' + esc(mk.description) + '</p>' : '') +
+      '<h4>Place your free bet</h4><p>One bet per market on this device. Stake ' + MIN_BET + " to " + MAX_BET + ' credits. Free play, no cash value.' + (tokenCost(mk) > 0 ? ' This game costs <strong>' + tokenCost(mk) + ' tokens</strong>.' : ' This game is free.') + '</p>' +
+      '<div class="seg2" role="group" aria-label="Your pick"><button type="button" class="y" data-s="yes" aria-pressed="' + (bet.side === "yes") + '">Yes ' + y + '%</button><button type="button" class="n" data-s="no" aria-pressed="' + (bet.side === "no") + '">No ' + (100 - y) + '%</button></div>' +
+      '<div class="amt"><input type="range" id="rng" min="' + MIN_BET + '" max="' + hi + '" value="' + bet.amount + '" aria-label="Stake"><input type="number" id="num" min="' + MIN_BET + '" max="' + hi + '" value="' + bet.amount + '" aria-label="Stake in credits"></div>' +
       '<div class="est" id="est"></div><p class="msg" id="bmsg" role="status"></p>' +
-      '<div class="acts"><button type="button" class="btn ghost" id="bCancel">Cancel</button><button type="button" class="btn" id="bGo">Place free bet</button></div>');
+      '<div class="acts"><button type="button" class="btn ghost" id="bCancel">Close</button><button type="button" class="btn" id="bGo">Place free bet</button></div>' +
+      '<h4>Recent bets on this market</h4><div class="trades" id="trades"><p class="feed-empty">Loading…</p></div>', true);
     m.querySelectorAll(".seg2 button").forEach(b => b.addEventListener("click", () => { bet.side = b.dataset.s; m.querySelectorAll(".seg2 button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); est(); }));
-    const set = v => { v = Math.max(MIN_BET, Math.min(Math.max(max, MIN_BET), Math.round(Number(v) || MIN_BET))); bet.amount = v; $("rng").value = v; $("num").value = v; est(); };
+    const set = v => { v = Math.max(MIN_BET, Math.min(hi, Math.round(Number(v) || MIN_BET))); bet.amount = v; $("rng").value = v; $("num").value = v; est(); };
     $("rng").addEventListener("input", e => set(e.target.value));
     $("num").addEventListener("change", e => set(e.target.value));
     $("bCancel").addEventListener("click", closeModal);
     $("bGo").addEventListener("click", placeBet);
-    if (have < MIN_BET) { $("bGo").disabled = true; $("bmsg").textContent = "Not enough credits. Claim your daily bonus or wait for a market to resolve."; }
+    if (!open) { $("bGo").disabled = true; $("bmsg").textContent = "This market is closed."; }
+    else if (have < MIN_BET) { $("bGo").disabled = true; $("bmsg").textContent = "Not enough credits. Claim your daily bonus or wait for a market to resolve."; }
     est();
+    rpc("ab_history", { p_slug: slug }).then(pts => drawChart(pts, mk)).catch(() => { const c = $("chart"); if (c) c.innerHTML = '<p class="cload">Chart unavailable.</p>'; });
+    rpc("ab_activity", { p_device: deviceId(), p_after: 0, p_slug: slug, p_limit: 8 }).then(rows => {
+      const t = $("trades"); if (!t) return;
+      t.innerHTML = rows.length ? rows.map(r => feedRow(r)).join("") : '<p class="feed-empty">No bets yet. Be the first.</p>';
+    }).catch(() => { const t = $("trades"); if (t) t.innerHTML = '<p class="feed-empty">Recent bets unavailable.</p>'; });
+  }
+  function drawChart(pts, mk) {
+    const box = $("chart"); if (!box) return;
+    let a = (Array.isArray(pts) ? pts : []).map(x => ({ t: new Date(x.t).getTime(), p: Number(x.p) })).filter(x => isFinite(x.t) && isFinite(x.p));
+    const now = Date.now(), cur = yesPrice(mk);
+    if (!a.length) a.push({ t: now - 36e5, p: 0.5 });
+    a.push({ t: now, p: cur }); a.sort((x, y) => x.t - y.t);
+    const W = 640, H = 220, P = 10, t0 = a[0].t, t1 = Math.max(a[a.length - 1].t, t0 + 1);
+    const X = t => P + (t - t0) / (t1 - t0) * (W - 2 * P - 28), Y = p => H - P - p * (H - 2 * P);
+    let d = "M" + X(a[0].t).toFixed(1) + " " + Y(a[0].p).toFixed(1);
+    for (let i = 1; i < a.length; i++) d += " L" + X(a[i].t).toFixed(1) + " " + Y(a[i - 1].p).toFixed(1) + " L" + X(a[i].t).toFixed(1) + " " + Y(a[i].p).toFixed(1);
+    const xe = X(a[a.length - 1].t), ye = Y(cur);
+    const grid = [0, .25, .5, .75, 1].map(g => '<line x1="' + P + '" x2="' + (W - P - 24) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="#1f2a3d" stroke-dasharray="' + (g === .5 ? "0" : "3 5") + '"/><text x="' + (W - P - 20) + '" y="' + (Y(g) + 4) + '" fill="#8f9ab0" font-size="11" font-family="IBM Plex Mono, monospace">' + Math.round(g * 100) + '%</text>').join("");
+    box.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="Chance of Yes over time"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6bff" stop-opacity=".45"/><stop offset="1" stop-color="#1f6bff" stop-opacity="0"/></linearGradient></defs>' + grid +
+      '<path d="' + d + " L" + xe.toFixed(1) + " " + (H - P) + " L" + X(a[0].t).toFixed(1) + " " + (H - P) + ' Z" fill="url(#cg)"/><path d="' + d + '" fill="none" stroke="#5a9bff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>' +
+      '<line id="cl" y1="0" y2="' + H + '" stroke="#f4f6fa" stroke-opacity=".5" stroke-dasharray="3 3" style="display:none"/>' +
+      '<circle cx="' + xe.toFixed(1) + '" cy="' + ye.toFixed(1) + '" r="4.5" fill="#ff5468"/><circle cx="' + xe.toFixed(1) + '" cy="' + ye.toFixed(1) + '" r="4.5" fill="none" stroke="#ff5468" style="animation:dot 1.6s ease-in-out infinite"/></svg><div class="ctip" id="ctip"></div>';
+    const first = a[0].p, dd = Math.round((cur - first) * 100), el = $("dd");
+    if (el) { el.textContent = (dd >= 0 ? "▲ +" : "▼ ") + dd + " pts since open"; el.className = "dl " + (dd >= 0 ? "up" : "dn"); }
+    const svg = box.querySelector("svg");
+    box.addEventListener("pointermove", e => {
+      const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, tt = t0 + (x - P) / (W - 2 * P - 28) * (t1 - t0);
+      let q = a[0]; for (const z of a) if (z.t <= tt) q = z;
+      const cl = $("cl"); if (cl) { cl.style.display = ""; cl.setAttribute("x1", Math.min(x, xe)); cl.setAttribute("x2", Math.min(x, xe)); }
+      const tip = $("ctip"); if (tip) tip.textContent = Math.round(q.p * 100) + "% · " + new Date(Math.min(Math.max(tt, t0), t1)).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    });
+    box.addEventListener("pointerleave", () => { const cl = $("cl"); if (cl) cl.style.display = "none"; });
   }
   function est() {
     const mk = bet.mk, a = bet.amount, ys = mk.yes_staked, ns = mk.no_staked;
@@ -636,8 +754,8 @@
     $("est").innerHTML = "Right now " + esc(bet.side.toUpperCase()) + " is at <b>" + chance + "%</b>. If " + esc(bet.side.toUpperCase()) + " wins you'd get about <b>" + fmt(pay) + "</b> credits back (" + (pay / a).toFixed(2) + "x). This changes as others bet.";
   }
   const ERR = {
-    no_tokens: "Not enough tokens. Tokens refill 10 per hour, up to 50 a day.", 
     duplicate: "This device already has a bet on this market.", closed: "This market is closed.", no_credits: "Not enough credits.",
+    no_tokens: "Not enough tokens. Tokens refill 10 per hour, up to 50 a day.",
     bad_amount: "Pick a stake between " + MIN_BET + " and " + MAX_BET + ".", bad_market: "That market no longer exists.", bad_side: "Pick Yes or No.", bad_device: "Could not identify this device."
   };
   async function placeBet() {
@@ -645,7 +763,7 @@
     go.disabled = true; msg.textContent = "Placing your bet…";
     try {
       const r = await rpc("ab_place_bet", { p_device: deviceId(), p_slug: bet.mk.slug, p_side: bet.side, p_amount: bet.amount });
-      if (r.status === "ok") { const bx = go.getBoundingClientRect(), b = bet; closeModal(); own[b.mk.slug] = { side: b.side, amount: b.amount }; await refresh(); confetti(bx.left + bx.width / 2, bx.top); fx([{ slug: b.mk.slug, side: b.side, amt: b.amount, who: "You", q: b.mk.question }]); return; }
+      if (r.status === "ok") { const b = bet; closeModal(); await refresh(); await pollActivity(); toast({ mine: true, side: b.side, amount: b.amount, question: b.mk.question }); if (!actOK) floatAdd({ slug: b.mk.slug, side: b.side, amount: b.amount }); return; }
       msg.textContent = ERR[r.status] || "Could not place bet (" + r.status + ").";
       if (r.credits != null && player) { player.credits = r.credits; renderAccount(); }
     } catch (e) { msg.textContent = "Could not place bet (" + e.message + ")."; }
@@ -653,7 +771,7 @@
   }
 
   function openName() {
-    const m = openModal('<h2>Your leaderboard name</h2><p>2 to 20 letters, numbers, spaces, dots, dashes or underscores. It shows publicly next to your credits.</p>' +
+    openModal('<h2>Your leaderboard name</h2><p>2 to 20 letters, numbers, spaces, dots, dashes or underscores. It shows publicly next to your credits and your bets.</p>' +
       '<input class="text" id="nm" maxlength="20" value="' + esc(player && player.nickname || "") + '" aria-label="Name"><p class="msg" id="nmsg" role="status"></p>' +
       '<div class="acts"><button type="button" class="btn ghost" id="nCancel">Cancel</button><button type="button" class="btn" id="nGo">Save name</button></div>');
     $("nCancel").addEventListener("click", closeModal);
@@ -661,12 +779,12 @@
       $("nmsg").textContent = "Saving…";
       try {
         const r = await rpc("ab_set_name", { p_device: deviceId(), p_name: $("nm").value });
-        if (r.status === "ok") { closeModal(); await refresh(); } else $("nmsg").textContent = r.status === "bad_name" ? "Use 2 to 20 letters, numbers, spaces, dots, dashes or underscores." : r.status === "taken" ? "That name is taken. Try another." : "Could not save (" + r.status + ").";
+        if (r.status === "ok") { closeModal(); await refresh(); }
+        else $("nmsg").textContent = r.status === "bad_name" ? "Use 2 to 20 letters, numbers, spaces, dots, dashes or underscores." : r.status === "taken" ? "That name is taken. Try another." : "Could not save (" + r.status + ").";
       } catch (e) { $("nmsg").textContent = "Could not save (" + e.message + ")."; }
     });
     $("nm").focus();
   }
-
   async function claimBonus() {
     try { const r = await rpc("ab_claim_bonus", { p_device: deviceId() }); if (r.status === "ok" || r.status === "too_soon") await refresh(); }
     catch (e) { console.warn(e.message); }
@@ -674,18 +792,28 @@
 
   // ====== Events ======
   document.addEventListener("click", e => {
-    const t = e.target.closest("button"); if (!t) return;
-    if (t.dataset.tab) { tab = t.dataset.tab; refresh(); }
-    else if (t.dataset.cat) { cat = t.dataset.cat; render(); }
-    else if (t.dataset.bet) openBet(t.dataset.bet, t.dataset.side);
+    const t = e.target.closest("button");
+    if (t) {
+      if (t.dataset.tab) { tab = t.dataset.tab; refresh().then(() => { if (tab === "markets" && actReady) renderFeed(); }); }
+      else if (t.dataset.cat) { cat = t.dataset.cat; shown = PAGE; render(); }
+      else if (t.dataset.sort) { sort = t.dataset.sort; shown = PAGE; render(); }
+      else if (t.dataset.bet) openBet(t.dataset.bet, t.dataset.side);
+      else if (t.dataset.open) openBet(t.dataset.open);
+      else if (t.id === "more") { shown += PAGE; render(); }
+      return;
+    }
+    const f = e.target.closest(".fr[data-open]"); if (f && !f.closest("#trades")) { openBet(f.dataset.open); return; }
+    const c = e.target.closest(".card"); if (c) openBet(c.dataset.slug);
   });
-  document.addEventListener("input", e => { if (e.target.id === "search") { query = e.target.value; const pos = e.target.selectionStart; render(); const s = $("search"); s.focus(); try { s.setSelectionRange(pos, pos); } catch (x) {} } });
-  $("scrim").addEventListener("click", e => { if (e.target === $("scrim") && ageOK()) closeModal(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("scrim").hidden && ageOK()) closeModal(); });
+  document.addEventListener("input", e => {
+    if (e.target.id === "search") { query = e.target.value; shown = PAGE; if (tab !== "markets") { tab = "markets"; refresh(); } else render(); }
+  });
   document.addEventListener("pointermove", e => {
     const c = e.target.closest && e.target.closest(".card"); if (!c) return;
     const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
   });
+  $("scrim").addEventListener("click", e => { if (e.target === $("scrim") && ageOK()) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("scrim").hidden && ageOK()) closeModal(); });
   $("bonus").addEventListener("click", claimBonus);
   $("legalBtn").addEventListener("click", openLegal);
   $("legalBtn2").addEventListener("click", openLegal);
@@ -694,12 +822,13 @@
   // ====== Start ======
   render();
   if (!ageOK()) openGate();
-  refresh();
+  refresh().then(pollActivity);
   refreshIntel();
-  setInterval(pollMarkets, 6000);
   setInterval(refreshIntel, 60000);
   setInterval(() => { if (!document.hidden && $("scrim").hidden) refresh(); }, REFRESH_SECONDS * 1000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && $("scrim").hidden) refresh(); });
+  setInterval(pollActivity, ACTIVITY_SECONDS * 1000);
+  setInterval(() => { if (!document.hidden && tab === "markets" && actReady && $("scrim").hidden) renderFeed(); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { if ($("scrim").hidden) refresh(); pollActivity(); } });
 })();
 </script>
 </body>
