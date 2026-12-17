@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitrogen Status</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070B14;color:#E6ECF5;font:16px/1.5 Inter,system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.top b{font:700 20px 'Space Grotesk',sans-serif}
+.tag{font:12px 'JetBrains Mono',monospace;color:#98A4B8;border:1px solid #243049;border-radius:999px;padding:2px 10px}
+.banner{border-radius:16px;padding:22px 24px;display:flex;align-items:center;gap:14px;border:1px solid}
+.banner h1{margin:0;font:700 26px 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.banner p{margin:2px 0 0;font-size:14px;color:#98A4B8}
+.ok{background:#0B2220;border-color:#14524A}.bad{background:#2A1219;border-color:#6B2433}.chk{background:#0C1322;border-color:#1B2740}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+h2{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#4DE3C1;margin:32px 0 10px}
+.list{background:#0C1322;border:1px solid #1B2740;border-radius:16px;overflow:hidden}
+.item{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid #141C2E}
+.item:last-child{border-bottom:0}
+.name{flex:1;min-width:0}.name a{color:#E6ECF5;text-decoration:none;font-weight:500}.name a:hover{text-decoration:underline}
+.url{font:12px 'JetBrains Mono',monospace;color:#8A97AD;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms{font:13px 'JetBrains Mono',monospace;color:#98A4B8;width:70px;text-align:right}
+.pill{font:12px 'JetBrains Mono',monospace;border-radius:999px;padding:4px 12px;min-width:92px;text-align:center}
+.up{color:#4DE3C1;background:#0F2B2A}.slow{color:#FFD08A;background:#33260F}.down{color:#FFB8B8;background:#3A1620}.wait{color:#BFD0FF;background:#1A2547}
+.foot{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8A97AD}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #2B3A55;background:#0C1322;color:#E6ECF5;font:600 14px Inter,sans-serif;cursor:pointer}
+button:hover{background:#141C2E}button:focus-visible{outline:2px solid #4DE3C1;outline-offset:2px}
+@media (max-width:520px){.ms{display:none}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><b>WebScout</b><span class="tag">by Nitrogen</span></div>
+  <div id="banner" class="banner chk" aria-live="polite"><span class="dot" style="background:#7AA2FF"></span><div><h1>Checking…</h1><p>Running first check</p></div></div>
+  <div id="groups"></div>
+  <div class="foot"><span id="stamp">&nbsp;</span><button id="again">Check again</button></div>
+</div>
+<script>
+const SITES = [
+  ['Main','Nitrogen LLC','https://nitrogen-llc.framer.media/'],
+  ['Main','Nitrogen Cinema','https://nitrogen-cinema.framer.media/'],
+  ['Main','Nitrogen Lyrica','https://nitrogen-lyrica.framer.media/'],
+  ['Main','Lyrica Pre-release','https://lyrica-prerelease.framer.media/'],
+  ['Main','Fireside','https://fireside.framer.media/'],
+  ['Specialty',"America's Bet",'https://americas-bet.framer.media/'],
+  ['Legacy','Orbit Search Engine','https://realepicgamerofficial.github.io/Orbit.Search.Engine/'],
+  ['Legacy','Gamester.gg','https://trustoreofficial.github.io/gamester.gg/']
+];
+const $ = (s) => document.querySelector(s);
+const state = SITES.map(([g, n, u]) => ({ g, n, u, st: 'wait', ms: null }));
+
+function build() {
+  const root = $('#groups'); root.textContent = '';
+  ['Main', 'Specialty', 'Legacy'].forEach((g) => {
+    const h = document.createElement('h2'); h.textContent = g; root.appendChild(h);
+    const box = document.createElement('div'); box.className = 'list';
+    state.filter((s) => s.g === g).forEach((s) => {
+      const r = document.createElement('div'); r.className = 'item';
+      r.innerHTML = '<div class="name"><a target="_blank" rel="noopener"></a><div class="url"></div></div><span class="ms"></span><span class="pill"></span>';
+      const a = r.querySelector('a'); a.textContent = s.n; a.href = s.u; r.querySelector('.url').textContent = s.u.replace(/^https:\/\//, '');
+      s.el = r; box.appendChild(r);
+    });
+    root.appendChild(box);
+  });
+}
+const LABEL = { up: 'Operational', slow: 'Slow', down: 'Down', wait: 'Checking' };
+function paint() {
+  state.forEach((s) => {
+    s.el.querySelector('.ms').textContent = s.ms == null ? '' : s.ms + ' ms';
+    const p = s.el.querySelector('.pill'); p.textContent = LABEL[s.st]; p.className = 'pill ' + s.st;
+  });
+  const down = state.filter((s) => s.st === 'down').length, slow = state.filter((s) => s.st === 'slow').length, wait = state.filter((s) => s.st === 'wait').length;
+  const b = $('#banner'), dot = b.querySelector('.dot'), h = b.querySelector('h1'), p = b.querySelector('p');
+  if (wait === state.length) return;
+  if (down) { b.className = 'banner bad'; dot.style.background = '#FF6B6B'; h.textContent = down + ' of ' + state.length + ' sites down'; p.textContent = state.filter((s) => s.st === 'down').map((s) => s.n).join(', '); }
+  else if (slow) { b.className = 'banner chk'; dot.style.background = '#FFB454'; h.textContent = 'Some sites are slow'; p.textContent = slow + ' of ' + state.length + ' responding slowly'; }
+  else { b.className = 'banner ok'; dot.style.background = '#4DE3C1'; h.textContent = 'All systems operational'; p.textContent = 'All ' + state.length + ' sites are responding'; }
+}
+async function check(s) {
+  const c = new AbortController(), to = setTimeout(() => c.abort(), 8000), t0 = performance.now();
+  try { await fetch(s.u + (s.u.includes('?') ? '&' : '?') + '_=' + Date.now(), { mode: 'no-cors', cache: 'no-store', signal: c.signal }); s.ms = Math.round(performance.now() - t0); s.st = s.ms > 2000 ? 'slow' : 'up'; }
+  catch (e) { s.ms = null; s.st = 'down'; }
+  clearTimeout(to);
+}
+async function run() {
+  $('#again').disabled = true;
+  await Promise.all(state.map(check)); paint();
+  $('#stamp').textContent = 'Last checked ' + new Date().toLocaleTimeString() + ' · refreshes every 30s';
+  $('#again').disabled = false;
+}
+build(); paint(); run();
+$('#again').onclick = run; setInterval(run, 30000);
+</script>
+</body>
+</html>
