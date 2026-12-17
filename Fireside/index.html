@@ -275,7 +275,7 @@ function renderSide() {
   fill("trends", "What's happening", top(tags), k => { q = k; $("q").value = k; go("search"); }, k => k, "Hashtags in posts show up here.");
   fill("people", "Active callsigns", top(people), k => go("profile/" + k), k => "@" + k, "No one has posted yet.");
 }
-const PSEL = "id,body,created_at,user_id,parent_id,profiles(username,display_name,avatar,verified),likes(count),replies:posts!posts_parent_id_fkey(count)";
+const PSEL = "id,body,created_at,user_id,parent_id,profiles!posts_user_id_fkey(username,display_name,avatar,verified),likes(count),replies:posts!posts_parent_id_fkey(count)";
 async function loadMyLikes(list) { if (!session || !list.length) return;
   const { data } = await sb.from("likes").select("post_id").eq("user_id", session.user.id).in("post_id", list.map(x => x.id)); (data || []).forEach(r => myLikes.add(r.post_id)); }
 async function loadPosts() {
