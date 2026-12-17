@@ -155,7 +155,7 @@ dialog input:focus{border-color:var(--blue);outline:0}
     <label class="search" for="q"><span class="ms">search</span><input id="q" placeholder="Search people and posts" autocomplete="off"></label>
     <div class="box" id="trends"></div>
     <div class="box" id="people"></div>
-    <div class="foot">Fireside: text-only posts, Markdown and links.</div>
+    <div class="foot">Fireside · build 7 · text-only posts, Markdown and links.</div>
   </aside>
 </div>
 <div class="bottom"><button data-p="home"><span class="ms">home</span>Home</button><button data-p="search"><span class="ms">search</span>Search</button><button data-p="profile"><span class="ms">person</span>Profile</button><button id="bMenu"><span class="ms">menu</span>Menu</button></div>
@@ -286,7 +286,7 @@ async function loadMyLikes(list) { if (!session || !list.length) return;
 async function loadPosts() {
   const { data, error } = await sb.from("posts").select(PSEL).is("parent_id", null).order("created_at", { ascending: false }).limit(100);
   loaded = true;
-  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
+  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 7]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
   await Promise.all([withProfiles(data), loadMyLikes(data)]); posts = data; renderFeed(); renderSide();
 }
 async function loadProfile() { profile = null;
