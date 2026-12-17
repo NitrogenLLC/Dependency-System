@@ -122,7 +122,9 @@ dialog input:focus{border-color:var(--blue);outline:0}
   <h2 id="aTitle">Sign in</h2><p id="aSub">Welcome back to the fire.</p>
   <div id="nameWrap" hidden><label for="aName">Callsign (3-20 letters, numbers, _)</label><input id="aName" autocomplete="username" maxlength="20"></div>
   <label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email">
-  <label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password">
+  <div id="codeWrap" hidden><label for="aCode">Code from email</label><input id="aCode" inputmode="numeric" autocomplete="one-time-code"></div>
+  <label for="aPass" id="aPassL">Password</label><input id="aPass" type="password" autocomplete="current-password">
+  <button class="swap" id="aForgot" type="button" style="margin-top:10px">Forgot password?</button>
   <div class="msg" id="aMsg" role="alert"></div>
   <div class="drow"><button class="swap" id="aSwap" type="button">Create an account</button>
     <span><button class="pill ghost" type="button" id="aCancel">Cancel</button> <button class="pill" type="button" id="aGo">Sign in</button></span></div>
@@ -265,16 +267,37 @@ async function loadPosts() {
 async function loadProfile() { profile = null;
   if (session) { const { data } = await sb.from("profiles").select("username,verified").eq("id", session.user.id).maybeSingle(); profile = data; } renderChip(); }
 
-function openAuth(m) { mode = m; const up = m === "up";
-  $("aTitle").textContent = up ? "Create your account" : "Sign in to Fireside";
-  $("aSub").textContent = up ? "Pick a callsign. It's how others see you." : "Welcome back to the fire.";
-  $("nameWrap").hidden = !up; $("aGo").textContent = up ? "Sign up" : "Sign in";
-  $("aSwap").textContent = up ? "I have an account" : "Create an account"; $("aMsg").textContent = "";
+let rstep = 0;
+function openAuth(m) { mode = m; rstep = 0; const up = m === "up", rs = m === "reset";
+  $("aTitle").textContent = up ? "Create your account" : rs ? "Reset your password" : "Sign in to Fireside";
+  $("aSub").textContent = up ? "Pick a callsign. It's how others see you." : rs ? "We'll email you a one-time code." : "Welcome back to the fire.";
+  $("nameWrap").hidden = !up; $("codeWrap").hidden = true; $("aPassL").hidden = $("aPass").hidden = rs; $("aForgot").hidden = m !== "in";
+  $("aPassL").textContent = "Password"; $("aPass").autocomplete = up ? "new-password" : "current-password";
+  $("aGo").textContent = up ? "Sign up" : rs ? "Send code" : "Sign in";
+  $("aSwap").textContent = up ? "I have an account" : rs ? "Back to sign in" : "Create an account";
+  $("aMsg").textContent = ""; $("aMsg").style.color = "";
   if (!$("auth").open) $("auth").showModal(); }
 $("aSwap").onclick = () => openAuth(mode === "in" ? "up" : "in");
+$("aForgot").onclick = () => openAuth("reset");
 $("aCancel").onclick = () => $("auth").close();
 $("aGo").onclick = async () => {
   const email = $("aEmail").value.trim(), password = $("aPass").value, msg = $("aMsg"); msg.textContent = ""; msg.style.color = ""; let res;
+  if (mode === "reset") {
+    if (!email) { msg.textContent = "Enter your email."; return; }
+    if (rstep === 0) {
+      const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+      if (error) { msg.textContent = error.message; return; }
+      rstep = 1; $("codeWrap").hidden = false; $("aPass").hidden = $("aPassL").hidden = false;
+      $("aPassL").textContent = "New password (6+ characters)"; $("aPass").autocomplete = "new-password"; $("aGo").textContent = "Reset password";
+      msg.style.color = "var(--ok)"; msg.textContent = "Code sent. Check your email."; return;
+    }
+    if (password.length < 6) { msg.textContent = "Password must be at least 6 characters."; return; }
+    const v = await sb.auth.verifyOtp({ email, token: $("aCode").value.trim(), type: "email" });
+    if (v.error) { msg.textContent = v.error.message; return; }
+    const u = await sb.auth.updateUser({ password });
+    if (u.error) { msg.textContent = u.error.message; return; }
+    await sb.rpc("mark_verified"); $("auth").close(); await loadProfile(); renderMain(); return;
+  }
   if (mode === "up") { const username = $("aName").value.trim();
     if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) { msg.textContent = "Callsign must be 3-20 letters, numbers or _."; return; }
     res = await sb.auth.signUp({ email, password, options: { data: { username }, ...(location.protocol.startsWith("http") ? { emailRedirectTo: location.origin + location.pathname } : {}) } });
