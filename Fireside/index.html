@@ -275,14 +275,19 @@ function renderSide() {
   fill("trends", "What's happening", top(tags), k => { q = k; $("q").value = k; go("search"); }, k => k, "Hashtags in posts show up here.");
   fill("people", "Active callsigns", top(people), k => go("profile/" + k), k => "@" + k, "No one has posted yet.");
 }
-const PSEL = "id,body,created_at,user_id,parent_id,profiles!posts_user_id_fkey(username,display_name,avatar,verified),likes(count),replies:posts!posts_parent_id_fkey(count)";
+async function withProfiles(list) {
+  const ids = [...new Set(list.map(x => x.user_id))]; if (!ids.length) return;
+  const { data } = await sb.from("profiles").select("id,username,display_name,avatar,verified").in("id", ids);
+  const by = {}; (data || []).forEach(u => by[u.id] = u); list.forEach(x => x.profiles = by[x.user_id] || null);
+}
+const PSEL = "id,body,created_at,user_id,parent_id,likes(count),replies:posts!posts_parent_id_fkey(count)";
 async function loadMyLikes(list) { if (!session || !list.length) return;
   const { data } = await sb.from("likes").select("post_id").eq("user_id", session.user.id).in("post_id", list.map(x => x.id)); (data || []).forEach(r => myLikes.add(r.post_id)); }
 async function loadPosts() {
   const { data, error } = await sb.from("posts").select(PSEL).is("parent_id", null).order("created_at", { ascending: false }).limit(100);
   loaded = true;
   if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
-  await loadMyLikes(data); posts = data; renderFeed(); renderSide();
+  await Promise.all([withProfiles(data), loadMyLikes(data)]); posts = data; renderFeed(); renderSide();
 }
 async function loadProfile() { profile = null;
   if (session) { const { data } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle(); profile = data; } renderChip(); }
@@ -302,7 +307,7 @@ async function renderPost(id) {
   if (my !== rid) return;
   if (!p) { m.innerHTML = ""; m.append(note("Post not found", "It may have been deleted.")); return; }
   const { data: reps } = await sb.from("posts").select(PSEL).eq("parent_id", p.id).order("created_at", { ascending: true }).limit(200);
-  await loadMyLikes([p, ...(reps || [])]); if (my !== rid) return; m.innerHTML = "";
+  const all = [p, ...(reps || [])]; await Promise.all([withProfiles(all), loadMyLikes(all)]); if (my !== rid) return; m.innerHTML = "";
   if (p.parent_id) { const b = el("button", "swap", "\u2190 View parent post"); b.style.cssText = "margin:12px 16px;display:block"; b.onclick = () => go("post/" + p.parent_id); m.append(b); }
   m.append(postEl(p, true));
   if (session) m.append(composer(p.id));
