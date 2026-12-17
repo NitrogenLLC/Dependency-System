@@ -6,116 +6,122 @@
 <title>Fireside</title>
 <link rel="icon" id="fav">
 <style>
-:root{--bg:#000;--hover:#0a0a0a;--line:#2a2a2a;--text:#fff;--dim:#8b8b8b;--blue:#2f6bff;--blue2:#5b8cff;--red:#ff2d3d;--ok:#5b8cff;--panel:#141414;
---font:"Chirp","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root{color-scheme:dark;--bg:#000;--hover:#080808;--line:#26292b;--text:#fff;--dim:#8b8f94;--blue:#2f6bff;--blue2:#5b8cff;--red:#ff2d3d;--ok:#5b8cff;--panel:#0f1113;--font:"Chirp","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 var(--font)}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
+html{scrollbar-width:thin;scrollbar-color:#333 transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
-.shell{display:grid;grid-template-columns:260px minmax(0,600px) 350px;justify-content:center;min-height:100vh}
-.nav{position:sticky;top:0;height:100vh;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
-.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;padding:12px;margin-bottom:4px}
-.flame{width:36px;height:36px;border-radius:50%;display:block}
-.nav a,.nav .item{display:flex;align-items:center;gap:16px;padding:12px 16px;border-radius:999px;font-size:19px;color:var(--text);background:none;border:0;text-align:left;text-decoration:none}
-.nav a:hover,.nav .item:hover{background:#161616}
-.nav .on{font-weight:800}
-.pill{border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:0 20px;height:36px}
-.pill:hover:not(:disabled){background:var(--blue2)}
-.pill:disabled{opacity:.5;cursor:default}
-.pill.ghost{background:none;border:1px solid var(--line);color:var(--text)}
-.pill.ghost:hover{background:#161616}
-.nav .pill{height:52px;font-size:17px;margin:16px 0;width:90%}
-.chip{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:999px;cursor:pointer;background:none;border:0;text-align:left}
-.chip:hover{background:#161616}
-.chip small{display:block;color:var(--dim)}
-.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{display:grid;grid-template-columns:275px minmax(0,600px) 350px;justify-content:center;min-height:100vh}
+.nav{position:sticky;top:0;height:100vh;padding:6px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.02em;padding:10px 12px 14px}
+.flame{width:38px;height:38px;border-radius:50%;display:block}
+.nav .item{display:flex;align-items:center;gap:18px;padding:12px 16px;border-radius:999px;font-size:19px;color:var(--text);background:none;border:0;text-align:left;width:fit-content;transition:background .15s}
+.nav .item:hover{background:#15171a}
+.nav .on{font-weight:800}.nav .on .ic{stroke-width:2.7}
+.pill{border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:0 20px;height:38px;transition:background .15s,transform .05s}
+.pill:hover:not(:disabled){background:var(--blue2)}.pill:active:not(:disabled){transform:scale(.97)}
+.pill:disabled{opacity:.45;cursor:default}
+.pill.ghost{background:none;border:1px solid #3b3f43;color:var(--text)}.pill.ghost:hover:not(:disabled){background:#15171a}
+.nav .pill{height:52px;font-size:17px;margin:14px 0;width:100%;display:flex;align-items:center;justify-content:center}
+.nav .pill .pen{display:none;stroke:#fff}
+.chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:999px;background:none;border:0;text-align:left;width:100%}
+.chip:hover{background:#15171a}.chip small{display:block;color:var(--dim)}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff}
+.nav .av{width:40px;height:40px}
 .col{border-inline:1px solid var(--line);min-height:100vh}
-.top{position:sticky;top:0;z-index:4;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top h1{margin:0;padding:14px 16px 4px;font-size:20px}
+.top{position:sticky;top:0;z-index:4;background:rgba(0,0,0,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top h1{margin:0;padding:12px 16px 2px;font-size:20px;font-weight:800}
+.mlogo{display:none;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:10px 16px 0}.mlogo .flame{width:30px;height:30px}
 .tabs{display:flex}
-.tabs button{flex:1;background:none;border:0;padding:14px 0;color:var(--dim);font-weight:600;position:relative}
-.tabs button:hover{background:#161616}
-.tabs .on{color:var(--text);font-weight:800}
-.tabs .on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:56px;height:4px;border-radius:4px;background:var(--red)}
-.comp{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;padding:15px 0;color:var(--dim);font-weight:600;position:relative;transition:background .15s}
+.tabs button:hover{background:#101214}.tabs .on{color:var(--text);font-weight:800}
+.tabs .on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:60px;height:4px;border-radius:4px;background:var(--red)}
+.comp{display:flex;gap:12px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
 .comp .body{flex:1;min-width:0}
-textarea{width:100%;background:none;border:0;resize:none;font-size:19px;padding:8px 0;min-height:56px;outline:0}
+textarea{width:100%;background:none;border:0;resize:none;font-size:20px;line-height:1.35;padding:10px 0;min-height:60px;outline:0}
 textarea::placeholder{color:var(--dim)}
-.prev{min-height:56px;padding:8px 0}
+.prev{min-height:60px;padding:10px 0;font-size:17px}
 .bar{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px}
-.bar .t{background:none;border:0;color:var(--blue2);font-weight:600;padding:4px 8px;border-radius:999px}
-.bar .t:hover{background:rgba(47,107,255,.18)}
-.cnt{margin-left:auto;font-size:13px;color:var(--dim)} .cnt.over{color:var(--red)}
-.post{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.post:hover{background:var(--hover)}
-.post .c{flex:1;min-width:0}
-.meta{display:flex;gap:6px;align-items:baseline;color:var(--dim)}
-.meta b{color:var(--text)}
-.meta .del{margin-left:auto;background:none;border:0;color:var(--dim);font-size:13px;padding:2px 8px;border-radius:999px}
-.meta .del:hover{color:var(--red);background:rgba(255,45,61,.15)}
-.md{overflow-wrap:anywhere;font-size:15px}
-.md>*:first-child{margin-top:2px}.md>*:last-child{margin-bottom:0}
-.md p{margin:.4em 0}
+.bar .t{background:none;border:0;color:var(--blue2);font-weight:600;padding:6px 12px;border-radius:999px}
+.bar .t:hover{background:rgba(47,107,255,.16)}
+.cnt{margin-left:auto;font-size:13px;color:var(--dim)}.cnt.over{color:var(--red)}
+.post{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);transition:background .15s}
+.post:hover{background:var(--hover)}.post .c{flex:1;min-width:0}
+.meta{display:flex;gap:5px;align-items:baseline;color:var(--dim);flex-wrap:wrap}
+.meta b{color:var(--text);font-weight:700}
+.meta .del{margin-left:auto;background:none;border:0;color:var(--dim);font-size:13px;padding:2px 10px;border-radius:999px}
+.meta .del:hover{color:var(--red);background:rgba(255,45,61,.14)}
+.vb{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;align-self:center}
+.md{overflow-wrap:anywhere;font-size:16px;line-height:1.5}
+.md>*:first-child{margin-top:2px}.md>*:last-child{margin-bottom:0}.md p{margin:.35em 0}
 .md a{color:var(--blue2);text-decoration:none}.md a:hover{text-decoration:underline}
-.md code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:13px}
-.md pre{background:var(--panel);padding:10px 12px;overflow-x:auto;border-radius:12px}.md pre code{padding:0}
-.md blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--red);color:var(--dim)}
-.md h1,.md h2,.md h3{font-size:1.1em;margin:.7em 0 .3em}
-.note{padding:36px 16px;text-align:center;color:var(--dim)}.note.err{color:var(--red)}
-.join{padding:16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between}
+.md code{background:#15171a;padding:2px 6px;border-radius:5px;font-size:13.5px}
+.md pre{background:#101214;border:1px solid var(--line);padding:12px 14px;overflow-x:auto;border-radius:12px}.md pre code{padding:0;background:none}
+.md blockquote{margin:8px 0;padding-left:14px;border-left:3px solid var(--red);color:var(--dim)}
+.md h1,.md h2,.md h3{font-size:1.1em;margin:.7em 0 .3em}.md ul,.md ol{padding-left:22px}
+.note{padding:56px 24px;text-align:center;color:var(--dim)}.note b{display:block;color:var(--text);font-size:24px;margin-bottom:6px}
+.note.err{color:#ff7b85;text-align:left;font-size:14px}
+.sk{height:84px;margin:14px 16px;border-radius:12px;background:linear-gradient(90deg,#0f1113 25%,#181b1e 50%,#0f1113 75%);background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.join{padding:16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,rgba(47,107,255,.10),transparent)}
 .join b{font-size:17px}
-.side{position:sticky;top:0;height:100vh;padding:8px 24px;overflow:auto}
-.search{display:flex;align-items:center;background:var(--panel);border:1px solid transparent;border-radius:999px;padding:0 16px;margin:4px 0 14px}
-.search:focus-within{border-color:var(--blue);background:var(--bg)}
-.search input{flex:1;background:none;border:0;outline:0;padding:12px 8px}
-.box{border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
-.box h2{margin:0;padding:12px 16px;font-size:20px}
+.side{position:sticky;top:0;height:100vh;padding:6px 20px 20px;overflow:auto}
+.search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid transparent;border-radius:999px;padding:0 16px;margin:4px 0 16px;color:var(--dim)}
+.search .ic{width:20px;height:20px}.search:focus-within{border-color:var(--blue);background:var(--bg)}
+.search input{flex:1;background:none;border:0;outline:0;padding:13px 0;color:var(--text)}
+.box{background:var(--panel);border-radius:16px;margin-bottom:16px;overflow:hidden}
+.box h2{margin:0;padding:14px 16px 6px;font-size:20px;font-weight:800}
+.box .note{padding:8px 16px 18px;text-align:left;font-size:14px}
 .box button.row{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 16px}
-.box button.row:hover{background:#161616}
-.box small{display:block;color:var(--dim)}
+.box button.row:hover{background:#171a1d}.box small{display:block;color:var(--dim)}
 .foot{color:var(--dim);font-size:13px;padding:0 16px}
-dialog{background:#000;color:var(--text);border:1px solid var(--line);border-radius:16px;padding:28px;width:min(400px,92vw)}
-dialog::backdrop{background:rgba(0,0,0,.7)}
-dialog h2{margin:0 0 4px;font-size:26px}dialog p{margin:0 0 8px;color:var(--dim)}
-label{display:block;color:var(--dim);font-size:13px;margin:14px 0 4px}
-dialog input{width:100%;background:none;border:1px solid var(--line);border-radius:6px;padding:12px}
+dialog{background:#000;color:var(--text);border:1px solid var(--line);border-radius:20px;padding:30px;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
+dialog h2{margin:0 0 4px;font-size:26px}dialog p{margin:0 0 6px;color:var(--dim)}
+label{display:block;color:var(--dim);font-size:13px;margin:14px 0 5px}
+dialog input{width:100%;background:none;border:1px solid var(--line);border-radius:8px;padding:13px 12px}
 dialog input:focus{border-color:var(--blue);outline:0}
-.msg{min-height:20px;margin-top:10px;font-size:13px;color:var(--red)}
-.swap{background:none;border:0;color:var(--blue2);padding:0}
-.drow{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.vb{color:var(--blue2);font-size:13px;margin-left:-2px}
-.bottom{display:none}
-@media (max-width:1100px){.shell{grid-template-columns:76px minmax(0,600px)}.side{display:none}.nav span,.nav .chip div,.logo span{display:none}.nav .pill{width:52px;padding:0}.nav a,.nav .item{padding:12px}}
-@media (max-width:700px){.shell{grid-template-columns:1fr}.nav{display:none}.col{border:0;padding-bottom:60px}
-.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid var(--line);justify-content:space-around;padding:8px;z-index:5}
-.bottom button{background:none;border:0;padding:8px 16px;font-weight:600}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.msg{min-height:20px;margin-top:10px;font-size:13px;color:#ff7b85}
+.swap{background:none;border:0;color:var(--blue2);padding:0}.swap:hover{text-decoration:underline}
+.drow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
+.bottom,.fab{display:none}
+@media (max-width:1100px){.shell{grid-template-columns:78px minmax(0,600px)}.side{display:none}
+.nav .item span,.chip div,.logo span,.nav .pill .txt{display:none}.nav .item{padding:12px}.chip{padding:6px;width:auto}.nav .pill{width:52px;padding:0}.nav .pill .pen{display:block}}
+@media (max-width:700px){.shell{display:block}.nav{display:none}.col{border:0;padding-bottom:64px}.mlogo{display:flex}
+.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);justify-content:space-around;padding:6px 8px;z-index:6}
+.bottom button{background:none;border:0;padding:8px 22px;color:var(--dim);display:grid;place-items:center;gap:2px;font-size:11px;font-weight:600}.bottom .on{color:var(--text)}
+.fab{display:grid;place-items:center;position:fixed;right:16px;bottom:78px;z-index:6;width:56px;height:56px;border-radius:50%;border:0;background:var(--blue);box-shadow:0 6px 22px rgba(47,107,255,.5)}
+.fab .ic{stroke:#fff}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+
 </head>
 <body>
 <div class="shell">
   <nav class="nav" aria-label="Main">
     <div class="logo"><img class="flame" alt="" data-logo><span>Fireside</span></div>
-    <button class="item on" id="nHome">&#8962;<span>Home</span></button>
-    <button class="item" id="nSearch">&#9906;<span>Search</span></button>
-    <button class="item" id="nProfile">&#9786;<span>Profile</span></button>
-    <button class="pill" id="nPost">Post</button>
+    <button class="item on" id="nHome"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+    <button class="item" id="nSearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
+    <button class="item" id="nProfile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Profile</span></button>
+    <button class="pill" id="nPost"><span class="txt">Post</span><svg class="ic pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></button>
     <div id="chip" style="margin-top:auto"></div>
   </nav>
   <main class="col">
-    <div class="top"><h1>Home</h1>
+    <div class="top"><div class="mlogo"><img class="flame" alt="" data-logo>Fireside</div><h1>Home</h1>
       <div class="tabs" role="tablist"><button class="on" id="tAll" role="tab">For you</button><button id="tMine" role="tab">Mine</button></div></div>
     <div id="main"></div>
   </main>
   <aside class="side">
-    <label class="search" for="q" style="margin-top:4px">&#9906;<input id="q" placeholder="Search posts or @callsigns" autocomplete="off"></label>
+    <label class="search" for="q"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search posts or @callsigns" autocomplete="off"></label>
     <div class="box" id="trends"></div>
     <div class="box" id="people"></div>
     <div class="foot">Fireside: text-only posts, Markdown and links.</div>
   </aside>
 </div>
-<div class="bottom"><button id="bHome">Home</button><button id="bMine">Mine</button><button id="bAuth">Sign in</button></div>
+<div class="bottom"><button id="bHome" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button><button id="bMine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Mine</button><button id="bAuth"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Sign in</span></button></div>
+<button class="fab" id="fab" aria-label="New post"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></button>
 
 <dialog id="auth">
   <img alt="" data-logo width="44" height="44" style="border-radius:50%;margin-bottom:10px">
@@ -147,11 +153,12 @@ const safeStorage = {
   removeItem: k => { try { localStorage.removeItem(k); } catch { delete mem[k]; } }
 };
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storage: safeStorage } });
-let dismissed = false, session = null, profile = null, posts = [], mode = "in", mine = false, q = "", pv = false;
+let loaded = false, dismissed = false, session = null, profile = null, posts = [], mode = "in", mine = false, q = "", pv = false;
 
 DOMPurify.addHook("afterSanitizeAttributes", n => { if (n.tagName === "A") { n.setAttribute("target","_blank"); n.setAttribute("rel","noopener noreferrer nofollow"); } });
 const md = t => DOMPurify.sanitize(marked.parse(t, { breaks: true, gfm: true }), {
   FORBID_TAGS: ["img","picture","video","audio","iframe","svg","style","form","input"], ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|#)/i });
+const mdSafe = t => { try { return md(t); } catch (e) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML.replace(/\n/g, "<br>"); } };
 const ago = d => { const s = (Date.now() - new Date(d)) / 1000;
   if (s < 60) return "now"; if (s < 3600) return Math.floor(s/60) + "m"; if (s < 86400) return Math.floor(s/3600) + "h";
   return new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
@@ -166,7 +173,7 @@ function renderChip() {
     const t = document.createElement("div"); t.innerHTML = "<b></b><small>Sign out</small>"; t.firstChild.textContent = "@" + myName(); b.append(t);
     b.onclick = () => sb.auth.signOut(); c.append(b);
   } else { const b = document.createElement("button"); b.className = "pill"; b.style.cssText = "width:90%;height:44px"; b.textContent = "Sign in"; b.onclick = () => openAuth("in"); c.append(b); }
-  $("bAuth").textContent = session ? "Sign out" : "Sign in";
+  $("bAuth").lastChild.textContent = session ? "Sign out" : "Sign in";
 }
 
 function renderMain() {
@@ -217,19 +224,24 @@ function composer() {
     if (pv) pvw.innerHTML = ta.value.trim() ? md(ta.value) : '<span style="color:var(--dim)">Nothing to preview.</span>'; };
   ta.oninput = upd; upd();
   const post = async () => { if (send.disabled) return; send.disabled = true;
-    const { error } = await sb.from("posts").insert({ body: ta.value.trim() });
-    if (error) { b.querySelector("#pMsg").textContent = error.message; upd(); return; }
-    ta.value = ""; b.querySelector("#pMsg").textContent = ""; if (pv) tg.click(); upd(); loadPosts(); };
+    const mE = b.querySelector("#pMsg");
+    const { data: ins, error } = await sb.from("posts").insert({ body: ta.value.trim() }).select("id").single();
+    if (error) { mE.textContent = error.message; upd(); return; }
+    ta.value = ""; mE.textContent = ""; if (pv) tg.click(); upd(); await loadPosts();
+    if (ins && !posts.some(x => x.id === ins.id)) mE.textContent = "Posted, but the feed can't read it back. Run fireside-setup.sql in Supabase.";
+  };
   send.onclick = post; ta.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) post(); };
   return c;
 }
 
 function renderFeed() {
   const f = $("feed"); if (!f) return; f.innerHTML = "";
+  if (!loaded) { f.innerHTML = '<div class="sk"></div>'.repeat(3); return; }
   const ql = q.toLowerCase();
   const list = posts.filter(p => (!mine || (session && p.user_id === session.user.id)) &&
     (!ql || (p.body + " @" + (p.profiles?.username || "")).toLowerCase().includes(ql)));
-  if (!list.length) { f.innerHTML = '<div class="note">' + (mine && !session ? "Sign in to see your posts." : q || mine ? "Nothing matches yet." : "No posts yet. Start the first conversation.") + "</div>"; return; }
+  if (!list.length) { const [h, t] = mine && !session ? ["Sign in", "to see your own posts."] : q || mine ? ["Nothing matches", "Try a different search or tab."] : ["No posts yet", "Be the first to start the conversation."];
+    const n = document.createElement("div"); n.className = "note"; n.innerHTML = "<b></b><span></span>"; n.firstChild.textContent = h; n.lastChild.textContent = t; f.append(n); return; }
   for (const p of list) {
     const name = p.profiles?.username || "unknown", el = document.createElement("article"); el.className = "post"; el.append(av(name));
     const c = document.createElement("div"); c.className = "c";
@@ -239,7 +251,7 @@ function renderFeed() {
     if (session && p.user_id === session.user.id) { const d = document.createElement("button"); d.className = "del"; d.textContent = "Delete";
       d.onclick = async () => { if (!d.dataset.s) { d.dataset.s = 1; d.textContent = "Confirm?"; return; }
         const { error } = await sb.from("posts").delete().eq("id", p.id); if (!error) loadPosts(); }; meta.append(d); }
-    const body = document.createElement("div"); body.className = "md"; body.innerHTML = md(p.body);
+    const body = document.createElement("div"); body.className = "md"; body.innerHTML = mdSafe(p.body);
     c.append(meta, body); el.append(c); f.append(el);
   }
 }
@@ -261,7 +273,8 @@ function setMine(v) { mine = v; $("tMine").classList.toggle("on", v); $("tAll").
 
 async function loadPosts() {
   const { data, error } = await sb.from("posts").select("id,body,created_at,user_id,profiles(username,verified)").order("created_at", { ascending: false }).limit(100);
-  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts: " + error.message; } return; }
+  loaded = true;
+  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
   posts = data; renderFeed(); renderSide();
 }
 async function loadProfile() { profile = null;
@@ -310,6 +323,7 @@ $("tAll").onclick = $("nHome").onclick = $("bHome").onclick = () => { setMine(fa
 $("tMine").onclick = $("nProfile").onclick = $("bMine").onclick = () => { if (!session) openAuth("in"); else setMine(true); };
 $("nSearch").onclick = () => $("q").focus();
 $("nPost").onclick = () => { if (!session) openAuth("in"); else { window.scrollTo(0, 0); $("body")?.focus(); } };
+$("fab").onclick = () => $("nPost").onclick();
 $("bAuth").onclick = () => session ? sb.auth.signOut() : openAuth("in");
 
 (async function () {
