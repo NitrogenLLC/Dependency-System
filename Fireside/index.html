@@ -143,6 +143,11 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
 .sub+.note{padding-top:4px}
 .box button.row.tp{display:flex;gap:10px;align-items:flex-start}
 .av.sm{width:34px;height:34px;font-size:18px}.tpt{font-size:14px;overflow-wrap:anywhere;margin:1px 0}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.sw{width:38px;height:38px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}.sw:hover{transform:scale(1.08)}.sw.sel{border-color:#fff;box-shadow:0 0 0 3px #000 inset}
+.stat{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:#15171a;border:1px solid var(--line);font-size:14px}
+.det{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0;color:var(--dim)}.det span,.det a{display:inline-flex;align-items:center;gap:4px;color:var(--dim);text-decoration:none}.det a:hover{color:var(--blue2)}.det .ms{font-size:18px}
+.pinl{display:flex;align-items:center;gap:6px;padding:12px 16px 0;color:var(--dim);font-size:13px;font-weight:700}.pinl .ms{font-size:16px}
 </style>
 
 </head>
@@ -165,7 +170,7 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
     <label class="search" for="q"><span class="ms">search</span><input id="q" placeholder="Search people and posts" autocomplete="off"></label>
     <div class="box" id="trends"></div>
     <div class="box" id="suggest"></div>
-    <div class="foot">Fireside · build 12 · text-only posts, Markdown and links.</div>
+    <div class="foot">Fireside · build 13 · text-only posts, Markdown and links.</div>
   </aside>
 </div>
 <div class="bottom"><button data-p="home"><span class="ms">home</span>Home</button><button data-p="search"><span class="ms">search</span>Search</button><button data-p="profile"><span class="ms">person</span>Profile</button><button id="bMenu"><span class="ms">menu</span>Menu</button></div>
@@ -196,6 +201,8 @@ if (document.fonts) document.fonts.load('24px "Material Symbols Rounded"', "home
 const MAX = 1000;
 const SOCIALS = [["youtube","YouTube","https://www.youtube.com/@"],["github","GitHub","https://github.com/"],["snapchat","Snapchat","https://www.snapchat.com/add/"],["tiktok","TikTok","https://www.tiktok.com/@"],["instagram","Instagram","https://www.instagram.com/"],["facebook","Facebook","https://www.facebook.com/"],["x","X","https://x.com/"]];
 const EMOJIS = ["😀", "😃", "😄", "😁", "😆", "😅", "😂", "🤣", "🥲", "😊", "😇", "🙂", "😉", "😍", "🥰", "😘", "😎", "🤩", "🥳", "😏", "😴", "🤔", "🫡", "🤫", "🤭", "🙄", "😬", "😤", "😡", "🥶", "🥵", "🤯", "😱", "🤗", "🤠", "🥸", "🤓", "🧐", "😈", "👿", "💀", "☠️", "👻", "👽", "👾", "🤖", "🎃", "🥷", "🧙", "🧛", "🧟", "🧑\u200d🚀", "🧑\u200d🚒", "🧑\u200d🎤", "🦸", "🦹", "🐶", "🐱", "🐭", "🐹", "🐰", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🐸", "🐵", "🙈", "🐔", "🐧", "🐦", "🦅", "🦉", "🦇", "🐺", "🐗", "🐴", "🦄", "🐝", "🦋", "🐢", "🐍", "🐙", "🦑", "🦀", "🐠", "🐬", "🐳", "🦈", "🐊", "🦖", "🐉", "🦎", "🦂", "🕷️", "🌵", "🌲", "🌴", "🍀", "🌸", "🌻", "🌙", "⭐", "🌈", "🔥", "💧", "⚡", "❄️", "🌊", "🌋", "🏔️", "☀️", "☄️", "🍕", "🍔", "🌮", "🍣", "🍩", "🍪", "🍦", "🍓", "🍉", "🥑", "🌶️", "☕", "🍺", "🎮", "🎧", "🎸", "🎹", "🥁", "🎯", "🎲", "♟️", "🏀", "⚽", "🏈", "🏆", "🥇", "🚀", "✈️", "🚗", "🏍️", "🚁", "⚓", "🛡️", "⚔️", "🏴\u200d☠️", "🔮", "💎", "👑", "💰", "🔑", "🧠", "🦾", "💡", "📷", "🎬", "🔭", "🧲", "❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "💯", "✨", "💥", "🌀", "🔱", "☮️", "☯️", "🇺🇸"];
+const BANNERS = { ember: "linear-gradient(120deg,rgba(255,45,61,.75),rgba(47,107,255,.75))", ocean: "linear-gradient(120deg,#0b3d91,#00b4d8)", forest: "linear-gradient(120deg,#0f5132,#52b788)", royal: "linear-gradient(120deg,#3a0ca3,#b5179e)", sunset: "linear-gradient(120deg,#ff512f,#dd2476)", mono: "linear-gradient(120deg,#111,#5a5f66)", mint: "linear-gradient(120deg,#00b09b,#96c93d)", rose: "linear-gradient(120deg,#ee0979,#ff6a00)" };
+const AVBG = { dark: "#15171a", blue: "#2f6bff", red: "#ff2d3d", green: "#16a34a", purple: "#7c3aed", orange: "#f97316", teal: "#0d9488", pink: "#ec4899" };
 const mem = {};
 const safeStorage = {
   getItem: k => { try { return localStorage.getItem(k); } catch { return mem[k] ?? null; } },
@@ -216,8 +223,8 @@ const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) 
 const icon = n => el("span", "ms", n);
 const dn = p => (p && (p.display_name || p.username)) || "unknown";
 const myName = () => profile ? profile.username : "";
-function av(name, emoji) { const d = el("div", "av" + (emoji ? " emo" : ""));
-  if (emoji) d.textContent = emoji; else { d.textContent = (name || "?")[0].toUpperCase(); let h = 0; for (const c of name || "") h = (h * 31 + c.charCodeAt(0)) % 360;
+function av(name, emoji, bg) { const d = el("div", "av" + (emoji ? " emo" : ""));
+  if (emoji) { d.textContent = emoji; if (bg && AVBG[bg]) d.style.background = AVBG[bg]; } else { d.textContent = (name || "?")[0].toUpperCase(); let h = 0; for (const c of name || "") h = (h * 31 + c.charCodeAt(0)) % 360;
     d.style.background = ["#2f6bff","#ff2d3d","#1a1a1a"][h % 3]; if (h % 3 === 2) d.style.border = "1px solid #fff"; } return d; }
 function badge() { const i = new Image(); i.className = "vbadge"; i.src = VB; i.alt = "Verified"; i.title = "Verified"; return i; }
 
@@ -263,13 +270,16 @@ function actions(p) {
 }
 function postEl(p, big) {
   const pr = p.profiles || {}, un = pr.username || "unknown", art = el("article", "post" + (big ? " big" : ""));
-  const a = av(dn(pr), pr.avatar); a.style.cursor = "pointer"; a.onclick = () => go("profile/" + un);
+  const a = av(dn(pr), pr.avatar, pr.avatar_bg); a.style.cursor = "pointer"; a.onclick = () => go("profile/" + un);
   const c = el("div", "c"), meta = el("div", "meta"), nm = el("span", "nm", dn(pr)); nm.onclick = a.onclick; meta.append(nm);
   if (pr.verified) meta.append(badge());
   meta.append(el("span", "", "@" + un + " · " + ago(p.created_at)));
   if (session && p.user_id === session.user.id) { const d = el("button", "del", "Delete");
     d.onclick = async () => { if (!d.dataset.s) { d.dataset.s = 1; d.textContent = "Confirm?"; return; }
       const { error } = await sb.from("posts").delete().eq("id", p.id); if (!error) { await loadPosts(); if (/^(profile|post)/.test(getRoute())) route(); } };
+    if (!p.parent_id && /^profile/.test(getRoute()) && profile) { const pinned = profile.pinned_post_id === p.id, pb = el("button", "del", pinned ? "Unpin" : "Pin"); d.style.marginLeft = "0";
+      pb.onclick = async () => { const { error } = await sb.from("profiles").update({ pinned_post_id: pinned ? null : p.id }).eq("id", session.user.id); if (!error) { await loadProfile(); route(); } };
+      meta.append(pb); }
     meta.append(d); }
   const body = el("div", "md"); body.innerHTML = md(p.body); linkify(body); c.append(meta, body, actions(p)); art.append(a, c);
   art.onclick = e => { const t = e.target.closest("a.tg"); if (t) { e.preventDefault(); go(t.dataset.r); return; } if (!e.target.closest("a,button,.nm")) go("post/" + p.id); };
@@ -287,7 +297,7 @@ function renderFeed() {
 function renderSide() { fillTrends($("trends")); fillSuggest($("suggest"), 3); }
 async function withProfiles(list) {
   const ids = [...new Set(list.map(x => x.user_id))]; if (!ids.length) return;
-  const { data } = await sb.from("profiles").select("id,username,display_name,avatar,verified").in("id", ids);
+  const { data } = await sb.from("profiles").select("*").in("id", ids);
   const by = {}; (data || []).forEach(u => by[u.id] = u); list.forEach(x => x.profiles = by[x.user_id] || null);
 }
 const PSEL = "id,body,created_at,user_id,parent_id,likes(count)";
@@ -301,7 +311,7 @@ async function loadPosts() {
   degraded = false;
   if (res.error) { const res0 = res.error; res = await sb.from("posts").select("id,body,created_at,user_id").order("created_at", { ascending: false }).limit(100); degraded = !res.error; if (degraded) degradedWhy = res0.message; }
   const { data, error } = res; loaded = true;
-  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 12]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
+  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 13]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
   await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = data; renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
 }
 async function loadProfile() { profile = null; sugCache = null;
@@ -340,15 +350,19 @@ async function renderProfile(name) {
   if (!p) { m.append(note("This account doesn't exist", "Try searching for another callsign.")); return; }
   $("pTitle").textContent = dn(p);
   const own = session && p.id === session.user.id, ph = el("div", "ph"), r1 = el("div", "row1");
-  const big = el("div", "big", p.avatar || dn(p)[0].toUpperCase()); r1.append(big);
+  const big = el("div", "big", p.avatar || dn(p)[0].toUpperCase()); if (p.avatar && AVBG[p.avatar_bg]) big.style.background = AVBG[p.avatar_bg]; r1.append(big);
   if (own) { const e = el("button", "pill ghost", "Edit profile"); e.onclick = () => go("settings"); r1.append(e); } else { const fb = followBtn(p.id); if (fb) r1.append(fb); }
   const h = el("h2"); h.append(dn(p)); if (p.verified) h.append(badge());
-  ph.append(r1, h, el("div", "un", "@" + p.username));
+  ph.append(r1, h, el("div", "un", "@" + p.username + (p.pronouns ? " \u00b7 " + p.pronouns : ""))); if (p.status) ph.append(el("div", "stat", p.status));
   if (p.bio) ph.append(el("div", "bio", p.bio));
   const soc = el("div", "soc"); for (const [k, label, base] of SOCIALS) if (p[k] && /^[A-Za-z0-9._-]{1,40}$/.test(p[k])) { const a = el("a", "", label); a.href = base + p[k]; a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; soc.append(a); }
   if (soc.children.length) ph.append(soc);
+  const det = el("div", "det");
+  if (p.location) { const x = el("span"); x.append(icon("location_on"), p.location); det.append(x); }
+  if (p.website && /^https?:\/\/[^\s<>"]{1,200}$/.test(p.website)) { const a = el("a"); a.href = p.website; a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; a.append(icon("link"), p.website.replace(/^https?:\/\//, "").replace(/\/$/, "")); det.append(a); }
+  if (det.children.length) ph.append(det);
   const j = el("div", "joined", "Joined " + new Date(p.created_at).toLocaleDateString(undefined, { month: "long", year: "numeric" })); ph.append(j); profileStats(ph, p);
-  m.append(el("div", "cover"), ph);
+  const cv = el("div", "cover"); if (BANNERS[p.banner]) cv.style.background = BANNERS[p.banner]; m.append(cv, ph);
   const f = el("div"); m.append(f);
   let lr = await sb.from("posts").select(PSEL).eq("user_id", p.id).is("parent_id", null).order("created_at", { ascending: false }).limit(100);
   if (lr.error) lr = await sb.from("posts").select("id,body,created_at,user_id").eq("user_id", p.id).order("created_at", { ascending: false }).limit(100);
@@ -356,7 +370,11 @@ async function renderProfile(name) {
   const list = lr.data;
   await Promise.all([loadMyLikes(list || []), withReplyCounts(list || [])]); if (my !== rid) return; j.textContent += " · " + (list || []).length + ((list || []).length === 1 ? " post" : " posts");
   if (!list || !list.length) f.append(note("No posts yet", own ? "Say something from Home." : "Nothing here yet."));
-  else list.forEach(x => { x.profiles = p; f.append(postEl(x)); });
+  else { let pin = null;
+    if (p.pinned_post_id) { pin = list.find(x => x.id === p.pinned_post_id) || null;
+      if (!pin) { const pr = await sb.from("posts").select(PSEL).eq("id", p.pinned_post_id).maybeSingle(); pin = pr.data; if (pin) await Promise.all([loadMyLikes([pin]), withReplyCounts([pin])]); } }
+    if (pin) { pin.profiles = p; const lab = el("div", "pinl"); lab.append(icon("push_pin"), "Pinned"); f.append(lab, postEl(pin)); }
+    list.filter(x => !pin || x.id !== pin.id).forEach(x => { x.profiles = p; f.append(postEl(x)); }); }
 }
 const g1 = s => { s = (s || "").trim(); if (!s) return ""; return (window.Intl && Intl.Segmenter) ? [...new Intl.Segmenter().segment(s)][0].segment : Array.from(s)[0]; };
 const hnd = v => (v || "").trim().replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop().replace(/^@/, "");
@@ -373,25 +391,39 @@ function renderSettings() {
     const { error } = await sb.from("profiles").update({ avatar: sel || null }).eq("id", session.user.id);
     msg.style.color = error ? "" : "var(--ok)"; msg.textContent = error ? error.message : "Profile picture saved.";
     if (!error) { await loadProfile(); loadPosts(); } }, 350); };
-  const pick = e => { sel = e; prev.textContent = sel || dn(profile)[0].toUpperCase(); mark(); autosave(); };
+  const pick = e => { sel = e; prev.textContent = sel || dn(profile)[0].toUpperCase(); mark(); applyPrev(); autosave(); };
   EMOJIS.forEach(e => { const b = el("button", "", e); b.type = "button"; b.onclick = () => { cu.value = ""; pick(e); }; grid.append(b); });
   cu.oninput = () => { const e = g1(cu.value); if (e) pick(e); }; f.append(grid); mark();
+  const swatchRow = (map, cur, onPick) => { const w = el("div", "swatches"); const paint = () => w.querySelectorAll("button").forEach(b => b.classList.toggle("sel", b.dataset.k === cur()));
+    Object.entries(map).forEach(([k, c]) => { const b = el("button", "sw"); b.type = "button"; b.dataset.k = k; b.title = k; b.setAttribute("aria-label", k); b.style.background = c; b.onclick = () => { onPick(k); paint(); }; w.append(b); }); paint(); return w; };
+  let abg = AVBG[profile.avatar_bg] ? profile.avatar_bg : "dark", ban = BANNERS[profile.banner] ? profile.banner : "ember";
+  const applyPrev = () => { prev.style.background = sel ? AVBG[abg] : ""; }; applyPrev();
+  f.append(el("h3", "", "Picture color"), swatchRow(AVBG, () => abg, k => { abg = k; applyPrev(); }));
+  const bp = el("div", "cover"); bp.style.cssText = "height:72px;border-radius:12px;margin:8px 0"; const setBp = () => bp.style.background = BANNERS[ban]; setBp();
+  f.append(el("h3", "", "Banner"), bp, swatchRow(BANNERS, () => ban, k => { ban = k; setBp(); }));
   f.append(el("h3", "", "About you"));
   const lab = (t, for_) => { const l = el("label", "", t); l.htmlFor = for_; return l; };
   const nick = el("input"); nick.id = "sNick"; nick.maxLength = 30; nick.value = profile.display_name || ""; nick.placeholder = profile.username;
-  const bio = el("textarea"); bio.id = "sBio"; bio.maxLength = 160; bio.value = profile.bio || ""; bio.placeholder = "Tell people about yourself";
-  const bc = el("div", "count", ""); bc.style.cssText = "text-align:right;color:var(--dim);font-size:13px"; const upd = () => bc.textContent = bio.value.length + "/160"; bio.oninput = upd; upd();
+  const bio = el("textarea"); bio.id = "sBio"; bio.maxLength = 250; bio.value = profile.bio || ""; bio.placeholder = "Tell people about yourself";
+  const bc = el("div", "count", ""); bc.style.cssText = "text-align:right;color:var(--dim);font-size:13px"; const upd = () => bc.textContent = bio.value.length + "/250"; bio.oninput = upd; upd();
   f.append(lab("Nickname", "sNick"), nick, lab("Bio", "sBio"), bio, bc);
+  const mkI = (id, max, val, ph) => { const i = el("input"); i.id = id; i.maxLength = max; i.value = val || ""; i.placeholder = ph; return i; };
+  const pro = mkI("sPro", 20, profile.pronouns, "e.g. they/them"), loc = mkI("sLoc", 30, profile.location, "City, Country"), sta = mkI("sSta", 60, profile.status, "What are you up to?"), web = mkI("sWeb", 200, profile.website, "https://yoursite.com");
+  const g2 = el("div", "grid2"), wA = el("div"), wB = el("div"); wA.append(lab("Pronouns", "sPro"), pro); wB.append(lab("Location", "sLoc"), loc); g2.append(wA, wB);
+  f.append(lab("Status", "sSta"), sta, g2, lab("Website", "sWeb"), web);
   f.append(el("h3", "", "Socials"), el("div", "un", "Just your handle (or paste your profile link)."));
   const g = el("div", "grid2"), ins = {};
   for (const [k, label] of SOCIALS) { const w = el("div"), i = el("input"); i.id = "s_" + k; i.value = profile[k] || ""; i.placeholder = "@handle"; i.maxLength = 120; ins[k] = i; w.append(lab(label, i.id), i); g.append(w); }
   f.append(g);
   const msg = el("div", "msg"); msg.setAttribute("role", "alert"); const save = el("button", "pill", "Save changes"); save.style.marginTop = "18px";
   save.onclick = async () => {
-    const patch = { display_name: nick.value.trim() || null, bio: bio.value.trim() || null, avatar: sel || null }; msg.style.color = ""; msg.textContent = "";
+    let site = web.value.trim(); if (site && !/^https?:\/\//i.test(site)) site = "https://" + site;
+    if (site && !/^https?:\/\/[^\s<>"]{1,200}$/.test(site)) { msg.style.color = ""; msg.textContent = "Website must be a valid link."; return; }
+    const patch = { display_name: nick.value.trim() || null, bio: bio.value.trim() || null, avatar: sel || null, avatar_bg: abg || null, banner: ban || null,
+      pronouns: pro.value.trim() || null, status: sta.value.trim() || null, location: loc.value.trim() || null, website: site || null }; msg.style.color = ""; msg.textContent = "";
     for (const [k, label] of SOCIALS) { const h = hnd(ins[k].value); if (!/^[A-Za-z0-9._-]{0,40}$/.test(h)) { msg.textContent = label + " handle can only use letters, numbers, . _ -"; return; } patch[k] = h || null; }
     save.disabled = true; const { error } = await sb.from("profiles").update(patch).eq("id", session.user.id); save.disabled = false;
-    if (error) { msg.textContent = error.message; return; }
+    if (error) { msg.textContent = /column|schema cache/i.test(error.message) ? "Run the latest fireside-setup.sql in Supabase to enable the new profile options." : error.message; return; }
     msg.style.color = "var(--ok)"; msg.textContent = "Saved."; await loadProfile(); loadPosts();
   };
   f.append(save, msg);
@@ -457,7 +489,7 @@ function personRow(u) {
   const r = el("div", "person"), c = el("div"), l = el("div", "meta"); c.style.cssText = "flex:1;min-width:0";
   const nm = el("b", "", dn(u)); nm.style.color = "var(--text)"; l.append(nm); if (u.verified) l.append(badge()); l.append(el("span", "", "@" + u.username)); c.append(l);
   if (u.bio) { const b = el("div", "", u.bio); b.style.cssText = "font-size:14px;color:var(--dim);overflow-wrap:anywhere"; c.append(b); }
-  r.append(av(dn(u), u.avatar), c); const fb = followBtn(u.id); if (fb) r.append(fb);
+  r.append(av(dn(u), u.avatar, u.avatar_bg), c); const fb = followBtn(u.id); if (fb) r.append(fb);
   r.onclick = () => go("profile/" + u.username); return r;
 }
 function fillTrends(host) {
@@ -472,14 +504,14 @@ function fillTrends(host) {
   const sc = p => cnt(p.likes) * 2 + cnt(p.replies) * 3, hot = src.filter(p => sc(p) > 0).sort((a, b) => sc(b) - sc(a)).slice(0, 3);
   if (!hot.length) host.append(el("div", "note", "Posts with likes and replies show up here."));
   for (const p of hot) { const pr = p.profiles || {}, t = (p.body || "").replace(/[#*_`>\[\]()!]/g, "").replace(/\s+/g, " ").trim(), n = cnt(p.likes), c = cnt(p.replies);
-    const b = el("button", "row tp"), a = av(dn(pr), pr.avatar), box = el("div"), who = el("div", "meta"); a.classList.add("sm"); box.style.minWidth = "0";
+    const b = el("button", "row tp"), a = av(dn(pr), pr.avatar, pr.avatar_bg), box = el("div"), who = el("div", "meta"); a.classList.add("sm"); box.style.minWidth = "0";
     const nm = el("b", "", dn(pr)); nm.style.display = "inline"; who.append(nm); if (pr.verified) who.append(badge());
     box.append(who, el("div", "tpt", t.length > 90 ? t.slice(0, 90) + "\u2026" : t), el("small", "", n + (n === 1 ? " like" : " likes") + " \u00b7 " + c + (c === 1 ? " reply" : " replies")));
     b.append(a, box); b.onclick = () => go("post/" + p.id); host.append(b); }
 }
 let sugCache = null;
 async function fillSuggest(host, n) {
-  if (!sugCache || Date.now() - sugCache.t > 8000) { const { data } = await sb.from("profiles").select("id,username,display_name,avatar,verified,bio").limit(60); sugCache = { t: Date.now(), data: data || [] }; }
+  if (!sugCache || Date.now() - sugCache.t > 8000) { const { data } = await sb.from("profiles").select("*").limit(60); sugCache = { t: Date.now(), data: data || [] }; }
   const by = {}; posts.forEach(p => by[p.user_id] = (by[p.user_id] || 0) + 1); const score = u => (u.verified ? 1000 : 0) + (by[u.id] || 0) * 10;
   const list = sugCache.data.filter(u => !(session && u.id === session.user.id) && !myFollowing.has(u.id)).sort((a, b) => score(b) - score(a)).slice(0, n);
   host.innerHTML = ""; host.append(el("h2", "", "You might like"));
@@ -505,7 +537,7 @@ async function renderFollowList(kind, name) {
   if (error) { m.append(note("Following isn't set up yet", "Run the latest fireside-setup.sql in Supabase.")); return; }
   const ids = (rows || []).map(r => r[other]);
   if (!ids.length) { m.append(note(kind === "followers" ? "No followers yet" : "Not following anyone yet", "")); return; }
-  const { data: ppl } = await sb.from("profiles").select("id,username,display_name,avatar,verified,bio").in("id", ids); if (my !== rid) return;
+  const { data: ppl } = await sb.from("profiles").select("*").in("id", ids); if (my !== rid) return;
   const by = {}; (ppl || []).forEach(u => by[u.id] = u); ids.forEach(i => { if (by[i]) m.append(personRow(by[i])); });
 }
 async function renderTag(tag) {
@@ -522,14 +554,14 @@ async function renderTag(tag) {
 async function signOut() { await sb.auth.signOut(); go("home"); }
 function renderChip() {
   const c = $("chip"); c.innerHTML = "";
-  if (session) { const b = el("button", "chip"); b.append(av(myName(), profile && profile.avatar));
+  if (session) { const b = el("button", "chip"); b.append(av(myName(), profile && profile.avatar, profile && profile.avatar_bg));
     const t = el("div"); t.append(el("b", "", dn(profile)), el("small", "", "@" + myName())); b.append(t, icon("more_horiz")); b.lastChild.classList.add("more"); b.onclick = openMenu; c.append(b); }
   else { const w = el("div", "authbtns"), a = el("button", "pill", "Sign in"), s = el("button", "pill ghost", "Create account"); a.style.height = s.style.height = "44px"; a.onclick = () => openAuth("in"); s.onclick = () => openAuth("up"); w.append(a, s); c.append(w); }
 }
 function openMenu() {
   const m = $("menu"); if (!m.hidden) { m.hidden = true; return; } m.innerHTML = "";
   const add = (ic, text, fn, cls) => { const b = el("button", cls || ""); b.append(icon(ic), el("span", "", text)); b.onclick = () => { m.hidden = true; fn(); }; m.append(b); };
-  if (session) { const h = el("div", "mh"), t = el("div"); t.append(el("b", "", dn(profile)), el("small", "", "@" + myName())); h.append(av(myName(), profile && profile.avatar), t); m.append(h);
+  if (session) { const h = el("div", "mh"), t = el("div"); t.append(el("b", "", dn(profile)), el("small", "", "@" + myName())); h.append(av(myName(), profile && profile.avatar, profile && profile.avatar_bg), t); m.append(h);
     add("person", "View profile", () => go("profile")); add("tune", "Edit profile & settings", () => go("settings")); m.append(document.createElement("hr")); add("logout", "Log out @" + myName(), signOut, "out"); }
   else { add("login", "Sign in", () => openAuth("in")); add("person_add", "Create account", () => openAuth("up")); }
   m.hidden = false;
@@ -561,7 +593,7 @@ function banner() {
 
 
 function composer(parent) {
-  const c = document.createElement("div"); c.className = "comp"; c.append(av(myName(), profile && profile.avatar));
+  const c = document.createElement("div"); c.className = "comp"; c.append(av(myName(), profile && profile.avatar, profile && profile.avatar_bg));
   const b = document.createElement("div"); b.className = "body";
   b.innerHTML = `<textarea id="body" rows="2" placeholder="${parent ? "Post your reply" : "What's happening?"}" aria-label="Post text"></textarea>
    <div class="prev md" id="pv" hidden></div>
