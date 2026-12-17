@@ -155,7 +155,7 @@ dialog input:focus{border-color:var(--blue);outline:0}
     <label class="search" for="q"><span class="ms">search</span><input id="q" placeholder="Search people and posts" autocomplete="off"></label>
     <div class="box" id="trends"></div>
     <div class="box" id="people"></div>
-    <div class="foot">Fireside · build 7 · text-only posts, Markdown and links.</div>
+    <div class="foot">Fireside · build 8 · text-only posts, Markdown and links.</div>
   </aside>
 </div>
 <div class="bottom"><button data-p="home"><span class="ms">home</span>Home</button><button data-p="search"><span class="ms">search</span>Search</button><button data-p="profile"><span class="ms">person</span>Profile</button><button id="bMenu"><span class="ms">menu</span>Menu</button></div>
@@ -193,7 +193,7 @@ const safeStorage = {
   removeItem: k => { try { localStorage.removeItem(k); } catch { delete mem[k]; } }
 };
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storage: safeStorage } });
-let loaded = false, dismissed = false, session = null, profile = null, posts = [], mode = "in", q = "", pv = false, rid = 0;
+let degraded = false, loaded = false, dismissed = false, session = null, profile = null, posts = [], mode = "in", q = "", pv = false, rid = 0;
 
 DOMPurify.addHook("afterSanitizeAttributes", n => { if (n.tagName === "A") { n.setAttribute("target","_blank"); n.setAttribute("rel","noopener noreferrer nofollow"); } });
 const md = t => { try { return DOMPurify.sanitize(marked.parse(t, { breaks: true, gfm: true }), {
@@ -261,6 +261,7 @@ const note = (h, t) => { const n = el("div", "note"); n.append(el("b", "", h), e
 function renderFeed() {
   const f = $("feed"); if (!f) return; f.innerHTML = "";
   if (!loaded) { f.innerHTML = '<div class="sk"></div>'.repeat(3); return; }
+  if (degraded) { const d = el("div", "note err", "Likes and replies are off until you run the latest fireside-setup.sql in Supabase."); d.style.padding = "12px 16px"; f.append(d); }
   if (!posts.length) { f.append(note("No posts yet", "Be the first to start the conversation.")); return; }
   posts.forEach(p => f.append(postEl(p)));
 }
@@ -284,9 +285,11 @@ const PSEL = "id,body,created_at,user_id,parent_id,likes(count),replies:posts!po
 async function loadMyLikes(list) { if (!session || !list.length) return;
   const { data } = await sb.from("likes").select("post_id").eq("user_id", session.user.id).in("post_id", list.map(x => x.id)); (data || []).forEach(r => myLikes.add(r.post_id)); }
 async function loadPosts() {
-  const { data, error } = await sb.from("posts").select(PSEL).is("parent_id", null).order("created_at", { ascending: false }).limit(100);
-  loaded = true;
-  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 7]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
+  let res = await sb.from("posts").select(PSEL).is("parent_id", null).order("created_at", { ascending: false }).limit(100);
+  degraded = false;
+  if (res.error) { res = await sb.from("posts").select("id,body,created_at,user_id").order("created_at", { ascending: false }).limit(100); degraded = !res.error; }
+  const { data, error } = res; loaded = true;
+  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 8]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
   await Promise.all([withProfiles(data), loadMyLikes(data)]); posts = data; renderFeed(); renderSide();
 }
 async function loadProfile() { profile = null;
@@ -452,7 +455,7 @@ function composer(parent) {
   ta.oninput = upd; upd();
   const post = async () => { if (send.disabled) return; send.disabled = true;
     const mE = b.querySelector("#pMsg");
-    const { data: ins, error } = await sb.from("posts").insert({ body: ta.value.trim(), parent_id: parent || null }).select("id").single();
+    const { data: ins, error } = await sb.from("posts").insert(parent ? { body: ta.value.trim(), parent_id: parent } : { body: ta.value.trim() }).select("id").single();
     if (error) { mE.textContent = error.message; upd(); return; }
     ta.value = ""; mE.textContent = ""; if (pv) tg.click(); upd(); if (parent) { route(); loadPosts(); return; } await loadPosts();
     if (ins && !posts.some(x => x.id === ins.id)) mE.textContent = "Posted, but the feed can't read it back. Run fireside-setup.sql in Supabase.";
