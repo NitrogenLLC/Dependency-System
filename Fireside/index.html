@@ -139,6 +139,10 @@ dialog input:focus{border-color:var(--blue);outline:0}
 .pill.fol.on:hover{border-color:var(--red);color:#ff7b85}
 .box button.row b{display:block;font-size:15px;font-weight:700}.box .person{padding:12px 16px}
 a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underline}
+.sub{padding:10px 16px 2px;color:var(--dim);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sub+.note{padding-top:4px}
+.box button.row.tp{display:flex;gap:10px;align-items:flex-start}
+.av.sm{width:34px;height:34px;font-size:18px}.tpt{font-size:14px;overflow-wrap:anywhere;margin:1px 0}
 </style>
 
 </head>
@@ -161,7 +165,7 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
     <label class="search" for="q"><span class="ms">search</span><input id="q" placeholder="Search people and posts" autocomplete="off"></label>
     <div class="box" id="trends"></div>
     <div class="box" id="suggest"></div>
-    <div class="foot">Fireside · build 11 · text-only posts, Markdown and links.</div>
+    <div class="foot">Fireside · build 12 · text-only posts, Markdown and links.</div>
   </aside>
 </div>
 <div class="bottom"><button data-p="home"><span class="ms">home</span>Home</button><button data-p="search"><span class="ms">search</span>Search</button><button data-p="profile"><span class="ms">person</span>Profile</button><button id="bMenu"><span class="ms">menu</span>Menu</button></div>
@@ -297,10 +301,10 @@ async function loadPosts() {
   degraded = false;
   if (res.error) { const res0 = res.error; res = await sb.from("posts").select("id,body,created_at,user_id").order("created_at", { ascending: false }).limit(100); degraded = !res.error; if (degraded) degradedWhy = res0.message; }
   const { data, error } = res; loaded = true;
-  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 11]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
+  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 12]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
   await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = data; renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
 }
-async function loadProfile() { profile = null;
+async function loadProfile() { profile = null; sugCache = null;
   if (session) { const { data } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle(); profile = data; } renderChip(); }
 
 // ---------- pages ----------
@@ -365,7 +369,11 @@ function renderSettings() {
   const row = el("div", "pickrow"), prev = el("div", "big", sel || dn(profile)[0].toUpperCase()); const cu = el("input"); cu.placeholder = "Or type any emoji"; cu.maxLength = 12; cu.setAttribute("aria-label", "Custom emoji");
   row.append(prev, cu); f.append(row);
   const grid = el("div", "emogrid"); const mark = () => grid.querySelectorAll("button").forEach(b => b.classList.toggle("sel", b.textContent === sel));
-  const pick = e => { sel = e; prev.textContent = sel || dn(profile)[0].toUpperCase(); mark(); };
+  let at; const autosave = () => { clearTimeout(at); at = setTimeout(async () => {
+    const { error } = await sb.from("profiles").update({ avatar: sel || null }).eq("id", session.user.id);
+    msg.style.color = error ? "" : "var(--ok)"; msg.textContent = error ? error.message : "Profile picture saved.";
+    if (!error) { await loadProfile(); loadPosts(); } }, 350); };
+  const pick = e => { sel = e; prev.textContent = sel || dn(profile)[0].toUpperCase(); mark(); autosave(); };
   EMOJIS.forEach(e => { const b = el("button", "", e); b.type = "button"; b.onclick = () => { cu.value = ""; pick(e); }; grid.append(b); });
   cu.oninput = () => { const e = g1(cu.value); if (e) pick(e); }; f.append(grid); mark();
   f.append(el("h3", "", "About you"));
@@ -457,15 +465,21 @@ function fillTrends(host) {
   const now = Date.now(), recent = posts.filter(p => now - new Date(p.created_at) < 7 * 864e5), src = recent.length ? recent : posts, tags = {};
   for (const p of src) { const seen = new Set(); (p.body.match(/(^|[^\w&\/])#[A-Za-z]\w{1,29}/g) || []).forEach(t => { const k = t.replace(/^[^#]*/, "").toLowerCase(); if (!seen.has(k)) { seen.add(k); tags[k] = (tags[k] || 0) + 1; } }); }
   const top = Object.entries(tags).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  for (const [k, v] of top) { const b = el("button", "row"); b.append(el("small", "", "Trending"), el("b", "", k), el("small", "", v + (v === 1 ? " post" : " posts"))); b.onclick = () => go("tag/" + k.slice(1)); host.append(b); }
-  const hot = posts.filter(p => cnt(p.likes) > 0).sort((a, b) => cnt(b.likes) - cnt(a.likes)).slice(0, 2);
-  for (const p of hot) { const t = (p.body || "").replace(/[#*_`>\[\]()!]/g, "").replace(/\s+/g, " ").trim(), n = cnt(p.likes), b = el("button", "row");
-    b.append(el("small", "", "Popular post \u00b7 @" + (p.profiles?.username || "unknown")), el("b", "", t.length > 70 ? t.slice(0, 70) + "\u2026" : t), el("small", "", n + (n === 1 ? " like" : " likes"))); b.onclick = () => go("post/" + p.id); host.append(b); }
-  if (!top.length && !hot.length) host.append(el("div", "note", "Use #hashtags in posts and they show up here."));
+  host.append(el("div", "sub", "Trends"));
+  if (!top.length) host.append(el("div", "note", "Use #hashtags in posts and they show up here."));
+  for (const [k, v] of top) { const b = el("button", "row"); b.append(el("b", "", k), el("small", "", v + (v === 1 ? " post" : " posts"))); b.onclick = () => go("tag/" + k.slice(1)); host.append(b); }
+  host.append(el("div", "sub", "Trending posts"));
+  const sc = p => cnt(p.likes) * 2 + cnt(p.replies) * 3, hot = src.filter(p => sc(p) > 0).sort((a, b) => sc(b) - sc(a)).slice(0, 3);
+  if (!hot.length) host.append(el("div", "note", "Posts with likes and replies show up here."));
+  for (const p of hot) { const pr = p.profiles || {}, t = (p.body || "").replace(/[#*_`>\[\]()!]/g, "").replace(/\s+/g, " ").trim(), n = cnt(p.likes), c = cnt(p.replies);
+    const b = el("button", "row tp"), a = av(dn(pr), pr.avatar), box = el("div"), who = el("div", "meta"); a.classList.add("sm"); box.style.minWidth = "0";
+    const nm = el("b", "", dn(pr)); nm.style.display = "inline"; who.append(nm); if (pr.verified) who.append(badge());
+    box.append(who, el("div", "tpt", t.length > 90 ? t.slice(0, 90) + "\u2026" : t), el("small", "", n + (n === 1 ? " like" : " likes") + " \u00b7 " + c + (c === 1 ? " reply" : " replies")));
+    b.append(a, box); b.onclick = () => go("post/" + p.id); host.append(b); }
 }
 let sugCache = null;
 async function fillSuggest(host, n) {
-  if (!sugCache || Date.now() - sugCache.t > 30000) { const { data } = await sb.from("profiles").select("id,username,display_name,avatar,verified,bio").limit(60); sugCache = { t: Date.now(), data: data || [] }; }
+  if (!sugCache || Date.now() - sugCache.t > 8000) { const { data } = await sb.from("profiles").select("id,username,display_name,avatar,verified,bio").limit(60); sugCache = { t: Date.now(), data: data || [] }; }
   const by = {}; posts.forEach(p => by[p.user_id] = (by[p.user_id] || 0) + 1); const score = u => (u.verified ? 1000 : 0) + (by[u.id] || 0) * 10;
   const list = sugCache.data.filter(u => !(session && u.id === session.user.id) && !myFollowing.has(u.id)).sort((a, b) => score(b) - score(a)).slice(0, n);
   host.innerHTML = ""; host.append(el("h2", "", "You might like"));
