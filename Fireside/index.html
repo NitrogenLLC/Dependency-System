@@ -127,6 +127,12 @@ dialog input:focus{border-color:var(--blue);outline:0}
 .sh{padding:14px 16px 6px;font-weight:800;font-size:18px}
 .authbtns{display:grid;gap:8px;width:100%}.chip .more{margin-left:auto;color:var(--dim)}
 .sbox{padding:12px 16px 0}.sbox input{width:100%;background:var(--panel);border:1px solid transparent;border-radius:999px;padding:13px 18px;font-size:16px;outline:0}.sbox input:focus{border-color:var(--blue)}
+.post{cursor:pointer}.post.big{border-bottom:1px solid var(--line)}.post.big .md{font-size:19px}
+.acts{display:flex;gap:30px;margin-top:6px;color:var(--dim)}
+.act{background:none;border:0;display:flex;align-items:center;gap:6px;color:inherit;padding:5px 9px;margin-left:-9px;border-radius:999px;font-size:13px;min-width:52px}
+.act .ms{font-size:20px}.act:hover{color:var(--blue2);background:rgba(47,107,255,.14)}
+.act.like:hover{color:var(--red);background:rgba(255,45,61,.14)}.act.liked{color:var(--red)}
+.act.liked .ms{font-variation-settings:'FILL' 1,'wght' 400}
 </style>
 
 </head>
@@ -216,23 +222,40 @@ function renderMain() { route(); }
 function route() {
   const [page, arg] = getRoute().split("/"); setNav(page);
   if (page === "profile") return renderProfile(arg || (session ? myName() : ""));
+  if (page === "post") return renderPost(arg);
   if (page === "settings") return renderSettings();
   if (page === "search") return renderSearch();
   renderHome();
 }
 
 // ---------- posts ----------
-function postEl(p) {
-  const pr = p.profiles || {}, un = pr.username || "unknown", art = el("article", "post");
+const cnt = a => (a && a[0] && a[0].count) || 0;
+const myLikes = new Set();
+function actions(p) {
+  const w = el("div", "acts"), n = el("span"); if (p._likes === undefined) p._likes = cnt(p.likes);
+  const rep = el("button", "act"); rep.title = "Reply"; rep.append(icon("chat_bubble"), el("span", "", cnt(p.replies) || "")); rep.onclick = () => go("post/" + p.id);
+  const lk = el("button", "act like"); lk.title = "Like"; lk.append(icon("favorite"), n);
+  const paint = () => { lk.classList.toggle("liked", myLikes.has(p.id)); n.textContent = p._likes || ""; }; paint();
+  lk.onclick = async () => { if (!session) { openAuth("in"); return; } lk.disabled = true; const had = myLikes.has(p.id);
+    if (had) { myLikes.delete(p.id); p._likes--; } else { myLikes.add(p.id); p._likes++; } paint();
+    const { error } = had ? await sb.from("likes").delete().eq("post_id", p.id).eq("user_id", session.user.id) : await sb.from("likes").insert({ post_id: p.id });
+    if (error) { if (had) { myLikes.add(p.id); p._likes++; } else { myLikes.delete(p.id); p._likes--; } paint(); }
+    lk.disabled = false; };
+  w.append(rep, lk); return w;
+}
+function postEl(p, big) {
+  const pr = p.profiles || {}, un = pr.username || "unknown", art = el("article", "post" + (big ? " big" : ""));
   const a = av(dn(pr), pr.avatar); a.style.cursor = "pointer"; a.onclick = () => go("profile/" + un);
   const c = el("div", "c"), meta = el("div", "meta"), nm = el("span", "nm", dn(pr)); nm.onclick = a.onclick; meta.append(nm);
   if (pr.verified) meta.append(badge());
   meta.append(el("span", "", "@" + un + " · " + ago(p.created_at)));
   if (session && p.user_id === session.user.id) { const d = el("button", "del", "Delete");
     d.onclick = async () => { if (!d.dataset.s) { d.dataset.s = 1; d.textContent = "Confirm?"; return; }
-      const { error } = await sb.from("posts").delete().eq("id", p.id); if (!error) { await loadPosts(); if (getRoute().startsWith("profile")) route(); } };
+      const { error } = await sb.from("posts").delete().eq("id", p.id); if (!error) { await loadPosts(); if (/^(profile|post)/.test(getRoute())) route(); } };
     meta.append(d); }
-  const body = el("div", "md"); body.innerHTML = md(p.body); c.append(meta, body); art.append(a, c); return art;
+  const body = el("div", "md"); body.innerHTML = md(p.body); c.append(meta, body, actions(p)); art.append(a, c);
+  art.onclick = e => { if (!e.target.closest("a,button,.nm")) go("post/" + p.id); };
+  return art;
 }
 const note = (h, t) => { const n = el("div", "note"); n.append(el("b", "", h), el("span", "", t)); return n; };
 function renderFeed() {
@@ -252,11 +275,14 @@ function renderSide() {
   fill("trends", "What's happening", top(tags), k => { q = k; $("q").value = k; go("search"); }, k => k, "Hashtags in posts show up here.");
   fill("people", "Active callsigns", top(people), k => go("profile/" + k), k => "@" + k, "No one has posted yet.");
 }
+const PSEL = "id,body,created_at,user_id,parent_id,profiles(username,display_name,avatar,verified),likes(count),replies:posts!posts_parent_id_fkey(count)";
+async function loadMyLikes(list) { if (!session || !list.length) return;
+  const { data } = await sb.from("likes").select("post_id").eq("user_id", session.user.id).in("post_id", list.map(x => x.id)); (data || []).forEach(r => myLikes.add(r.post_id)); }
 async function loadPosts() {
-  const { data, error } = await sb.from("posts").select("id,body,created_at,user_id,profiles(username,display_name,avatar,verified)").order("created_at", { ascending: false }).limit(100);
+  const { data, error } = await sb.from("posts").select(PSEL).is("parent_id", null).order("created_at", { ascending: false }).limit(100);
   loaded = true;
   if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
-  posts = data; renderFeed(); renderSide();
+  await loadMyLikes(data); posts = data; renderFeed(); renderSide();
 }
 async function loadProfile() { profile = null;
   if (session) { const { data } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle(); profile = data; } renderChip(); }
@@ -269,6 +295,20 @@ function renderHome() {
   else { const j = el("div", "join"); j.innerHTML = '<div><b>Join the conversation</b><div style="color:var(--dim)">Sign in to post. Reading is open to everyone.</div></div>';
     const b = el("button", "pill", "Sign in"); b.onclick = () => openAuth("in"); j.append(b); m.append(j); }
   const f = el("div"); f.id = "feed"; m.append(f); renderFeed();
+}
+async function renderPost(id) {
+  const m = $("main"); $("pTitle").textContent = "Post"; const my = ++rid; m.innerHTML = '<div class="sk"></div>'.repeat(2);
+  const { data: p } = await sb.from("posts").select(PSEL).eq("id", id).maybeSingle();
+  if (my !== rid) return;
+  if (!p) { m.innerHTML = ""; m.append(note("Post not found", "It may have been deleted.")); return; }
+  const { data: reps } = await sb.from("posts").select(PSEL).eq("parent_id", p.id).order("created_at", { ascending: true }).limit(200);
+  await loadMyLikes([p, ...(reps || [])]); if (my !== rid) return; m.innerHTML = "";
+  if (p.parent_id) { const b = el("button", "swap", "\u2190 View parent post"); b.style.cssText = "margin:12px 16px;display:block"; b.onclick = () => go("post/" + p.parent_id); m.append(b); }
+  m.append(postEl(p, true));
+  if (session) m.append(composer(p.id));
+  else { const j = el("div", "join"); j.innerHTML = '<div><b>Join the conversation</b><div style="color:var(--dim)">Sign in to reply.</div></div>'; const b = el("button", "pill", "Sign in"); b.onclick = () => openAuth("in"); j.append(b); m.append(j); }
+  (reps || []).forEach(x => m.append(postEl(x)));
+  if (!reps || !reps.length) m.append(note("No replies yet", "Be the first to reply."));
 }
 function signInPrompt(t) { const m = $("main"); m.innerHTML = ""; const n = note("Sign in", t); const b = el("button", "pill", "Sign in"); b.style.marginTop = "16px"; b.onclick = () => openAuth("in"); n.append(document.createElement("br"), b); m.append(n); }
 async function renderProfile(name) {
@@ -290,8 +330,8 @@ async function renderProfile(name) {
   const j = el("div", "joined", "Joined " + new Date(p.created_at).toLocaleDateString(undefined, { month: "long", year: "numeric" })); ph.append(j);
   m.append(el("div", "cover"), ph);
   const f = el("div"); m.append(f);
-  const { data: list } = await sb.from("posts").select("id,body,created_at,user_id").eq("user_id", p.id).order("created_at", { ascending: false }).limit(100);
-  if (my !== rid) return; j.textContent += " · " + (list || []).length + ((list || []).length === 1 ? " post" : " posts");
+  const { data: list } = await sb.from("posts").select(PSEL).eq("user_id", p.id).is("parent_id", null).order("created_at", { ascending: false }).limit(100);
+  await loadMyLikes(list || []); if (my !== rid) return; j.textContent += " · " + (list || []).length + ((list || []).length === 1 ? " post" : " posts");
   if (!list || !list.length) f.append(note("No posts yet", own ? "Say something from Home." : "Nothing here yet."));
   else list.forEach(x => { x.profiles = p; f.append(postEl(x)); });
 }
@@ -391,12 +431,12 @@ function banner() {
 }
 
 
-function composer() {
+function composer(parent) {
   const c = document.createElement("div"); c.className = "comp"; c.append(av(myName(), profile && profile.avatar));
   const b = document.createElement("div"); b.className = "body";
-  b.innerHTML = `<textarea id="body" rows="2" placeholder="What's happening?" aria-label="Post text"></textarea>
+  b.innerHTML = `<textarea id="body" rows="2" placeholder="${parent ? "Post your reply" : "What's happening?"}" aria-label="Post text"></textarea>
    <div class="prev md" id="pv" hidden></div>
-   <div class="bar"><button class="t" id="tg" type="button">Preview</button><span class="cnt" id="cnt"></span><button class="pill" id="send">Post</button></div>
+   <div class="bar"><button class="t" id="tg" type="button">Preview</button><span class="cnt" id="cnt"></span><button class="pill" id="send">${parent ? "Reply" : "Post"}</button></div>
    <div class="msg" id="pMsg" role="alert"></div>`;
   c.append(b);
   const ta = b.querySelector("#body"), pvw = b.querySelector("#pv"), cnt = b.querySelector("#cnt"), send = b.querySelector("#send"), tg = b.querySelector("#tg");
@@ -407,9 +447,9 @@ function composer() {
   ta.oninput = upd; upd();
   const post = async () => { if (send.disabled) return; send.disabled = true;
     const mE = b.querySelector("#pMsg");
-    const { data: ins, error } = await sb.from("posts").insert({ body: ta.value.trim() }).select("id").single();
+    const { data: ins, error } = await sb.from("posts").insert({ body: ta.value.trim(), parent_id: parent || null }).select("id").single();
     if (error) { mE.textContent = error.message; upd(); return; }
-    ta.value = ""; mE.textContent = ""; if (pv) tg.click(); upd(); await loadPosts();
+    ta.value = ""; mE.textContent = ""; if (pv) tg.click(); upd(); if (parent) { route(); loadPosts(); return; } await loadPosts();
     if (ins && !posts.some(x => x.id === ins.id)) mE.textContent = "Posted, but the feed can't read it back. Run fireside-setup.sql in Supabase.";
   };
   send.onclick = post; ta.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) post(); };
@@ -467,7 +507,7 @@ $("nPost").onclick = $("fab").onclick = compose;
   const { data } = await sb.auth.getSession(); session = data.session;
   await loadProfile(); route(); loadPosts();
   sb.auth.onAuthStateChange(async (_e, s) => { const ch = s?.user?.id !== session?.user?.id; session = s;
-    if (ch) { await loadProfile(); route(); loadPosts(); } });
+    if (ch) { myLikes.clear(); await loadProfile(); route(); loadPosts(); } });
   sb.channel("posts").on("postgres_changes", { event: "*", schema: "public", table: "posts" }, loadPosts).subscribe();
 })();
 </script>
