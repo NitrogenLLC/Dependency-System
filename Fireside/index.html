@@ -149,6 +149,17 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
 .det{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0;color:var(--dim)}.det span,.det a{display:inline-flex;align-items:center;gap:4px;color:var(--dim);text-decoration:none}.det a:hover{color:var(--blue2)}.det .ms{font-size:18px}
 .pinl{display:flex;align-items:center;gap:6px;padding:12px 16px 0;color:var(--dim);font-size:13px;font-weight:700}.pinl .ms{font-size:16px}
 .vbadge.staff{width:auto;height:18px;margin-left:3px}
+.fx{position:fixed;z-index:60;width:6px;height:6px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:fxo .65s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes fxo{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2)}}
+.fxring{position:fixed;z-index:60;width:10px;height:10px;border:2px solid;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:fxr .55s ease-out forwards}
+@keyframes fxr{to{width:48px;height:48px;opacity:0}}
+.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.55) rotate(-8deg)}70%{transform:scale(.92) rotate(4deg)}100%{transform:scale(1)}}
+.pill.fol.pop{animation:fpop .6s ease}
+@keyframes fpop{0%{transform:scale(1)}30%{transform:scale(1.12);box-shadow:0 0 0 0 rgba(47,107,255,.65)}100%{transform:scale(1);box-shadow:0 0 0 16px rgba(47,107,255,0)}}
+.tick{animation:tick .35s ease}
+@keyframes tick{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+.act.liked .ms{color:var(--red)}
 </style>
 
 </head>
@@ -171,7 +182,7 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
     <label class="search" for="q"><span class="ms">search</span><input id="q" placeholder="Search people and posts" autocomplete="off"></label>
     <div class="box" id="trends"></div>
     <div class="box" id="suggest"></div>
-    <div class="foot">Fireside · build 15 · text-only posts, Markdown and links.</div>
+    <div class="foot">Fireside · build 16 · text-only posts, Markdown and links.</div>
   </aside>
 </div>
 <div class="bottom"><button data-p="home"><span class="ms">home</span>Home</button><button data-p="search"><span class="ms">search</span>Search</button><button data-p="profile"><span class="ms">person</span>Profile</button><button id="bMenu"><span class="ms">menu</span>Menu</button></div>
@@ -254,6 +265,20 @@ function route() {
 // ---------- posts ----------
 const cnt = a => (a && a[0] && a[0].count) || 0;
 const myLikes = new Set();
+// ---------- little effects ----------
+function pop(node) { node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop"); setTimeout(() => node.classList.remove("pop"), 700); }
+function tick(node) { node.classList.remove("tick"); void node.offsetWidth; node.classList.add("tick"); }
+function burst(node, kind) {
+  if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = node.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, like = kind === "like";
+  const ring = el("span", "fxring"); ring.style.cssText = "left:" + cx + "px;top:" + cy + "px;border-color:" + (like ? "var(--red)" : "var(--blue2)"); document.body.append(ring); setTimeout(() => ring.remove(), 600);
+  const n = like ? 9 : 12, cols = like ? ["#ff2d3d", "#ff7a1a", "#ffd166", "#fff"] : ["#2f6bff", "#5b8cff", "#fff", "#ff2d3d"];
+  for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + Math.random() * 0.4, d = (like ? 26 : 40) + Math.random() * 18, f = el("span", "fx");
+    f.style.cssText = "left:" + cx + "px;top:" + cy + "px;--dx:" + (Math.cos(a) * d).toFixed(1) + "px;--dy:" + (Math.sin(a) * d).toFixed(1) + "px;background:" + cols[i % cols.length];
+    if (!like && i % 3 === 0) { f.textContent = "\u2728"; f.style.cssText += ";background:none;width:auto;height:auto;font-size:14px;line-height:1"; }
+    document.body.append(f); setTimeout(() => f.remove(), 750); }
+}
 const live = { like: new Map(), reply: new Map(), follow: new Map() };
 function track(kind, id, node, fn) { const m = live[kind]; if (!m.has(id)) m.set(id, new Set()); m.get(id).add({ node, fn }); }
 function bump(kind, id, d) { const set = live[kind].get(id); if (!set) return; for (const x of [...set]) { if (!x.node.isConnected) set.delete(x); else x.fn(d); } }
@@ -262,11 +287,13 @@ function actions(p) {
   if (p._likes === undefined) p._likes = cnt(p.likes); if (p._replies === undefined) p._replies = cnt(p.replies);
   const rep = el("button", "act"); rep.title = "Reply"; rep.append(icon("chat_bubble"), rn); rep.onclick = () => go("post/" + p.id);
   const lk = el("button", "act like"); lk.title = "Like"; lk.append(icon("favorite"), n);
-  const paint = () => { lk.classList.toggle("liked", myLikes.has(p.id)); n.textContent = p._likes || ""; rn.textContent = p._replies || ""; }; paint();
+  let lastL = p._likes, lastR = p._replies;
+  const paint = () => { lk.classList.toggle("liked", myLikes.has(p.id)); n.textContent = p._likes || ""; rn.textContent = p._replies || "";
+    if (p._likes !== lastL) { tick(n); lastL = p._likes; } if (p._replies !== lastR) { tick(rn); lastR = p._replies; } }; paint();
   track("like", p.id, lk, d => { p._likes = Math.max(0, p._likes + d); paint(); });
   track("reply", p.id, rep, d => { p._replies = Math.max(0, p._replies + d); paint(); });
   lk.onclick = async () => { if (!session) { openAuth("in"); return; } lk.disabled = true; const had = myLikes.has(p.id);
-    if (had) { myLikes.delete(p.id); p._likes = Math.max(0, p._likes - 1); } else { myLikes.add(p.id); p._likes++; } paint();
+    if (had) { myLikes.delete(p.id); p._likes = Math.max(0, p._likes - 1); } else { myLikes.add(p.id); p._likes++; } paint(); if (!had) { pop(lk.firstChild); burst(lk.firstChild, "like"); }
     const { error } = had ? await sb.from("likes").delete().eq("post_id", p.id).eq("user_id", session.user.id) : await sb.from("likes").insert({ post_id: p.id });
     if (error) { if (had) { myLikes.add(p.id); p._likes++; } else { myLikes.delete(p.id); p._likes = Math.max(0, p._likes - 1); } paint(); }
     lk.disabled = false; };
@@ -315,7 +342,7 @@ async function loadPosts() {
   degraded = false;
   if (res.error) { const res0 = res.error; res = await sb.from("posts").select("id,body,created_at,user_id").order("created_at", { ascending: false }).limit(100); degraded = !res.error; if (degraded) degradedWhy = res0.message; }
   const { data, error } = res; loaded = true;
-  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 15]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
+  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 16]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
   await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = data; renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
 }
 async function loadProfile() { profile = null; sugCache = null;
@@ -476,7 +503,7 @@ function followBtn(uid) {
   if (session && uid === session.user.id) return null;
   const b = el("button", "pill fol"); const paint = () => { const f = myFollowing.has(uid); b.textContent = f ? "Following" : "Follow"; b.className = "pill fol" + (f ? " ghost on" : ""); }; paint();
   b.onclick = async e => { e.stopPropagation(); if (!session) { openAuth("in"); return; } b.disabled = true; const had = myFollowing.has(uid);
-    if (had) myFollowing.delete(uid); else myFollowing.add(uid); paint();
+    if (had) myFollowing.delete(uid); else myFollowing.add(uid); paint(); if (!had) { pop(b); burst(b, "follow"); }
     const { error } = had ? await sb.from("follows").delete().eq("follower_id", session.user.id).eq("following_id", uid) : await sb.from("follows").insert({ following_id: uid });
     if (error) { if (had) myFollowing.add(uid); else myFollowing.delete(uid); paint(); } else bump("follow", uid, had ? -1 : 1);
     b.disabled = false; };
