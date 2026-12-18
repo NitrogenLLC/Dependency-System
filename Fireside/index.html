@@ -160,6 +160,22 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
 .tick{animation:tick .35s ease}
 @keyframes tick{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
 .act.liked .ms{color:var(--red)}
+.ed{color:var(--dim);font-size:13px}
+.editor textarea{width:100%;background:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.4;resize:none;outline:0}.editor textarea:focus{border-color:var(--blue)}
+.erow{display:flex;align-items:center;gap:8px;margin-top:8px}.erow .cnt{margin-right:auto}.erow .pill{height:34px}
+.pill.done{background:#fff;color:#000}
+.post.fresh{animation:fresh 1.3s ease}
+@keyframes fresh{0%{background:rgba(47,107,255,.25);transform:translateY(-6px);opacity:.3}25%{opacity:1;transform:none}100%{background:transparent}}
+.cc{display:inline-flex;align-items:center;gap:8px;color:var(--dim);cursor:pointer;margin:4px 16px 4px 0}
+.cc input{width:38px;height:38px;padding:0;border:2px solid var(--line);border-radius:50%;background:none;cursor:pointer}
+.cc input::-webkit-color-swatch-wrapper{padding:0}.cc input::-webkit-color-swatch{border:0;border-radius:50%}.cc input::-moz-color-swatch{border:0;border-radius:50%}
+.crow{display:flex;flex-wrap:wrap;margin:6px 0}
+.fxc{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:80}
+.foot{line-height:1.7}.lg a{color:var(--dim);text-decoration:none}.lg a:hover{color:var(--text);text-decoration:underline}
+.lg .stl{margin-top:6px}.mlg{padding:10px 16px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}.slg{margin-top:8px;color:var(--dim)}
+.form .chk{display:flex;align-items:center;gap:10px;margin:16px 0 0;color:var(--text);font-size:15px;cursor:pointer}
+.form .chk input{width:20px;height:20px;padding:0;border:0;accent-color:var(--blue)}
+.tos{font-size:12px;margin:14px 0 0}.tos a{color:var(--blue2)}
 </style>
 
 </head>
@@ -182,7 +198,7 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
     <label class="search" for="q"><span class="ms">search</span><input id="q" placeholder="Search people and posts" autocomplete="off"></label>
     <div class="box" id="trends"></div>
     <div class="box" id="suggest"></div>
-    <div class="foot">Fireside · build 16 · text-only posts, Markdown and links.</div>
+    <div class="foot" id="foot"></div>
   </aside>
 </div>
 <div class="bottom"><button data-p="home"><span class="ms">home</span>Home</button><button data-p="search"><span class="ms">search</span>Search</button><button data-p="profile"><span class="ms">person</span>Profile</button><button id="bMenu"><span class="ms">menu</span>Menu</button></div>
@@ -197,6 +213,7 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
   <label for="aPass" id="aPassL">Password</label><input id="aPass" type="password" autocomplete="current-password">
   <button class="swap" id="aForgot" type="button" style="margin-top:10px">Forgot password?</button>
   <div class="msg" id="aMsg" role="alert"></div>
+  <p class="tos">By continuing you agree to the <a href="https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/TermsOfService.txt" target="_blank" rel="noopener noreferrer">Terms of Service</a>, <a href="https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/PrivacyPolicy.txt" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Fireside/AcceptableUsePolicy.md" target="_blank" rel="noopener noreferrer">Acceptable Use</a>.</p>
   <div class="drow"><button class="swap" id="aSwap" type="button">Create an account</button>
     <span><button class="pill ghost" type="button" id="aCancel">Cancel</button> <button class="pill" type="button" id="aGo">Sign in</button></span></div>
 </dialog>
@@ -215,6 +232,10 @@ const SOCIALS = [["youtube","YouTube","https://www.youtube.com/@"],["github","Gi
 const EMOJIS = ["😀", "😃", "😄", "😁", "😆", "😅", "😂", "🤣", "🥲", "😊", "😇", "🙂", "😉", "😍", "🥰", "😘", "😎", "🤩", "🥳", "😏", "😴", "🤔", "🫡", "🤫", "🤭", "🙄", "😬", "😤", "😡", "🥶", "🥵", "🤯", "😱", "🤗", "🤠", "🥸", "🤓", "🧐", "😈", "👿", "💀", "☠️", "👻", "👽", "👾", "🤖", "🎃", "🥷", "🧙", "🧛", "🧟", "🧑\u200d🚀", "🧑\u200d🚒", "🧑\u200d🎤", "🦸", "🦹", "🐶", "🐱", "🐭", "🐹", "🐰", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🐸", "🐵", "🙈", "🐔", "🐧", "🐦", "🦅", "🦉", "🦇", "🐺", "🐗", "🐴", "🦄", "🐝", "🦋", "🐢", "🐍", "🐙", "🦑", "🦀", "🐠", "🐬", "🐳", "🦈", "🐊", "🦖", "🐉", "🦎", "🦂", "🕷️", "🌵", "🌲", "🌴", "🍀", "🌸", "🌻", "🌙", "⭐", "🌈", "🔥", "💧", "⚡", "❄️", "🌊", "🌋", "🏔️", "☀️", "☄️", "🍕", "🍔", "🌮", "🍣", "🍩", "🍪", "🍦", "🍓", "🍉", "🥑", "🌶️", "☕", "🍺", "🎮", "🎧", "🎸", "🎹", "🥁", "🎯", "🎲", "♟️", "🏀", "⚽", "🏈", "🏆", "🥇", "🚀", "✈️", "🚗", "🏍️", "🚁", "⚓", "🛡️", "⚔️", "🏴\u200d☠️", "🔮", "💎", "👑", "💰", "🔑", "🧠", "🦾", "💡", "📷", "🎬", "🔭", "🧲", "❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "💯", "✨", "💥", "🌀", "🔱", "☮️", "☯️", "🇺🇸"];
 const BANNERS = { ember: "linear-gradient(120deg,rgba(255,45,61,.75),rgba(47,107,255,.75))", ocean: "linear-gradient(120deg,#0b3d91,#00b4d8)", forest: "linear-gradient(120deg,#0f5132,#52b788)", royal: "linear-gradient(120deg,#3a0ca3,#b5179e)", sunset: "linear-gradient(120deg,#ff512f,#dd2476)", mono: "linear-gradient(120deg,#111,#5a5f66)", mint: "linear-gradient(120deg,#00b09b,#96c93d)", rose: "linear-gradient(120deg,#ee0979,#ff6a00)" };
 const AVBG = { dark: "#15171a", blue: "#2f6bff", red: "#ff2d3d", green: "#16a34a", purple: "#7c3aed", orange: "#f97316", teal: "#0d9488", pink: "#ec4899" };
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k), HEX = /^#[0-9a-fA-F]{6}$/;
+const avColor = v => own(AVBG, v) ? AVBG[v] : (HEX.test(v || "") ? v : "");
+const bannerCss = v => { if (own(BANNERS, v)) return BANNERS[v]; const [a, b] = String(v || "").split(","); if (!HEX.test(a || "")) return "";
+  return HEX.test(b || "") && b !== a ? "linear-gradient(120deg," + a + "," + b + ")" : a; };
 const mem = {};
 const safeStorage = {
   getItem: k => { try { return localStorage.getItem(k); } catch { return mem[k] ?? null; } },
@@ -222,7 +243,7 @@ const safeStorage = {
   removeItem: k => { try { localStorage.removeItem(k); } catch { delete mem[k]; } }
 };
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storage: safeStorage } });
-let feedTab = "all", fposts = null, degradedWhy = "", degraded = false, loaded = false, dismissed = false, session = null, profile = null, posts = [], mode = "in", q = "", pv = false, rid = 0;
+let freshId = null, feedTab = "all", fposts = null, degradedWhy = "", degraded = false, loaded = false, dismissed = false, session = null, profile = null, posts = [], mode = "in", q = "", pv = false, rid = 0;
 
 DOMPurify.addHook("afterSanitizeAttributes", n => { if (n.tagName === "A") { n.setAttribute("target","_blank"); n.setAttribute("rel","noopener noreferrer nofollow"); } });
 const md = t => { try { return DOMPurify.sanitize(marked.parse(t, { breaks: true, gfm: true }), {
@@ -236,7 +257,7 @@ const icon = n => el("span", "ms", n);
 const dn = p => (p && (p.display_name || p.username)) || "unknown";
 const myName = () => profile ? profile.username : "";
 function av(name, emoji, bg) { const d = el("div", "av" + (emoji ? " emo" : ""));
-  if (emoji) { d.textContent = emoji; if (bg && AVBG[bg]) d.style.background = AVBG[bg]; } else { d.textContent = (name || "?")[0].toUpperCase(); let h = 0; for (const c of name || "") h = (h * 31 + c.charCodeAt(0)) % 360;
+  if (emoji) { d.textContent = emoji; const col = avColor(bg); if (col) d.style.background = col; } else { d.textContent = (name || "?")[0].toUpperCase(); let h = 0; for (const c of name || "") h = (h * 31 + c.charCodeAt(0)) % 360;
     d.style.background = ["#2f6bff","#ff2d3d","#1a1a1a"][h % 3]; if (h % 3 === 2) d.style.border = "1px solid #fff"; } return d; }
 const STAFF = "data:image/png;base64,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";
 function staffMark() { const i = new Image(); i.className = "vbadge staff"; i.src = STAFF; i.alt = "Fireside staff"; i.title = "Fireside staff"; return i; }
@@ -304,16 +325,36 @@ function postEl(p, big) {
   const a = av(dn(pr), pr.avatar, pr.avatar_bg); a.style.cursor = "pointer"; a.onclick = () => go("profile/" + un);
   const c = el("div", "c"), meta = el("div", "meta"), nm = el("span", "nm", dn(pr)); nm.onclick = a.onclick; meta.append(nm);
   marks(pr, meta);
-  meta.append(el("span", "", "@" + un + " · " + ago(p.created_at)));
+  const when = el("span", "", "@" + un + " \u00b7 " + ago(p.created_at)); meta.append(when);
+  if (p.edited_at) { const t = el("span", "ed", "(Edited)"); t.title = "Edited " + new Date(p.edited_at).toLocaleString(); meta.append(t); }
+  if (freshId === p.id) { art.classList.add("fresh"); freshId = null; }
   if (session && p.user_id === session.user.id) { const d = el("button", "del", "Delete");
     d.onclick = async () => { if (!d.dataset.s) { d.dataset.s = 1; d.textContent = "Confirm?"; return; }
       const { error } = await sb.from("posts").delete().eq("id", p.id); if (!error) { await loadPosts(); if (/^(profile|post)/.test(getRoute())) route(); } };
     if (!p.parent_id && /^profile/.test(getRoute()) && profile) { const pinned = profile.pinned_post_id === p.id, pb = el("button", "del", pinned ? "Unpin" : "Pin"); d.style.marginLeft = "0";
       pb.onclick = async () => { const { error } = await sb.from("profiles").update({ pinned_post_id: pinned ? null : p.id }).eq("id", session.user.id); if (!error) { await loadProfile(); route(); } };
       meta.append(pb); }
-    meta.append(d); }
+    const eb = el("button", "del", "Edit"); d.style.marginLeft = "0"; if (meta.querySelector(".del")) eb.style.marginLeft = "0";
+    eb.onclick = () => startEdit(); meta.append(eb, d); }
   const body = el("div", "md"); body.innerHTML = md(p.body); linkify(body); c.append(meta, body, actions(p)); art.append(a, c);
-  art.onclick = e => { const t = e.target.closest("a.tg"); if (t) { e.preventDefault(); go(t.dataset.r); return; } if (!e.target.closest("a,button,.nm")) go("post/" + p.id); };
+  const flash = n => { n.classList.remove("fresh"); void n.offsetWidth; n.classList.add("fresh"); setTimeout(() => n.classList.remove("fresh"), 1400); };
+  function startEdit() {
+    if (c.querySelector(".editor")) return;
+    const edr = el("div", "editor"), ta = el("textarea"), row = el("div", "erow"), cn = el("span", "cnt"), sv = el("button", "pill", "Save"), cx = el("button", "pill ghost", "Cancel"), em = el("div", "msg");
+    ta.value = p.body; ta.maxLength = MAX; ta.rows = 3; ta.setAttribute("aria-label", "Edit post");
+    const upd = () => { cn.textContent = ta.value.length + "/" + MAX; sv.disabled = !ta.value.trim() || ta.value.trim() === p.body; ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 320) + "px"; };
+    ta.oninput = upd; row.append(cn, cx, sv); edr.append(ta, row, em); body.hidden = true; body.after(edr); ta.focus(); upd();
+    const close = () => { edr.remove(); body.hidden = false; };
+    cx.onclick = close;
+    sv.onclick = async () => { sv.disabled = true; em.textContent = "";
+      const { data, error } = await sb.from("posts").update({ body: ta.value.trim() }).eq("id", p.id).select("body,edited_at").single();
+      if (error) { em.textContent = /column|schema cache|permission|policy/i.test(error.message) ? "Editing needs the latest fireside-setup.sql in Supabase." : error.message; upd(); return; }
+      p.body = data.body; p.edited_at = data.edited_at || new Date().toISOString(); body.innerHTML = md(p.body); linkify(body); close();
+      if (!meta.querySelector(".ed")) { const t = el("span", "ed", "(Edited)"); t.title = "Edited just now"; when.after(t); } flash(art); };
+    ta.onkeydown = e => { if (e.key === "Escape") close(); if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !sv.disabled) sv.click(); };
+  }
+  art.onclick = e => { const t = e.target.closest("a.tg"); if (t) { e.preventDefault(); go(t.dataset.r); return; } if (!e.target.closest("a,button,.nm,textarea,.editor")) go("post/" + p.id); };
+  { const fk = fxKind(p.body); if (fk) fxWatch(art, p.id, fk); }
   return art;
 }
 const note = (h, t) => { const n = el("div", "note"); n.append(el("b", "", h), el("span", "", t)); return n; };
@@ -331,7 +372,7 @@ async function withProfiles(list) {
   const { data } = await sb.from("profiles").select("*").in("id", ids);
   const by = {}; (data || []).forEach(u => by[u.id] = u); list.forEach(x => x.profiles = by[x.user_id] || null);
 }
-const PSEL = "id,body,created_at,user_id,parent_id,likes(count)";
+const PSEL = "*,likes(count)";
 async function withReplyCounts(list) { const ids = list.map(x => x.id); if (!ids.length) return;
   const { data } = await sb.from("posts").select("parent_id").in("parent_id", ids); const c = {};
   (data || []).forEach(r => c[r.parent_id] = (c[r.parent_id] || 0) + 1); list.forEach(x => x.replies = [{ count: c[x.id] || 0 }]); }
@@ -342,7 +383,7 @@ async function loadPosts() {
   degraded = false;
   if (res.error) { const res0 = res.error; res = await sb.from("posts").select("id,body,created_at,user_id").order("created_at", { ascending: false }).limit(100); degraded = !res.error; if (degraded) degradedWhy = res0.message; }
   const { data, error } = res; loaded = true;
-  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 16]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
+  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 19]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
   await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = data; renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
 }
 async function loadProfile() { profile = null; sugCache = null;
@@ -381,7 +422,7 @@ async function renderProfile(name) {
   if (!p) { m.append(note("This account doesn't exist", "Try searching for another callsign.")); return; }
   $("pTitle").textContent = dn(p);
   const own = session && p.id === session.user.id, ph = el("div", "ph"), r1 = el("div", "row1");
-  const big = el("div", "big", p.avatar || dn(p)[0].toUpperCase()); if (p.avatar && AVBG[p.avatar_bg]) big.style.background = AVBG[p.avatar_bg]; r1.append(big);
+  const big = el("div", "big", p.avatar || dn(p)[0].toUpperCase()); const bcol = avColor(p.avatar_bg); if (p.avatar && bcol) big.style.background = bcol; r1.append(big);
   if (own) { const e = el("button", "pill ghost", "Edit profile"); e.onclick = () => go("settings"); r1.append(e); } else { const fb = followBtn(p.id); if (fb) r1.append(fb); }
   const h = el("h2"); h.append(dn(p)); marks(p, h);
   ph.append(r1, h, el("div", "un", "@" + p.username)); if (p.status) ph.append(el("div", "stat", p.status));
@@ -390,7 +431,7 @@ async function renderProfile(name) {
   if (soc.children.length) ph.append(soc);
   
   const j = el("div", "joined", "Joined " + new Date(p.created_at).toLocaleDateString(undefined, { month: "long", year: "numeric" })); ph.append(j); profileStats(ph, p);
-  const cv = el("div", "cover"); if (BANNERS[p.banner]) cv.style.background = BANNERS[p.banner]; m.append(cv, ph);
+  const cv = el("div", "cover"); const bcss = bannerCss(p.banner); if (bcss) cv.style.background = bcss; m.append(cv, ph);
   const f = el("div"); m.append(f);
   let lr = await sb.from("posts").select(PSEL).eq("user_id", p.id).is("parent_id", null).order("created_at", { ascending: false }).limit(100);
   if (lr.error) lr = await sb.from("posts").select("id,body,created_at,user_id").eq("user_id", p.id).order("created_at", { ascending: false }).limit(100);
@@ -424,11 +465,18 @@ function renderSettings() {
   cu.oninput = () => { const e = g1(cu.value); if (e) pick(e); }; f.append(grid); mark();
   const swatchRow = (map, cur, onPick) => { const w = el("div", "swatches"); const paint = () => w.querySelectorAll("button").forEach(b => b.classList.toggle("sel", b.dataset.k === cur()));
     Object.entries(map).forEach(([k, c]) => { const b = el("button", "sw"); b.type = "button"; b.dataset.k = k; b.title = k; b.setAttribute("aria-label", k); b.style.background = c; b.onclick = () => { onPick(k); paint(); }; w.append(b); }); paint(); return w; };
-  let abg = AVBG[profile.avatar_bg] ? profile.avatar_bg : "dark", ban = BANNERS[profile.banner] ? profile.banner : "ember";
-  const applyPrev = () => { prev.style.background = sel ? AVBG[abg] : ""; }; applyPrev();
-  f.append(el("h3", "", "Picture color"), swatchRow(AVBG, () => abg, k => { abg = k; applyPrev(); }));
-  const bp = el("div", "cover"); bp.style.cssText = "height:72px;border-radius:12px;margin:8px 0"; const setBp = () => bp.style.background = BANNERS[ban]; setBp();
-  f.append(el("h3", "", "Banner"), bp, swatchRow(BANNERS, () => ban, k => { ban = k; setBp(); }));
+  let abg = avColor(profile.avatar_bg) ? profile.avatar_bg : "dark", ban = bannerCss(profile.banner) ? profile.banner : "ember";
+  const applyPrev = () => { prev.style.background = sel ? avColor(abg) : ""; }; applyPrev();
+  const clr = w => w.querySelectorAll(".sw").forEach(b => b.classList.remove("sel"));
+  const cpick = (label, val, on) => { const l = el("label", "cc"), i = el("input"); i.type = "color"; i.value = val; i.setAttribute("aria-label", label); i.oninput = () => on(i.value.toLowerCase()); l.append(i, el("span", "", label)); return l; };
+  const swA = swatchRow(AVBG, () => abg, k => { abg = k; applyPrev(); });
+  const cb = ban.split(","), c1 = HEX.test(cb[0]) ? cb[0] : "#ff2d3d", c2 = HEX.test(cb[1] || "") ? cb[1] : (HEX.test(cb[0]) ? cb[0] : "#2f6bff");
+  f.append(el("h3", "", "Picture color"), swA, cpick("Custom color", HEX.test(abg) ? abg : "#2f6bff", v => { abg = v; clr(swA); applyPrev(); }));
+  const bp = el("div", "cover"); bp.style.cssText = "height:72px;border-radius:12px;margin:8px 0"; const setBp = () => bp.style.background = bannerCss(ban); setBp();
+  const swB = swatchRow(BANNERS, () => ban, k => { ban = k; setBp(); }); let gA = c1, gB = c2;
+  const setCustom = () => { ban = gA + "," + gB; clr(swB); setBp(); };
+  const crow = el("div", "crow"); crow.append(cpick("From", c1, v => { gA = v; setCustom(); }), cpick("To", c2, v => { gB = v; setCustom(); }));
+  f.append(el("h3", "", "Banner"), bp, swB, el("div", "un", "Or make your own gradient:"), crow);
   f.append(el("h3", "", "About you"));
   const lab = (t, for_) => { const l = el("label", "", t); l.htmlFor = for_; return l; };
   const nick = el("input"); nick.id = "sNick"; nick.maxLength = 30; nick.value = profile.display_name || ""; nick.placeholder = profile.username;
@@ -447,12 +495,16 @@ function renderSettings() {
     const patch = { display_name: nick.value.trim() || null, bio: bio.value.trim() || null, avatar: sel || null, avatar_bg: abg || null, banner: ban || null, status: sta.value.trim() || null }; msg.style.color = ""; msg.textContent = "";
     for (const [k, label] of SOCIALS) { const h = hnd(ins[k].value); if (!/^[A-Za-z0-9._-]{0,40}$/.test(h)) { msg.textContent = label + " handle can only use letters, numbers, . _ -"; return; } patch[k] = h || null; }
     save.disabled = true; const { error } = await sb.from("profiles").update(patch).eq("id", session.user.id); save.disabled = false;
-    if (error) { msg.textContent = /column|schema cache/i.test(error.message) ? "Run the latest fireside-setup.sql in Supabase to enable the new profile options." : error.message; return; }
-    msg.style.color = "var(--ok)"; msg.textContent = "Saved."; await loadProfile(); loadPosts();
+    if (error) { msg.textContent = /column|schema cache|profile_fields_ok/i.test(error.message) ? "Run the latest fireside-setup.sql in Supabase to enable the new profile options." : error.message; return; }
+    msg.style.color = "var(--ok)"; msg.textContent = "Saved."; save.textContent = "\u2713 Saved"; save.classList.add("done"); setTimeout(() => { save.textContent = "Save changes"; save.classList.remove("done"); }, 1400); await loadProfile(); loadPosts();
   };
   f.append(save, msg);
   f.append(el("h3", "", "Account"), el("div", "un", session.user.email || ""));
+  const fxl = el("label", "chk"), fxc = el("input"); fxc.type = "checkbox"; fxc.checked = fxOn();
+  fxc.onchange = () => { try { safeStorage.setItem("fs_fx", fxc.checked ? "on" : "off"); } catch (e) {} if (fxc.checked) runFx("fireworks", true); };
+  fxl.append(fxc, el("span", "", "Celebration & holiday effects")); f.append(fxl);
   const out = el("button", "pill ghost danger", "Log out @" + myName()); out.style.marginTop = "12px"; out.onclick = signOut; f.append(out);
+  f.append(el("h3", "", "Legal & help"), legalBox("lg slg"));
 }
 function renderSearch() {
   const m = $("main"); $("pTitle").textContent = "Search"; m.innerHTML = "";
@@ -509,10 +561,10 @@ function followBtn(uid) {
     b.disabled = false; };
   return b;
 }
-function personRow(u) {
+function personRow(u, noBio) {
   const r = el("div", "person"), c = el("div"), l = el("div", "meta"); c.style.cssText = "flex:1;min-width:0";
   const nm = el("b", "", dn(u)); nm.style.color = "var(--text)"; l.append(nm); marks(u, l); l.append(el("span", "", "@" + u.username)); c.append(l);
-  if (u.bio) { const b = el("div", "", u.bio); b.style.cssText = "font-size:14px;color:var(--dim);overflow-wrap:anywhere"; c.append(b); }
+  if (u.bio && !noBio) { const b = el("div", "", u.bio); b.style.cssText = "font-size:14px;color:var(--dim);overflow-wrap:anywhere"; c.append(b); }
   r.append(av(dn(u), u.avatar, u.avatar_bg), c); const fb = followBtn(u.id); if (fb) r.append(fb);
   r.onclick = () => go("profile/" + u.username); return r;
 }
@@ -540,7 +592,7 @@ async function fillSuggest(host, n) {
   const list = sugCache.data.filter(u => !(session && u.id === session.user.id) && !myFollowing.has(u.id)).sort((a, b) => score(b) - score(a)).slice(0, n);
   host.innerHTML = ""; host.append(el("h2", "", "You might like"));
   if (!list.length) { host.append(el("div", "note", "No suggestions right now.")); return; }
-  list.forEach(u => host.append(personRow(u)));
+  list.forEach(u => host.append(personRow(u, true)));
 }
 function profileStats(ph, p) {
   const st = el("div", "stats"), a = el("a"), b = el("a"); let fg = 0, fr = 0;
@@ -574,6 +626,88 @@ async function renderTag(tag) {
   if (!d.length) m.append(note("Nothing with #" + tag + " yet", "Be the first to post it.")); else d.forEach(p => m.append(postEl(p)));
 }
 
+// ---------- celebration & holiday effects ----------
+const FX_RULES = [
+  ["fireworks", /\b(4th of july|fourth of july|july 4(th)?|independence day|fireworks?|new year'?s?( eve| day)?|happy new year|celebrat\w*)\b/i],
+  ["confetti",  /\b(birthday|bday|b-day|congrat\w*|anniversary|graduat\w*)\b/i],
+  ["snow",      /\b(christmas|xmas|santa claus|winter wonderland)\b/i],
+  ["leaves",    /\b(thanksgiving|friendsgiving|turkey day)\b/i],
+  ["hearts",    /\b(valentine'?s?( day)?|galentine'?s?( day)?)\b/i],
+  ["clover",    /\b(st\.? patrick'?s?( day)?|saint patrick'?s?( day)?)\b/i],
+  ["spooky",    /\b(halloween|trick or treat)\b/i],
+  ["eggs",      /\b(easter)\b/i],
+  ["stars",     /\b(hanukkah|chanukah)\b/i]
+];
+const fxSeen = new Set(); let fxBusy = false, fxLast = 0, fxIOv = null;
+const fxOn = () => { try { return safeStorage.getItem("fs_fx") !== "off"; } catch (e) { return true; } };
+const fxKind = t => { for (const [k, re] of FX_RULES) if (re.test(t || "")) return k; return ""; };
+function fxWatch(node, id, kind) {
+  if (!window.IntersectionObserver) return; node._fx = { id, k: kind };
+  if (!fxIOv) fxIOv = new IntersectionObserver(es => es.forEach(en => { const d = en.target._fx;
+    if (!en.target.isConnected) { fxIOv.unobserve(en.target); return; }
+    if (en.isIntersecting && en.intersectionRatio >= 0.6 && d && !fxSeen.has(d.id) && runFx(d.k)) fxSeen.add(d.id); }), { threshold: [0, 0.6, 1] });
+  fxIOv.observe(node);
+}
+function runFx(kind, force) {
+  if (!kind || !fxOn() || fxBusy) return false;
+  if (!force && Date.now() - fxLast < 6000) return false;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  const dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight, cv = el("canvas", "fxc");
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); const g = cv.getContext && cv.getContext("2d"); if (!g) return false;
+  document.body.append(cv); fxBusy = true; fxLast = Date.now(); g.scale(dpr, dpr);
+  const R = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+  const P = [], rockets = []; const shots = []; let END = 6800; const t0 = performance.now(); let last = t0;
+  const add = o => P.push(Object.assign({ x: 0, y: 0, px: 0, py: 0, vx: 0, vy: 0, g: 0, rot: 0, vr: 0, s: 10, a: 1, col: "#fff", glyph: "", shape: "dot", sway: 0, ph: R(0, 6.28), life: 0, max: 0 }, o));
+  const rain = (n, f) => { for (let i = 0; i < n; i++) add(f(i)); };
+  const PAL = ["#ff2d3d", "#2f6bff", "#ffffff", "#ffd166", "#ff7a1a", "#7cf29a"];
+  if (kind === "fireworks") { const cols = [["#ff2d3d", "#ffffff", "#2f6bff"], ["#ffd166", "#ff7a1a"], ["#ffffff", "#5b8cff"], ["#ff2d3d", "#ffd166"]];
+    for (let i = 0; i < 7; i++) shots.push({ t: i * 430 + R(0, 160), x: R(0.15, 0.85) * W, y: R(0.14, 0.42) * H, c: pick(cols), fired: false }); END = 5400; }
+  else if (kind === "confetti") { rain(150, () => ({ x: R(0, W), y: R(-H * 0.6, 0), vx: R(-1, 1), vy: R(3, 6.5), g: 0.02, vr: R(-0.2, 0.2), shape: "rect", s: R(6, 11), col: pick(PAL), sway: R(0, 1.2) }));
+    rain(10, () => ({ x: R(0, W), y: H + R(0, H * 0.3), vy: -R(2.6, 4.4), glyph: "🎈", s: R(30, 44), sway: R(0.4, 1.1) })); }
+  else if (kind === "snow") rain(120, i => i % 9 === 0 ? { x: R(0, W), y: R(-H * 0.6, 0), vy: R(2.2, 3.8), glyph: pick(["❄️", "🎄", "🎁", "⭐"]), s: R(16, 26), sway: R(0.4, 1), vr: R(-0.03, 0.03) }
+    : { x: R(0, W), y: R(-H * 0.6, 0), vy: R(2.4, 4.2), shape: "dot", s: R(1.6, 4.2), col: "#fff", sway: R(0.3, 1.2) });
+  else if (kind === "hearts") rain(46, () => ({ x: R(0, W), y: H + R(0, H * 0.35), vy: -R(2.6, 5), glyph: pick(["❤️", "💖", "💕", "💗"]), s: R(18, 34), sway: R(0.5, 1.3) }));
+  else { const G = { leaves: ["🍂", "🍁", "🍂", "🦃"], clover: ["☘️", "🍀", "🍀"], spooky: ["🎃", "🦇", "👻", "🎃"], eggs: ["🥚", "🐣", "🌷", "🐰"], stars: ["🕎", "✨", "💙", "✨"] }[kind] || ["✨"];
+    rain(58, () => ({ x: R(0, W), y: R(-H * 0.6, 0), vy: R(2.4, 4.6), glyph: pick(G), s: R(20, 34), sway: R(0.5, 1.4), vr: R(-0.04, 0.04) })); }
+  const boom = (x, y, cols) => { const n = 54, ring = Math.random() < 0.35;
+    for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + R(-0.05, 0.05), sp = ring ? 3.4 : R(1.2, 5);
+      add({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 0.05, shape: "spark", col: pick(cols), max: R(50, 85), s: 2.1 }); } };
+  function frame(now) {
+    const dt = Math.min(2.5, (now - last) / 16.67); last = now; const t = now - t0;
+    g.clearRect(0, 0, W, H);
+    shots.forEach(sh => { if (!sh.fired && t >= sh.t) { sh.fired = true; rockets.push({ x: sh.x + R(-30, 30), tx: sh.x, ty: sh.y, p: 0, c: sh.c, dead: false }); } });
+    for (const r of rockets) { if (r.dead) continue; r.p += dt * 0.035; const e = 1 - Math.pow(1 - Math.min(r.p, 1), 2), nx = r.x + (r.tx - r.x) * e, ny = H + (r.ty - H) * e;
+      g.globalAlpha = 1; g.strokeStyle = "#ffe9a8"; g.lineWidth = 2; g.beginPath(); g.moveTo(r.lx || nx, r.ly || ny + 8); g.lineTo(nx, ny); g.stroke(); r.lx = nx; r.ly = ny;
+      if (r.p >= 1) { r.dead = true; boom(r.tx, r.ty, r.c); } }
+    const fade = Math.max(0, Math.min(1, (END - t) / 700));
+    for (let i = P.length - 1; i >= 0; i--) { const p = P[i];
+      p.ph += 0.04 * dt; p.x += (p.vx + Math.sin(p.ph) * p.sway) * dt; p.y += p.vy * dt; p.vy += p.g * dt; p.rot += p.vr * dt;
+      if (p.shape === "spark") { p.life += dt; p.vx *= 0.985; if (p.life > p.max) { P.splice(i, 1); continue; }
+        g.globalAlpha = fade * (1 - p.life / p.max); g.strokeStyle = p.col; g.lineWidth = p.s; g.lineCap = "round"; g.beginPath(); g.moveTo(p.px, p.py); g.lineTo(p.x, p.y); g.stroke(); p.px = p.x; p.py = p.y; continue; }
+      if ((p.vy > 0 && p.y > H + 60) || (p.vy < 0 && p.y < -80)) { P.splice(i, 1); continue; }
+      g.globalAlpha = fade * p.a;
+      if (p.glyph) { g.font = p.s + "px serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.fillText(p.glyph, 0, 0); g.restore(); }
+      else if (p.shape === "rect") { g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(1, Math.cos(p.ph * 3)); g.fillStyle = p.col; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); }
+      else { g.fillStyle = p.col; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.283); g.fill(); } }
+    g.globalAlpha = 1;
+    if (t < END && (P.length || rockets.some(r => !r.dead) || shots.some(s => !s.fired))) requestAnimationFrame(frame); else { cv.remove(); fxBusy = false; }
+  }
+  requestAnimationFrame(frame); return true;
+}
+
+// ---------- legal + status links ----------
+const LEGAL = [["Terms of Service", "https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/TermsOfService.txt"],
+  ["Privacy Policy", "https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/PrivacyPolicy.txt"],
+  ["EULA", "https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/EndUserLicenseAgreement.txt"],
+  ["AB043 Waiver", "https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/AB043_Waiver.txt"],
+  ["Fireside Acceptable Use", "https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Fireside/AcceptableUsePolicy.md"]];
+const STATUS_URL = "https://nitrogen-webscout.framer.media/";
+function legalBox(cls) {
+  const w = el("div", cls || "lg"), ext = (a, t, u) => { a.textContent = t; a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+  LEGAL.forEach(([t, u], i) => { if (i) w.append(" \u00b7 "); w.append(ext(el("a"), t, u)); });
+  const st = el("div", "stl"); st.append("Service problems? ", ext(el("a"), "Check status", STATUS_URL)); w.append(st); return w;
+}
+
 // ---------- account menu ----------
 async function signOut() { await sb.auth.signOut(); go("home"); }
 function renderChip() {
@@ -588,6 +722,7 @@ function openMenu() {
   if (session) { const h = el("div", "mh"), t = el("div"); t.append(el("b", "", dn(profile)), el("small", "", "@" + myName())); h.append(av(myName(), profile && profile.avatar, profile && profile.avatar_bg), t); m.append(h);
     add("person", "View profile", () => go("profile")); add("tune", "Edit profile & settings", () => go("settings")); m.append(document.createElement("hr")); add("logout", "Log out @" + myName(), signOut, "out"); }
   else { add("login", "Sign in", () => openAuth("in")); add("person_add", "Create account", () => openAuth("up")); }
+  m.append(legalBox("lg mlg"));
   m.hidden = false;
 }
 document.addEventListener("click", e => { if (!e.target.closest("#menu,#chip,#bMenu")) $("menu").hidden = true; });
@@ -635,7 +770,7 @@ function composer(parent) {
     const mE = b.querySelector("#pMsg");
     const { data: ins, error } = await sb.from("posts").insert(parent ? { body: ta.value.trim(), parent_id: parent } : { body: ta.value.trim() }).select("id").single();
     if (error) { mE.textContent = error.message; upd(); return; }
-    ta.value = ""; mE.textContent = ""; if (pv) tg.click(); upd(); if (parent) { route(); loadPosts(); return; } await loadPosts();
+    ta.value = ""; mE.textContent = ""; if (ins) freshId = ins.id; if (pv) tg.click(); upd(); const sl = parent ? "Reply" : "Post"; send.textContent = "\u2713 Posted"; send.classList.add("done"); setTimeout(() => { send.textContent = sl; send.classList.remove("done"); }, 1200); if (parent) { route(); loadPosts(); return; } await loadPosts();
     if (ins && !posts.some(x => x.id === ins.id)) mE.textContent = "Posted, but the feed can't read it back. Run fireside-setup.sql in Supabase.";
   };
   send.onclick = post; ta.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) post(); };
@@ -693,6 +828,7 @@ $("aGo").onclick = async () => {
 $("q").oninput = e => { q = e.target.value; if (getRoute().split("/")[0] !== "search") go("search"); else route(); };
 document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const p = b.dataset.p; if ((p === "profile" || p === "settings") && !session) { openAuth("in"); return; } go(p); });
 $("bMenu").onclick = openMenu;
+$("foot").append(legalBox("lg"));
 $("tAll").onclick = () => setTab("all"); $("tFol").onclick = () => setTab("following");
 const compose = () => { if (!session) { openAuth("in"); return; } go("home"); setTimeout(() => { const t = $("body"); if (t) t.focus(); }, 60); };
 $("nPost").onclick = $("fab").onclick = compose;
