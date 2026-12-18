@@ -94,7 +94,7 @@ dialog input:focus{border-color:var(--blue);outline:0}
 .nav .item span,.chip div,.chip .more,.logo span,.nav .pill .txt{display:none}.nav .item{padding:12px}.chip{padding:6px;width:auto}.nav .pill{width:52px;padding:0}.nav .pill .ms{display:block}}
 @media (max-width:700px){.shell{display:block}.nav{display:none}.col{border:0;padding-bottom:64px}.mlogo{display:flex}
 .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);justify-content:space-around;padding:6px 8px;z-index:6}
-.bottom button{background:none;border:0;padding:8px 22px;color:var(--dim);display:grid;place-items:center;gap:2px;font-size:11px;font-weight:600}.bottom .on{color:var(--text)}
+.bottom button{position:relative;background:none;border:0;padding:8px 12px;color:var(--dim);display:grid;place-items:center;gap:2px;font-size:11px;font-weight:600}.bottom .on{color:var(--text)}
 .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:78px;z-index:6;width:56px;height:56px;border-radius:50%;border:0;background:var(--blue);box-shadow:0 6px 22px rgba(47,107,255,.5)}
 .fab .ms{color:#fff}.menu{left:8px;right:8px;width:auto;bottom:70px}.bottom .ms{font-size:25px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -176,6 +176,25 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
 .form .chk{display:flex;align-items:center;gap:10px;margin:16px 0 0;color:var(--text);font-size:15px;cursor:pointer}
 .form .chk input{width:20px;height:20px;padding:0;border:0;accent-color:var(--blue)}
 .tos{font-size:12px;margin:14px 0 0}.tos a{color:var(--blue2)}
+.dot{background:var(--red);color:#fff;font:700 11px/1 var(--font);border-radius:999px;padding:3px 6px;font-style:normal;min-width:18px;text-align:center}
+.nav .item{position:relative}.nav .item .dot{position:absolute;left:34px;top:4px}.bottom .dot{position:absolute;top:2px;right:calc(50% - 26px)}.dot[hidden]{display:none}
+.pbtns{display:flex;gap:8px;margin-top:12px}.ph .row1 .pbtns .pill{margin-top:0}
+.mtop{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}.mtop .pill{height:34px}.mtop .betatag{margin-right:auto}
+.betatag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue2);border:1px solid var(--blue2);border-radius:999px;padding:2px 8px}
+.picker{padding:12px 16px;border-bottom:1px solid var(--line)}.picker input{width:100%;background:none;border:1px solid var(--line);border-radius:999px;padding:11px 16px;margin-bottom:8px;font-size:15px;outline:0}.picker input:focus{border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip2{background:rgba(47,107,255,.18);border:1px solid var(--blue);border-radius:999px;padding:4px 10px;font-size:13px}
+.convo .snip{color:var(--dim);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.badge{background:var(--blue);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 8px;flex:none}
+.thead{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}.thead .swap{margin:0}
+.gpanel{border-bottom:1px solid var(--line);background:#080a0b}.gact{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}.gact .pill{height:34px}.gpanel input{width:calc(100% - 32px);margin:0 16px;background:none;border:1px solid var(--line);border-radius:8px;padding:10px 12px;outline:0}
+.mlist{display:flex;flex-direction:column;gap:8px;padding:14px 16px;min-height:50vh}
+.mrow{display:flex}.mrow.me{justify-content:flex-end}.bub{max-width:78%;background:#16181c;border-radius:18px 18px 18px 4px;padding:8px 12px;overflow-wrap:anywhere}
+.mrow.me .bub{background:var(--blue);border-radius:18px 18px 4px 18px}.bn{font-size:12px;color:var(--blue2);font-weight:700}.bt{white-space:pre-wrap;line-height:1.4}
+.bw{display:flex;gap:8px;font-size:11px;opacity:.7;margin-top:2px}.bw button{background:none;border:0;color:inherit;padding:0;font-size:11px;cursor:pointer}
+.mcomp{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;padding:10px 16px;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.mcomp textarea{flex:1;background:#101214;border:1px solid var(--line);border-radius:20px;padding:10px 14px;font-size:15px;min-height:42px;max-height:140px;resize:none;outline:0}.mcomp textarea:focus{border-color:var(--blue)}
+.mcomp .pill{height:42px}.mcomp~.msg{padding:0 16px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:999px;font-weight:600;z-index:90;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:90vw}
+@media (max-width:700px){.mcomp{bottom:58px}}
 </style>
 
 </head>
@@ -185,6 +204,7 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
     <div class="logo"><img class="flame" alt="" data-logo><span>Fireside</span></div>
     <button class="item" data-p="home"><span class="ms">home</span><span>Home</span></button>
     <button class="item" data-p="search"><span class="ms">search</span><span>Search</span></button>
+    <button class="item" data-p="messages"><span class="ms">mail</span><span>Messages</span><i class="mdot dot" hidden></i></button>
     <button class="item" data-p="profile"><span class="ms">person</span><span>Profile</span></button>
     <button class="item" data-p="settings"><span class="ms">settings</span><span>Settings</span></button>
     <button class="pill" id="nPost"><span class="txt">Post</span><span class="ms">edit_square</span></button>
@@ -201,7 +221,7 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
     <div class="foot" id="foot"></div>
   </aside>
 </div>
-<div class="bottom"><button data-p="home"><span class="ms">home</span>Home</button><button data-p="search"><span class="ms">search</span>Search</button><button data-p="profile"><span class="ms">person</span>Profile</button><button id="bMenu"><span class="ms">menu</span>Menu</button></div>
+<div class="bottom"><button data-p="home"><span class="ms">home</span>Home</button><button data-p="search"><span class="ms">search</span>Search</button><button data-p="messages"><span class="ms">mail</span>Messages<i class="mdot dot" hidden></i></button><button data-p="profile"><span class="ms">person</span>Profile</button><button id="bMenu"><span class="ms">menu</span>Menu</button></div>
 <button class="fab" id="fab" aria-label="New post"><span class="ms">edit_square</span></button>
 <div class="menu" id="menu" hidden></div>
 <dialog id="auth">
@@ -273,8 +293,9 @@ T.addEventListener("hashchange", () => route());
 function setNav(page) { document.querySelectorAll("[data-p]").forEach(b => b.classList.toggle("on", b.dataset.p === page)); }
 function renderMain() { route(); }
 function route() {
-  const [page, arg] = getRoute().split("/"); setNav(page); $("tabs").hidden = true;
+  const [page, arg] = getRoute().split("/"); setNav(page); $("tabs").hidden = true; if (page !== "messages") curThread = null;
   if (page === "profile") return renderProfile(arg || (session ? myName() : ""));
+  if (page === "messages") return renderMessages(arg);
   if (page === "tag") return renderTag(arg);
   if (page === "followers" || page === "following") return renderFollowList(page, arg);
   if (page === "post") return renderPost(arg);
@@ -342,13 +363,14 @@ function postEl(p, big) {
     if (c.querySelector(".editor")) return;
     const edr = el("div", "editor"), ta = el("textarea"), row = el("div", "erow"), cn = el("span", "cnt"), sv = el("button", "pill", "Save"), cx = el("button", "pill ghost", "Cancel"), em = el("div", "msg");
     ta.value = p.body; ta.maxLength = MAX; ta.rows = 3; ta.setAttribute("aria-label", "Edit post");
-    const upd = () => { cn.textContent = ta.value.length + "/" + MAX; sv.disabled = !ta.value.trim() || ta.value.trim() === p.body; ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 320) + "px"; };
-    ta.oninput = upd; row.append(cn, cx, sv); edr.append(ta, row, em); body.hidden = true; body.after(edr); ta.focus(); upd();
+    let flaggedE = false;
+    const upd = () => { cn.textContent = ta.value.length + "/" + MAX; sv.disabled = !ta.value.trim() || ta.value.trim() === p.body || flaggedE; ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 320) + "px"; };
+    ta.oninput = upd; modLive(ta, bad => { flaggedE = bad; em.textContent = bad ? MOD_MSG : ""; upd(); }); row.append(cn, cx, sv); edr.append(ta, row, em); body.hidden = true; body.after(edr); ta.focus(); upd();
     const close = () => { edr.remove(); body.hidden = false; };
     cx.onclick = close;
-    sv.onclick = async () => { sv.disabled = true; em.textContent = "";
+    sv.onclick = async () => { sv.disabled = true; em.textContent = ""; if (await modBad(ta.value)) { flaggedE = true; em.textContent = MOD_MSG; upd(); return; }
       const { data, error } = await sb.from("posts").update({ body: ta.value.trim() }).eq("id", p.id).select("body,edited_at").single();
-      if (error) { em.textContent = /column|schema cache|permission|policy/i.test(error.message) ? "Editing needs the latest fireside-setup.sql in Supabase." : error.message; upd(); return; }
+      if (error) { em.textContent = isModErr(error) ? MOD_MSG : /column|schema cache|permission|policy/i.test(error.message) ? "Editing needs the latest fireside-setup.sql in Supabase." : error.message; upd(); return; }
       p.body = data.body; p.edited_at = data.edited_at || new Date().toISOString(); body.innerHTML = md(p.body); linkify(body); close();
       if (!meta.querySelector(".ed")) { const t = el("span", "ed", "(Edited)"); t.title = "Edited just now"; when.after(t); } flash(art); };
     ta.onkeydown = e => { if (e.key === "Escape") close(); if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !sv.disabled) sv.click(); };
@@ -383,7 +405,7 @@ async function loadPosts() {
   degraded = false;
   if (res.error) { const res0 = res.error; res = await sb.from("posts").select("id,body,created_at,user_id").order("created_at", { ascending: false }).limit(100); degraded = !res.error; if (degraded) degradedWhy = res0.message; }
   const { data, error } = res; loaded = true;
-  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 19]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
+  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 20]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
   await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = data; renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
 }
 async function loadProfile() { profile = null; sugCache = null;
@@ -423,7 +445,7 @@ async function renderProfile(name) {
   $("pTitle").textContent = dn(p);
   const own = session && p.id === session.user.id, ph = el("div", "ph"), r1 = el("div", "row1");
   const big = el("div", "big", p.avatar || dn(p)[0].toUpperCase()); const bcol = avColor(p.avatar_bg); if (p.avatar && bcol) big.style.background = bcol; r1.append(big);
-  if (own) { const e = el("button", "pill ghost", "Edit profile"); e.onclick = () => go("settings"); r1.append(e); } else { const fb = followBtn(p.id); if (fb) r1.append(fb); }
+  if (own) { const e = el("button", "pill ghost", "Edit profile"); e.onclick = () => go("settings"); r1.append(e); } else { const bw = el("div", "pbtns"), mb = el("button", "pill ghost", "Message"); mb.onclick = () => startDM(p.id); bw.append(mb); const fb = followBtn(p.id); if (fb) bw.append(fb); r1.append(bw); }
   const h = el("h2"); h.append(dn(p)); marks(p, h);
   ph.append(r1, h, el("div", "un", "@" + p.username)); if (p.status) ph.append(el("div", "stat", p.status));
   if (p.bio) ph.append(el("div", "bio", p.bio));
@@ -493,9 +515,10 @@ function renderSettings() {
   const msg = el("div", "msg"); msg.setAttribute("role", "alert"); const save = el("button", "pill", "Save changes"); save.style.marginTop = "18px";
   save.onclick = async () => {
     const patch = { display_name: nick.value.trim() || null, bio: bio.value.trim() || null, avatar: sel || null, avatar_bg: abg || null, banner: ban || null, status: sta.value.trim() || null }; msg.style.color = ""; msg.textContent = "";
+    if (await modBad([nick.value, bio.value, sta.value].join(" "))) { msg.textContent = MOD_MSG; return; }
     for (const [k, label] of SOCIALS) { const h = hnd(ins[k].value); if (!/^[A-Za-z0-9._-]{0,40}$/.test(h)) { msg.textContent = label + " handle can only use letters, numbers, . _ -"; return; } patch[k] = h || null; }
     save.disabled = true; const { error } = await sb.from("profiles").update(patch).eq("id", session.user.id); save.disabled = false;
-    if (error) { msg.textContent = /column|schema cache|profile_fields_ok/i.test(error.message) ? "Run the latest fireside-setup.sql in Supabase to enable the new profile options." : error.message; return; }
+    if (error) { msg.textContent = isModErr(error) ? MOD_MSG : /column|schema cache|profile_fields_ok/i.test(error.message) ? "Run the latest fireside-setup.sql in Supabase to enable the new profile options." : error.message; return; }
     msg.style.color = "var(--ok)"; msg.textContent = "Saved."; save.textContent = "\u2713 Saved"; save.classList.add("done"); setTimeout(() => { save.textContent = "Save changes"; save.classList.remove("done"); }, 1400); await loadProfile(); loadPosts();
   };
   f.append(save, msg);
@@ -708,6 +731,120 @@ function legalBox(cls) {
   const st = el("div", "stl"); st.append("Service problems? ", ext(el("a"), "Check status", STATUS_URL)); w.append(st); return w;
 }
 
+// ---------- text moderation (checked as you type; the database enforces it too) ----------
+const MOD_MSG = "This text includes language that isn't allowed on Fireside.", modCache = new Map();
+async function modBad(text) { const t = (text || "").trim(); if (!t) return false; if (modCache.has(t)) return modCache.get(t);
+  const { data, error } = await sb.rpc("moderation_check", { t }); const bad = !error && data === true; if (modCache.size > 300) modCache.clear(); modCache.set(t, bad); return bad; }
+const isModErr = e => !!e && /moderation/i.test(e.message || "");
+function modLive(input, onState) { let tm, tok = 0; input.addEventListener("input", () => { clearTimeout(tm); const my = ++tok;
+  tm = setTimeout(async () => { const bad = await modBad(input.value); if (my === tok) onState(bad); }, 350); }); }
+function toast(t) { const d = el("div", "toast", t); document.body.append(d); setTimeout(() => d.remove(), 3400); }
+
+// ---------- messages & group messages (beta) ----------
+const PROF = {}; let curThread = null;
+async function profilesFor(ids) { const need = [...new Set(ids)].filter(i => i && !PROF[i]); if (!need.length) return;
+  const { data } = await sb.from("profiles").select("*").in("id", need); (data || []).forEach(u => PROF[u.id] = u); }
+const pname = id => PROF[id] ? dn(PROF[id]) : "someone";
+const otherOf = c => (c.member_ids || []).find(i => i !== session.user.id);
+function convoLabel(c) { if (c.is_group) return c.title || (((c.member_ids || []).filter(i => i !== session.user.id).map(pname).slice(0, 3).join(", ")) || "Group"); const o = otherOf(c); return o ? pname(o) : "Unknown"; }
+function convoAvatar(c) { if (c.is_group) return el("div", "av emo", "\u{1F465}"); const u = PROF[otherOf(c)]; return av(dn(u), u && u.avatar, u && u.avatar_bg); }
+const setDot = n => document.querySelectorAll(".mdot").forEach(d => { d.hidden = !n; d.textContent = n > 9 ? "9+" : String(n || ""); });
+async function refreshUnread() { if (!session) { setDot(0); return; } const { data } = await sb.rpc("my_conversations"); setDot((data || []).reduce((a, c) => a + (c.unread || 0), 0)); }
+async function startDM(uid) { if (!session) { openAuth("in"); return; } const { data, error } = await sb.rpc("start_dm", { other: uid });
+  if (error) { toast(/function|schema cache/i.test(error.message) ? "Messages need the latest fireside-setup.sql in Supabase." : error.message); return; } go("messages/" + data); }
+function onMsg(x) { if (!session || !x) return; if (curThread && x.conversation_id === curThread.cid) { curThread.add(x); } else refreshUnread(); }
+
+function picker(multi, onDone, mode) {
+  const box = el("div", "picker"), inp = el("input"), res = el("div"), chips = el("div", "chips"), sel = new Map(); let tm, title = null;
+  if (multi && mode !== "add") { title = el("input"); title.placeholder = "Group name (optional)"; title.maxLength = 40; title.setAttribute("aria-label", "Group name"); box.append(title); }
+  inp.placeholder = "Search people by name or @callsign"; inp.setAttribute("aria-label", "Search people");
+  const go2 = el("button", "pill", mode === "add" ? "Add" : "Create group"); go2.disabled = true; go2.style.marginTop = "10px";
+  const draw = () => { chips.innerHTML = ""; sel.forEach((u, id) => { const c = el("button", "chip2", dn(u) + " \u00d7"); c.type = "button"; c.onclick = () => { sel.delete(id); draw(); }; chips.append(c); }); go2.disabled = !sel.size; };
+  const run = async () => { const t = inp.value.trim().replace(/[,()%*\\]/g, " ").trim(); res.innerHTML = ""; if (!t) return;
+    const { data } = await sb.from("profiles").select("*").or("username.ilike.%" + t + "%,display_name.ilike.%" + t + "%").limit(8);
+    (data || []).filter(u => u.id !== session.user.id).forEach(u => { PROF[u.id] = u; const r = el("div", "person"), c = el("div"), l = el("div", "meta"); c.style.cssText = "flex:1;min-width:0";
+      const nm = el("b", "", dn(u)); l.append(nm); marks(u, l); l.append(el("span", "", "@" + u.username)); c.append(l); r.append(av(dn(u), u.avatar, u.avatar_bg), c);
+      r.onclick = () => { if (!multi) { onDone([u.id]); return; } sel.set(u.id, u); draw(); }; res.append(r); }); };
+  inp.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 250); };
+  go2.onclick = async () => { go2.disabled = true; await onDone([...sel.keys()], title ? title.value.trim() : ""); go2.disabled = !sel.size; };
+  box.append(inp, res); if (multi) box.append(chips, go2); setTimeout(() => inp.focus(), 30); return box;
+}
+async function renderMessages(arg) {
+  if (!session) { $("pTitle").textContent = "Messages"; return signInPrompt("to use messages."); }
+  if (arg) return renderThread(arg);
+  const m = $("main"); $("pTitle").textContent = "Messages"; const my = ++rid; curThread = null; m.innerHTML = SK.repeat(2);
+  const { data, error } = await sb.rpc("my_conversations"); if (my !== rid) return; m.innerHTML = "";
+  const top = el("div", "mtop"), b1 = el("button", "pill", "New message"), b2 = el("button", "pill ghost", "New group"), slot = el("div");
+  top.append(el("span", "betatag", "Beta"), b1, b2); m.append(top, slot);
+  const open = multi => { slot.innerHTML = ""; slot.append(picker(multi, async (ids, title) => {
+    if (!multi) { startDM(ids[0]); return; }
+    if (title && await modBad(title)) { toast(MOD_MSG); return; }
+    const { data: id, error: e } = await sb.rpc("create_group", { title: title || "", members: ids }); if (e) { toast(isModErr(e) ? MOD_MSG : e.message); return; } go("messages/" + id); })); };
+  b1.onclick = () => open(false); b2.onclick = () => open(true);
+  if (error) { m.append(note("Messages need setup", "Run the latest fireside-setup.sql in Supabase.")); return; }
+  if (!data.length) { m.append(note("No messages yet", "Start one with New message.")); return; }
+  await profilesFor(data.flatMap(c => c.member_ids || [])); if (my !== rid) return;
+  data.forEach(c => { const r = el("div", "person convo"), t = el("div"), l = el("div", "meta"); t.style.cssText = "flex:1;min-width:0";
+    l.append(el("b", "", convoLabel(c)), el("span", "", c.last_message_at ? "\u00b7 " + ago(c.last_message_at) : ""));
+    const who = c.last_sender === session.user.id ? "You: " : (c.is_group && c.last_sender ? pname(c.last_sender) + ": " : "");
+    t.append(l, el("div", "snip", c.last_body ? who + c.last_body : "No messages yet")); r.append(convoAvatar(c), t);
+    if (c.unread) r.append(el("span", "badge", String(c.unread))); r.onclick = () => go("messages/" + c.id); m.append(r); });
+  setDot(data.reduce((a, c) => a + (c.unread || 0), 0));
+}
+async function renderThread(cid) {
+  const m = $("main"), my = ++rid, me = session.user.id; $("pTitle").textContent = "Messages"; curThread = null; m.innerHTML = SK.repeat(2);
+  const { data: convos } = await sb.rpc("my_conversations"); if (my !== rid) return;
+  const c = (convos || []).find(x => x.id === cid); m.innerHTML = "";
+  if (!c) { m.append(note("Conversation not found", "You may have left it.")); return; }
+  await profilesFor(c.member_ids || []);
+  const { data: raw } = await sb.from("messages").select("*").eq("conversation_id", cid).order("created_at", { ascending: false }).limit(200); if (my !== rid) return;
+  const msgs = (raw || []).reverse(); $("pTitle").textContent = convoLabel(c);
+  const head = el("div", "thead"), back = el("button", "swap", "\u2190 Messages"); back.onclick = () => go("messages"); head.append(back, el("span", "betatag", "Beta"));
+  const panel = el("div", "gpanel"); panel.hidden = true;
+  if (c.is_group) { const mb = el("button", "pill ghost", "Members"); mb.style.cssText = "margin-left:auto;height:32px"; mb.onclick = () => { panel.hidden = !panel.hidden; if (!panel.hidden) draw(); }; head.append(mb); }
+  else { const u = PROF[otherOf(c)]; if (u) { const pb = el("button", "pill ghost", "Profile"); pb.style.cssText = "margin-left:auto;height:32px"; pb.onclick = () => go("profile/" + u.username); head.append(pb); } }
+  async function draw() { panel.innerHTML = "";
+    const { data: mem } = await sb.from("conversation_members").select("user_id,role").eq("conversation_id", cid); await profilesFor((mem || []).map(x => x.user_id));
+    const admin = (mem || []).some(x => x.user_id === me && x.role === "admin");
+    (mem || []).forEach(x => { const u = PROF[x.user_id], r = el("div", "person"), t = el("div"); t.style.flex = "1"; t.append(el("b", "", pname(x.user_id)), el("small", "", x.role === "admin" ? " \u00b7 admin" : ""));
+      r.append(av(dn(u), u && u.avatar, u && u.avatar_bg), t); r.onclick = () => { if (u) go("profile/" + u.username); }; panel.append(r); });
+    const act = el("div", "gact"), slot = el("div");
+    if (admin) { const add = el("button", "pill ghost", "Add people"), ren = el("button", "pill ghost", "Rename");
+      add.onclick = () => { slot.innerHTML = ""; slot.append(picker(true, async ids => { const { error } = await sb.rpc("add_members", { cid, members: ids }); if (error) { toast(error.message); return; } slot.innerHTML = ""; draw(); refreshOne(); }, "add")); };
+      ren.onclick = () => { slot.innerHTML = ""; const i = el("input"), s2 = el("button", "pill", "Save"); i.value = c.title || ""; i.maxLength = 40; i.placeholder = "Group name"; s2.style.marginTop = "8px";
+        s2.onclick = async () => { if (await modBad(i.value)) { toast(MOD_MSG); return; } const { error } = await sb.from("conversations").update({ title: i.value.trim() || null }).eq("id", cid); if (error) { toast(isModErr(error) ? MOD_MSG : error.message); return; } c.title = i.value.trim() || null; $("pTitle").textContent = convoLabel(c); slot.innerHTML = ""; };
+        slot.append(i, s2); i.focus(); };
+      act.append(add, ren); }
+    const lv = el("button", "pill ghost danger", "Leave group");
+    lv.onclick = async () => { if (!lv.dataset.s) { lv.dataset.s = 1; lv.textContent = "Tap again to leave"; return; }
+      const { error } = await sb.from("conversation_members").delete().eq("conversation_id", cid).eq("user_id", me); if (error) toast(error.message); else { go("messages"); refreshUnread(); } };
+    act.append(lv); panel.append(act, slot); }
+  const refreshOne = async () => { const { data } = await sb.rpc("my_conversations"); const n = (data || []).find(x => x.id === cid); if (n) { c.member_ids = n.member_ids; await profilesFor(c.member_ids); } };
+  const list = el("div", "mlist"), seen = new Set(); m.append(head, panel, list);
+  const toEnd = () => window.scrollTo(0, document.body.scrollHeight);
+  const markRead = async () => { await sb.from("conversation_members").update({ last_read_at: new Date().toISOString() }).eq("conversation_id", cid).eq("user_id", me); refreshUnread(); };
+  const bubble = x => { const mine = x.sender_id === me, row = el("div", "mrow" + (mine ? " me" : "")), col = el("div", "bub");
+    if (c.is_group && !mine) col.append(el("div", "bn", pname(x.sender_id)));
+    col.append(el("div", "bt", x.body)); const bw = el("div", "bw", ago(x.created_at) + " ");
+    if (mine) { const d = el("button", "", "Delete"); d.onclick = async () => { if (!d.dataset.s) { d.dataset.s = 1; d.textContent = "Confirm?"; return; } const { error } = await sb.from("messages").delete().eq("id", x.id); if (!error) row.remove(); }; bw.append(d); }
+    col.append(bw); row.append(col); return row; };
+  const addMsg = x => { if (seen.has(x.id)) return; seen.add(x.id); list.append(bubble(x)); };
+  msgs.forEach(addMsg);
+  const comp = el("div", "mcomp"), ta = el("textarea"), send = el("button", "pill", "Send"), warn = el("div", "msg"); let flagged = false;
+  ta.placeholder = "Message"; ta.rows = 1; ta.maxLength = 2000; ta.setAttribute("aria-label", "Message");
+  const upd = () => { send.disabled = !ta.value.trim() || flagged; ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 140) + "px"; };
+  ta.oninput = upd; modLive(ta, bad => { flagged = bad; warn.textContent = bad ? MOD_MSG : ""; upd(); }); upd();
+  const doSend = async () => { if (send.disabled) return; const body = ta.value.trim();
+    if (await modBad(body)) { flagged = true; warn.textContent = MOD_MSG; upd(); return; } send.disabled = true;
+    const { data, error } = await sb.from("messages").insert({ conversation_id: cid, body }).select().single();
+    if (error) { warn.textContent = isModErr(error) ? MOD_MSG : error.message; upd(); return; }
+    ta.value = ""; warn.textContent = ""; upd(); addMsg(data); toEnd(); };
+  send.onclick = doSend; ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); doSend(); } };
+  comp.append(ta, send); m.append(comp, warn);
+  curThread = { cid, add: async x => { await profilesFor([x.sender_id]); addMsg(x); toEnd(); markRead(); } };
+  toEnd(); markRead();
+}
+
 // ---------- account menu ----------
 async function signOut() { await sb.auth.signOut(); go("home"); }
 function renderChip() {
@@ -760,16 +897,16 @@ function composer(parent) {
    <div class="bar"><button class="t" id="tg" type="button">Preview</button><span class="cnt" id="cnt"></span><button class="pill" id="send">${parent ? "Reply" : "Post"}</button></div>
    <div class="msg" id="pMsg" role="alert"></div>`;
   c.append(b);
-  const ta = b.querySelector("#body"), pvw = b.querySelector("#pv"), cnt = b.querySelector("#cnt"), send = b.querySelector("#send"), tg = b.querySelector("#tg");
-  const upd = () => { const n = ta.value.length; cnt.textContent = n + "/" + MAX; cnt.className = "cnt" + (n > MAX ? " over" : ""); send.disabled = !ta.value.trim() || n > MAX;
+  const ta = b.querySelector("#body"), pvw = b.querySelector("#pv"), cnt = b.querySelector("#cnt"), send = b.querySelector("#send"), tg = b.querySelector("#tg"); let flagged = false;
+  const upd = () => { const n = ta.value.length; cnt.textContent = n + "/" + MAX; cnt.className = "cnt" + (n > MAX ? " over" : ""); send.disabled = !ta.value.trim() || n > MAX || flagged;
     ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 300) + "px"; };
   tg.onclick = () => { pv = !pv; ta.hidden = pv; pvw.hidden = !pv; tg.textContent = pv ? "Edit" : "Preview";
     if (pv) pvw.innerHTML = ta.value.trim() ? md(ta.value) : '<span style="color:var(--dim)">Nothing to preview.</span>'; };
-  ta.oninput = upd; upd();
+  ta.oninput = upd; upd(); modLive(ta, bad => { flagged = bad; b.querySelector("#pMsg").textContent = bad ? MOD_MSG : ""; upd(); });
   const post = async () => { if (send.disabled) return; send.disabled = true;
-    const mE = b.querySelector("#pMsg");
+    const mE = b.querySelector("#pMsg"); if (await modBad(ta.value)) { flagged = true; mE.textContent = MOD_MSG; upd(); return; }
     const { data: ins, error } = await sb.from("posts").insert(parent ? { body: ta.value.trim(), parent_id: parent } : { body: ta.value.trim() }).select("id").single();
-    if (error) { mE.textContent = error.message; upd(); return; }
+    if (error) { mE.textContent = isModErr(error) ? MOD_MSG : error.message; upd(); return; }
     ta.value = ""; mE.textContent = ""; if (ins) freshId = ins.id; if (pv) tg.click(); upd(); const sl = parent ? "Reply" : "Post"; send.textContent = "\u2713 Posted"; send.classList.add("done"); setTimeout(() => { send.textContent = sl; send.classList.remove("done"); }, 1200); if (parent) { route(); loadPosts(); return; } await loadPosts();
     if (ins && !posts.some(x => x.id === ins.id)) mE.textContent = "Posted, but the feed can't read it back. Run fireside-setup.sql in Supabase.";
   };
@@ -819,6 +956,7 @@ $("aGo").onclick = async () => {
   }
   if (mode === "up") { const username = $("aName").value.trim();
     if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) { msg.textContent = "Callsign must be 3-20 letters, numbers or _."; return; }
+    if (await modBad(username)) { msg.textContent = "That callsign isn't allowed. Please pick another."; return; }
     res = await sb.auth.signUp({ email, password, options: { data: { username }, ...(location.protocol.startsWith("http") ? { emailRedirectTo: location.origin + location.pathname } : {}) } });
     if (!res.error && !res.data.session) { msg.style.color = "var(--ok)"; msg.textContent = "Check your email to confirm, then sign in."; return; }
   } else res = await sb.auth.signInWithPassword({ email, password });
@@ -826,8 +964,9 @@ $("aGo").onclick = async () => {
 
 
 $("q").oninput = e => { q = e.target.value; if (getRoute().split("/")[0] !== "search") go("search"); else route(); };
-document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const p = b.dataset.p; if ((p === "profile" || p === "settings") && !session) { openAuth("in"); return; } go(p); });
+document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const p = b.dataset.p; if ((p === "profile" || p === "settings" || p === "messages") && !session) { openAuth("in"); return; } go(p); });
 $("bMenu").onclick = openMenu;
+setInterval(() => { if (session && !document.hidden) refreshUnread(); }, 60000); window.addEventListener("focus", () => refreshUnread());
 $("foot").append(legalBox("lg"));
 $("tAll").onclick = () => setTab("all"); $("tFol").onclick = () => setTab("following");
 const compose = () => { if (!session) { openAuth("in"); return; } go("home"); setTimeout(() => { const t = $("body"); if (t) t.focus(); }, 60); };
@@ -836,10 +975,11 @@ $("nPost").onclick = $("fab").onclick = compose;
 (async function () {
   renderChip(); $("main").innerHTML = '<div class="sk"></div>'.repeat(3);
   const { data } = await sb.auth.getSession(); session = data.session;
-  await loadProfile(); await loadFollowing(); route(); loadPosts();
+  await loadProfile(); await loadFollowing(); route(); loadPosts(); refreshUnread();
   sb.auth.onAuthStateChange(async (_e, s) => { const ch = s?.user?.id !== session?.user?.id; session = s;
-    if (ch) { myLikes.clear(); myFollowing.clear(); sugCache = null; feedTab = "all"; fposts = null; await loadProfile(); await loadFollowing(); route(); loadPosts(); } });
+    if (ch) { myLikes.clear(); myFollowing.clear(); sugCache = null; feedTab = "all"; fposts = null; await loadProfile(); await loadFollowing(); route(); loadPosts(); refreshUnread(); } });
   sb.channel("fireside")
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, e => onMsg(e.new))
     .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, e => { const r = e.new || {};
       if (e.eventType === "INSERT" && r.parent_id) { if (!(session && r.user_id === session.user.id)) bump("reply", r.parent_id, 1); return; }
       loadPosts(); })
