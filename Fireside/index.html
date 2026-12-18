@@ -195,6 +195,8 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
 .mcomp .pill{height:42px}.mcomp~.msg{padding:0 16px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:999px;font-weight:600;z-index:90;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:90vw}
 @media (max-width:700px){.mcomp{bottom:58px}}
+.helpbar{margin:8px 0;padding:10px 12px;border:1px solid rgba(47,107,255,.55);background:rgba(47,107,255,.10);border-radius:12px;font-size:14px;line-height:1.45}.helpbar[hidden]{display:none}.helpbar a{color:var(--blue2)}
+.mlist~.helpbar{margin:8px 16px}
 </style>
 
 </head>
@@ -357,7 +359,7 @@ function postEl(p, big) {
       meta.append(pb); }
     const eb = el("button", "del", "Edit"); d.style.marginLeft = "0"; if (meta.querySelector(".del")) eb.style.marginLeft = "0";
     eb.onclick = () => startEdit(); meta.append(eb, d); }
-  const body = el("div", "md"); body.innerHTML = md(p.body); linkify(body); c.append(meta, body, actions(p)); art.append(a, c);
+  const body = el("div", "md"); body.innerHTML = md(p.body); linkify(body); c.append(meta, body); if (supportHit(p.body)) c.append(helpBar()); c.append(actions(p)); art.append(a, c);
   const flash = n => { n.classList.remove("fresh"); void n.offsetWidth; n.classList.add("fresh"); setTimeout(() => n.classList.remove("fresh"), 1400); };
   function startEdit() {
     if (c.querySelector(".editor")) return;
@@ -405,7 +407,7 @@ async function loadPosts() {
   degraded = false;
   if (res.error) { const res0 = res.error; res = await sb.from("posts").select("id,body,created_at,user_id").order("created_at", { ascending: false }).limit(100); degraded = !res.error; if (degraded) degradedWhy = res0.message; }
   const { data, error } = res; loaded = true;
-  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 20]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
+  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 21]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
   await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = data; renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
 }
 async function loadProfile() { profile = null; sugCache = null;
@@ -740,6 +742,18 @@ function modLive(input, onState) { let tm, tok = 0; input.addEventListener("inpu
   tm = setTimeout(async () => { const bad = await modBad(input.value); if (my === tok) onState(bad); }, 350); }); }
 function toast(t) { const d = el("div", "toast", t); document.body.append(d); setTimeout(() => d.remove(), 3400); }
 
+// ---------- support banner: shown with suicide-related words (never blocks) ----------
+let supportRe = null;
+async function loadSupport() { try { const { data, error } = await sb.rpc("support_terms"); if (error || !data || !data.length) return;
+  const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  supportRe = new RegExp("(^|[^a-z0-9])(" + data.map(t => esc(String(t).toLowerCase())).join("|") + ")($|[^a-z0-9])", "i"); } catch (e) {} }
+const supportReady = loadSupport();
+const supportHit = t => !!supportRe && supportRe.test(String(t || "").replace(/[\u2018\u2019]/g, "'"));
+function helpBar() { const d = el("div", "helpbar"), ext = (txt, url) => { const a = el("a", "", txt); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+  d.setAttribute("role", "note");
+  d.append(el("b", "", "You're not alone. "), "If you're struggling or thinking about suicide, help is available right now. In the U.S., call or text ", ext("988", "https://988lifeline.org"),
+    " (Suicide & Crisis Lifeline) or text HOME to 741741 (Crisis Text Line). Outside the U.S., find a helpline at ", ext("findahelpline.com", "https://findahelpline.com"), "."); return d; }
+
 // ---------- messages & group messages (beta) ----------
 const PROF = {}; let curThread = null;
 async function profilesFor(ids) { const need = [...new Set(ids)].filter(i => i && !PROF[i]); if (!need.length) return;
@@ -840,7 +854,8 @@ async function renderThread(cid) {
     if (error) { warn.textContent = isModErr(error) ? MOD_MSG : error.message; upd(); return; }
     ta.value = ""; warn.textContent = ""; upd(); addMsg(data); toEnd(); };
   send.onclick = doSend; ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); doSend(); } };
-  comp.append(ta, send); m.append(comp, warn);
+  const sup = helpBar(); sup.hidden = true; ta.addEventListener("input", () => { sup.hidden = !supportHit(ta.value); });
+  comp.append(ta, send); m.append(sup, comp, warn);
   curThread = { cid, add: async x => { await profilesFor([x.sender_id]); addMsg(x); toEnd(); markRead(); } };
   toEnd(); markRead();
 }
@@ -903,6 +918,7 @@ function composer(parent) {
   tg.onclick = () => { pv = !pv; ta.hidden = pv; pvw.hidden = !pv; tg.textContent = pv ? "Edit" : "Preview";
     if (pv) pvw.innerHTML = ta.value.trim() ? md(ta.value) : '<span style="color:var(--dim)">Nothing to preview.</span>'; };
   ta.oninput = upd; upd(); modLive(ta, bad => { flagged = bad; b.querySelector("#pMsg").textContent = bad ? MOD_MSG : ""; upd(); });
+  const sup = helpBar(); sup.hidden = true; b.append(sup); ta.addEventListener("input", () => { sup.hidden = !supportHit(ta.value); });
   const post = async () => { if (send.disabled) return; send.disabled = true;
     const mE = b.querySelector("#pMsg"); if (await modBad(ta.value)) { flagged = true; mE.textContent = MOD_MSG; upd(); return; }
     const { data: ins, error } = await sb.from("posts").insert(parent ? { body: ta.value.trim(), parent_id: parent } : { body: ta.value.trim() }).select("id").single();
@@ -974,7 +990,7 @@ $("nPost").onclick = $("fab").onclick = compose;
 
 (async function () {
   renderChip(); $("main").innerHTML = '<div class="sk"></div>'.repeat(3);
-  const { data } = await sb.auth.getSession(); session = data.session;
+  const { data } = await sb.auth.getSession(); session = data.session; await supportReady;
   await loadProfile(); await loadFollowing(); route(); loadPosts(); refreshUnread();
   sb.auth.onAuthStateChange(async (_e, s) => { const ch = s?.user?.id !== session?.user?.id; session = s;
     if (ch) { myLikes.clear(); myFollowing.clear(); sugCache = null; feedTab = "all"; fposts = null; await loadProfile(); await loadFollowing(); route(); loadPosts(); refreshUnread(); } });
