@@ -1,160 +1,144 @@
-## Introducing The "Fireside" Acceptable Use Policy
-This is a legal document that overviews and guides the moderation and safety of users on Fireside.
+# The Fireside Acceptable Use Policy & Trust Center
+**Effective Date:** December 2026  
+**Operated by:** Nitrogen LLC
 
-### Civic Integrity Policy
-**December 2026**
-We believe civic participation starts with access to accurate information, and we’re empowering the community to keep election conversations open and informed.
+This document governs the moderation, safety, intellectual property, privacy, and acceptable use of **Fireside**. By creating an account or accessing Fireside, you agree to abide by these rules.
 
-**Civic Processes Defined**
-The Civic Integrity policy addresses misleading content that could affect participation in elections or other civic processes. This includes content that may confuse people about how, when, or where to participate, or that aims to discourage participation.
+---
 
-‎Fireside‎ defines civic processes as events or procedures mandated, organized, and conducted by the governing and/or electoral body of a country, state, region, district, or municipality to address a matter of common concern through public participation. Some examples of civic processes may include:
+## 1. Core Principles & Enforcement Philosophy
+Fireside is built to support open, safe, and constructive public conversation—**without 18+, adult, or NSFW content**. We believe in:
+* **Defending User Voice:** We protect lawful expression and only restrict content when it violates these rules or applicable law.
+* **Proportionality:** Moderation scales with the severity of the harm, ranging from visibility limits to permanent suspension.
+* **Transparency:** When we restrict content or take action on an account, we notify the user of the rule violated and provide a clear path to appeal.
 
-* Political elections
-* Censuses
-* Referenda and ballot initiatives
-This policy addresses three categories of misleading behavior and content:
+### Public-Interest Exceptions
+In rare cases, content posted by elected officials, government bodies, or major public figures that violates a rule may be left up if there is a legitimate public interest in keeping it accessible (for example, to hold public officials accountable). In these cases, Fireside places the post behind a **public-interest notice**, removes it from recommendations and search, and disables likes, reposts, and shares. *This exception never applies to Child Safety, Adult/NSFW content, self-harm encouragement, or direct threats of violence.*
 
-Misleading information about how to participate: Such as advancing verifiably false or misleading information about how to participate in an election or other civic process.
+---
 
-This includes, but is not limited to:
-* misleading information about procedures to participate in a civic process (for example, that you can vote by post, text message, email, or phone call in jurisdictions where these are not a possibility);
-* misleading information about requirements for participation, including identification or citizenship requirements;
-* misleading claims that cause confusion about the established laws, regulations, procedures, and methods of a civic process, or about the actions of officials or entities executing those civic processes; and
-* misleading statements or information about the official, announced date or time of a civic process.
-Suppression: Such as advancing verifiably false or misleading information about the circumstances surrounding a civic process intended to intimidate or dissuade people from participating in an election or other civic process.
+## 2. Safety & Prohibited Content
 
-This includes, but is not limited to:
-* misleading claims that polling places are closed, that polling has ended, or other misleading information relating to votes not being counted;
-* misleading claims about police or law enforcement activity related to voting in an election, polling places, or collecting census information; and
-* misleading claims about long lines, equipment problems, or other disruptions at voting locations during election periods.
-Intimidation: Such as engaging in or promoting behaviors that may coerce others to refrain from participating in a civic process.
+### 2.1 Zero Tolerance for Adult, 18+, and NSFW Content
+Fireside is a **non-adult platform**. We strictly prohibit **any** 18+, sexually explicit, or NSFW content anywhere on the service—including posts, replies, direct messages, avatars, banners, bios, and linked previews. This includes:
+* Pornography, sexually explicit photos or videos, and depictions of sexual acts (real, illustrated, animated, or AI-generated).
+* Graphic nudity or sexually suggestive media.
+* Sex work solicitation, escort services, or links to adult-only paywall sites.
 
-This includes, but is not limited to:
-* inciting or promoting violent behaviors intentionally near a location where an electoral process is being conducted, including polling stations and vote counting locations;
-* inciting the disruption or destruction of procedures, infrastructure, or election equipment that is necessary for someone to participate in a civic process;
-* inciting others to harass voters or poll workers;
-* promoting the brandishing of firearms near polling locations to intimidate voters and election workers; and
-* threats regarding voting locations or other key places or events (note that our Violent Speech policy may also be relevant for threats not covered by this policy).Violent Speech policy may also be relevant for threats not covered by this policy).
+### 2.2 Child Safety Policy
+Fireside has **zero tolerance** for any form of Child Sexual Exploitation and Abuse (CSEA) and removes media depicting physical child abuse to prevent the normalization of violence against minors (defined as anyone under 18).
 
-**How we Support Civic Participation**
-To support civic participation and transparency, ‎Fireside‎ relies on a combination of community-driven participation and platform moderation to promote accurate information and reduce the spread of misleading content:
+* **Child Sexual Exploitation:** Real, text-based, illustrated, or AI-generated depictions of minors in sexually explicit or suggestive acts are strictly prohibited—including sharing, requesting, liking, reposting, or linking to third-party sites hosting such material. We also prohibit grooming, sextortion, sexualized commentary directed at minors, identifying alleged victims, or normalizing sexual attraction to minors.
+  * *Enforcement:* Immediate, permanent account suspension and mandatory reporting to the **National Center for Missing & Exploited Children (NCMEC)** via the CyberTipline (or 1-800-843-5678).
+* **Physical Child Abuse Media:** We remove media showing physical abuse of a minor—even if shared to raise awareness or express outrage—where the child is nude and harmed, experiencing moderate/major harm, or shown in an abusive context.
+* **Media of Minors in Physical Altercations:** We may require removal upon receiving a report from the minor or an authorized representative.
+* *Allowed Context:* Non-explicit discussion of child safety, advocacy against exploitation, survivors sharing their stories without explicit details, and help-seeking discussions that do not promote harm.
 
-**Community Notes**
-* Community Notes is a community-driven system that adds helpful, informative context to posts that may contain misleading information.
-* Notes are written and rated by contributors, not by ‎Fireside‎.
-* Notes are not used to enforce ‎Fireside‎ rules, do not represent ‎Fireside‎’s viewpoint and cannot be edited or modified by our teams.
-* When enough contributors with diverse perspectives rate a note as helpful, it appears directly on the post.
-* Notes do not trigger removals, labels, or reduced distribution.
+### 2.3 Suicide & Self-Harm
+You may not promote, encourage, or instruct others to engage in suicide or self-harm. When a user searches for terms associated with suicide or self-harm, Fireside surfaces a prompt directing them to crisis support resources.
 
-**Civic Integrity Label**
-In certain cases, ‎Fireside‎ may apply a Civic Integrity label to posts that violate our Civic Integrity policy.This label is reserved for critical escalations. Posts that receive this label will have their reach restricted on ‎Fireside‎ by:
-* Excluding the post from search results, trends, and recommended notifications
-* Removing the post from the For You and Following timelines
-* Restricting the post’s visibility to the author’s profile only
-* Limiting engagement options, including Likes, replies, reposts, quotes, bookmarks, shares, pin-to-profile, and Edit post
-* Downranking the post in replies
-Posts that qualify for enforcement under this policy will display a label informing both the author and viewers that visibility has been restricted. Authors can appeal the label if they believe their post was restricted in error.
+### 2.4 Violent Speech, Entities, & Perpetrators
+* **Violent Speech:** You may not threaten violence, incite harm, or wish death/serious injury upon an individual or group.
+* **Violent Entities:** Organizations, groups, and individuals that promote or engage in terrorism, violent extremism, or mass violence are prohibited from maintaining accounts or having their content glorified on Fireside.
+* **Perpetrators of Violent Attacks:** We remove accounts and content belonging to perpetrators of terrorist attacks or mass violence, as well as manifestos or first-person footage of such attacks.
+* **Violent & Graphic Content:** Gratuitously gory media, extreme violence, depictions of death, severe bodily harm, and animal cruelty are prohibited.
 
-### Profile Labels and Checkmarks
-**Blue Checkmark**
-The blue checkmark, also known as the "verified" symbol, is a 'callsign' accessory (that can not be hidden) showing that the account is (a.) the official account of such person or brand, (b.) that the account has more than one-thousand, 1K, followers, and (c.) that the account is email, phone, or auth. app verified.
+### 2.5 Hateful Conduct
+You may not attack, dehumanize, intimidate, or promote violence or discrimination against individuals or groups on the basis of protected attributes, including race, ethnicity, national origin, caste, sexual orientation, gender, gender identity, religious affiliation, age, disability, or serious disease.
 
-**Fireside "Flame" Symbol**
-The "flame" symbol, the Fireside logo, shows that the account that wears such accessory is employee at Fireside.
+### 2.6 Abusive Behavior & Abusive Profiles
+* **Abusive Behavior:** You may not engage in targeted harassment, dogpiling, intimidation, unwanted sexual advances, or inciting others to harass someone.
+* **Abusive Profiles:** Your username, display name, bio, avatar, and header image may not contain hate speech, violent threats, severe slurs, or NSFW imagery.
 
-**Nitrogen "N" Symbol"**
-The "N" symbol, the Nitrogen logo, shows that the account that wears such accessory is employee at Nitrogen LLC.
+### 2.7 Personal Information (Doxxing)
+You may not share or threaten to share another person’s private information without their express authorization. This includes home addresses, phone numbers, private email addresses, government ID numbers, financial information, medical records, and non-public location data.
 
-**Parody, Fan, Commentary Labels**
-Parody, Fan, and Commentary (PCF) labels are selected by people on ‎Fireside to indicate that the account depicts another person, group, or organization in their profile to discuss, satirize, or share information about that entity. This label distinguishes these accounts to ensure they do not cause confusion for others or incorrectly imply any affiliation. These accounts must still adhere to our Authenticity policy.
+### 2.8 Illegal & Regulated Behaviors
+You may not use Fireside for unlawful purposes or to facilitate illegal activities, including:
+* Buying, selling, or facilitating the trade of illegal drugs, counterfeit prescription medications, firearms, explosives, or stolen goods.
+* Fraud, phishing, scams, pyramid schemes, or deceptive financial practices.
+* Coordinating illegal acts or sharing instructions for dangerous, unlawful tasks.
 
-### Information for Parents and Minor Users
-Fireside‎ users must be at least 13 years old. The platform has safety features for minor users between 13 and 18 to protect their experience.
+---
 
-‎Fireside‎, as a service, is not primarily used children, but anyone above the age of 13 can sign up for the service. We recognize that minors are a more vulnerable group by virtue of their age. The ‎Fireside‎ Rules enable minors to participate in the public conversation freely and safely, and minors should rely on the ‎Fireside‎ Rules (and report to ‎Fireside‎) in order to protect themselves.
+## 3. Civic Integrity & Elections
+**Civic Processes** include political elections, censuses, referenda, and ballot initiatives mandated by a governing or electoral body. Fireside prohibits misleading content that undermines participation:
+1. **Misleading Information About How to Participate:** False claims about voting methods (e.g., voting by text or email where invalid), eligibility/ID requirements, established laws/procedures, or official dates/times.
+2. **Voter Suppression:** False claims that polling places are closed, votes won't be counted, false reports of law enforcement activity at polls, or fabricated disruptions/long lines meant to deter voters.
+3. **Intimidation:** Inciting violence near polling or vote-counting locations, disrupting or destroying election equipment, harassing voters or poll workers, promoting brandishing firearms near polls, or issuing threats against voting locations.
 
-For minors under the age of 18 who sign up for ‎Fireside‎, we have measures in place to make sure their experience using the platform is safe and secure. Here are some key safety and privacy features we have in place:
+**Supporting Civic Participation:**
+* **Community Notes:** Contributors write and rate helpful context notes on potentially misleading posts. Notes do not trigger removals or represent Fireside's viewpoint. They appear automatically when enough contributors with diverse perspectives rate them as helpful. *(Contributor eligibility requires an active account in good standing with verified email/phone and no recent rule violations.)*
+* **Civic Integrity Label:** For critical escalations, Fireside may apply a label that excludes the post from search, trends, notifications, and timelines; restricts visibility to the author’s profile; limits engagement options; and downranks it in replies.
 
-‎* Fireside‎’s policies set the minimum age to use the service at 13. ‎Fireside‎ automatically offboards anyone who does not meet our age requirements.
-* Fireside‎ allows users to report other users who they believe are under the age of 13. ‎Fireside‎ has set up a dedicated reporting form to permit any user to report an account that they suspect is being used by a minor under the age of 13.
-* Fireside‎ has a policy prohibiting users from promoting or encouraging suicide or self-harm. When someone searches for terms associated with suicide or self harm, the top search result is a notification encouraging them to reach out for help.
+---
 
-**Further Information**
-We suggest staying informed about account safety and security, safeguarding your privacy, avoiding spam and scams, and consider controlling what you see. Our Help Center provides answers to the most common questions; but if you need account support, submitting a support form ensures your request is routed to the appropriate team. You can always appeal an enforcement decision.
+## 4. Authenticity, Profiles, & Account Integrity
 
-### Username squatting policy
-Username squatting is prohibited on ‎Fireside‎. Inactive accounts with no profile image and no misleading intent are typically allowed, but buying or selling usernames violates the policy.
+### 4.1 Authenticity & Platform Manipulation
+You may not use Fireside to artificially amplify or suppress information, manipulate trends, run coordinated bot networks, buy/sell fake engagement, or operate deceptive fake accounts.
 
-Username squatting is prohibited by the ‎Fireside‎ Rules.
+### 4.2 Profile Labels & Checkmarks
+* **Blue Checkmark (Verified):** Indicates that (a) the account is the official account of the person or brand, (b) the account has at least **1,000 (1K) followers**, and (c) the account has completed email, phone, or authenticator-app verification. Changing your display name or handle to impersonate another entity may result in automatic removal of the checkmark pending review.
+* **Fireside "Flame" Symbol:** Identifies an official employee of Fireside.
+* **Nitrogen "N" Symbol:** Identifies an official employee of Nitrogen LLC.
+* **Parody, Fan, & Commentary (PFC) Labels:** Self-selected labels indicating that an account depicts another person, group, or organization for satire, fandom, or commentary. PFC accounts must clearly distinguish themselves from the original entity and obey all Authenticity rules.
 
-Please note that if an account has had no updates, no profile image, and there is no intent to mislead, it typically means there's no name-squatting or impersonation. Note that we will not release squatted usernames except in cases of trademark infringement. If your report involves trademark infringement, please consult those policies for instructions for reporting these accounts.
+### 4.3 Username Squatting & Inactive Accounts
+Buying, selling, or soliciting payment or favors in exchange for a Fireside username is strictly prohibited and may result in permanent suspension.
+* **Inactive Accounts:** Accounts with no updates, no profile image, and no intent to mislead are generally allowed and are not automatically purged. To keep your account active, log in and interact at least once every **6 months**. Fireside does not release inactive usernames upon request, except in verified cases of trademark infringement or impersonation.
 
-Attempts to sell, buy, or solicit other forms of payment in exchange for usernames are also violations and may result in permanent account suspension.
+---
 
-### Child Safety Policy
-We have zero tolerance for any forms of child sexual exploitation and remove certain media depicting physical child abuse to prevent the normalization of violence against children.
+## 5. Information for Parents & Minor Users (Ages 13–17)
+Fireside users must be **at least 13 years old**. Accounts identified as belonging to users under 13 are immediately offboarded. Anyone may report a suspected underage account via our dedicated reporting form.
 
-Our Child Safety policy is designed to protect minors from sexual and physical abuse, as well as psychological harm that may result from sharing such content. With this principle in mind, Child Safety content is any content that contains Child Sexual Exploitation, Physical Child Abuse Media and Media of Minors in Physical Altercation, as defined below.
+For users aged 13 to 17, Fireside applies baseline safety protections:
+* **No Adult Content:** Our site-wide ban on 18+/NSFW content protects minors from explicit material.
+* **Search Interventions:** Searches for suicide or self-harm display immediate crisis support prompts.
+* **Privacy & Contact Defaults:** `[Insert your platform's minor default — e.g., "Accounts for users aged 13–17 restrict direct messages from accounts they do not follow."]`
+* **Reporting:** Anyone (with or without a Fireside account) can report violations via the in-app reporting flow or Help Center.
 
-We encourage our users to come to ‎Fireside‎ to share stories, raise awareness, and speak their mind - including calling attention to the exploitation of children and minors. However, even when shared with the intent to bring awareness or justice, to express outrage or sharing content in a humoristic context, posting media of children experiencing sexual abuse or certain types of physical abuse can contribute to their revictimization and may even lead to the normalization of sexual or physical violence against children. When this content is shared on ‎Fireside‎, we may remove it even if it was shared with good intent. Our priority is to protect minors from physical and psychological harm irrespective of the context in which the content may be shared.
+---
 
-We use the terms children and minors interchangeably in any of our policies and define them as any person under the age of 18.
+## 6. Intellectual Property (Copyright, Trademarks, Counterfeits, & Fair Use)
+* **Copyright (DMCA):** Respect the intellectual property of others. We respond to valid DMCA takedown notices submitted to `[dmca@fireside.example]`. Repeat copyright infringers will have their accounts terminated.
+* **Fair Use:** Before submitting a takedown notice, consider whether the content constitutes fair use, criticism, commentary, parody, or news reporting. Users whose content is removed due to a mistaken or abusive copyright claim may submit a counter-notification.
+* **Trademarks:** Using another party’s trademark in a way that misleads or confuses others about affiliation or endorsement is prohibited.
+* **Counterfeit Goods:** Promoting, advertising, or selling counterfeit or knockoff goods is strictly prohibited.
 
-Child Sexual Exploitation
-‎Fireside‎ has zero tolerance towards any material that features or promotes child sexual exploitation. This may include real media, text, illustrated, or computer-generated media - including generative AI media. Regardless of the intent, anyone viewing, sharing, linking, or engaging with any kind of child sexual exploitation material contributes to the re-victimization of the depicted children and puts children at an extreme risk of being harmed. This also applies to content that may further contribute to victimization of children through the promotion or glorification of child sexual exploitation.
+---
 
-**Not allowed**
-Any content that depicts or promotes child sexual exploitation is strictly prohibited on ‎Fireside‎. This includes, but is not limited to, directly or indirectly sharing, requesting, linking to, engaging with (such as liking or reposting, or following accounts that distribute), expressing a desire for, or describing:
+## 7. Platform Operations, Search, & Technical Limits
 
-* depictions of a child engaging in sexually explicit or suggestive acts, which may include edits of such media, such as obscuring faces or body parts;
-* sexualized commentaries about or directed at a known (or unknown) minor;
-* links to third-party sites that host child sexual exploitation materials of any kind; and
-* fantasies about or promoting engagement in child sexual exploitation.
+### 7.1 Technical Limits
+To maintain service stability and stop spam, Fireside enforces rolling rate limits on posting, replying, following, direct messaging, and API requests `[e.g., insert your specific numeric caps here, or state "as displayed dynamically in the Help Center"]`. Attempting to bypass these limits through automation or multiple accounts violates this policy.
 
-Additionally, we prohibit any of the following:
-* identifying alleged victims of childhood sexual exploitation by name or image;
-* promoting or normalizing sexual attraction to minors as a form of identity or sexual orientation;
-* sending sexually explicit media to a child, or engaging or trying to engage a child in a sexually explicit conversation;
-* trying to obtain sexually explicit media from a child, or trying to engage a child in sexual activity through blackmail or other incentives;
-* recruiting, advertising or expressing an interest in a commercial sex act involving a child, or in harboring and/or transporting a child for sexual purposes; and
-* threatening to share, or requesting that others share sexual media of minors, including self-generated sexual media of minors, particularly when engaging in blackmail or bounty tactics.
+### 7.2 Search & Reach Policies
+Fireside applies **Freedom of Speech, Not Reach** principles where appropriate. While a post may remain on the platform, it may be excluded from search results, trends, and algorithmic recommendations ("Limited Reach") if it:
+* Contains borderline harassment, spam, or unverified civic misinformation.
+* Violates our rules in a non-severe way while an appeal or removal notice is pending.
+* Triggers user safety filters (e.g., muted words, blocked accounts).
 
-**Allowed**
-We will make very limited exceptions to content related to child sexual exploitation only where there is a low risk of direct harm to the minor(s):
+---
 
-* discussion related to child sexual exploitation that does not promote or glorify child sexual exploitation in any way or identify the potential victim;
-* victims sharing their stories, provided they do not contain explicit details or media;
-* conversations about help-seeking behavior of individuals who may struggle with an attraction to minors; and
-* advocacy against illegal or harmful activity involving minors, provided there is no sharing of, or linking to any material featuring child sexual exploitation.
+## 8. Enforcement Options & Appeals
+Depending on the severity of a violation and account history, Fireside may take one or more of the following actions:
+1. **Post-Level Actions:** Labeling a post, placing it behind a content warning, reducing its visibility/reach, or requiring post removal.
+2. **Account-Level Actions:** Placing an account in temporary **read-only mode**, requiring phone/email verification, suspending features (such as DMs or posting), or **permanently suspending** the account.
 
-For violations of our Child Sexual Exploitation policy:
-* in the majority of cases, users will be immediately and permanently suspended;
-* additionally, when we’re made aware of content depicting or promoting child sexual exploitation, including links to third party sites where this content can be accessed, the accounts sharing this content will be reported to the National Center for Missing & Exploited Children (NCMEC); and
+**Appeals:** If you believe an action was taken in error, you can submit an appeal through the in-app notification or our Help Center. Our Trust & Safety team will review the context and notify you of the decision.
 
-Physical Child Abuse Media
-To prevent the revictimization or normalization of violence against children, we will remove most instances of media depicting physical child abuse, even if shared to raise awareness or express outrage.
+---
 
-Not allowed
-With the above criteria in mind, we are more likely to remove any media:
+## 9. Privacy, Data Processing, Cookies, & Legal Disclosures
+* **Legal Bases for Data Processing:** Fireside and Nitrogen LLC process user data only when legally permitted—including to perform our contract with you (operating your account), comply with legal obligations (e.g., NCMEC reporting), protect vital interests, pursue legitimate interests (platform security, spam prevention), or with your explicit consent.
+* **Cookies & Tracking:** Fireside uses essential cookies to keep you logged in and protect against fraud, as well as optional analytics cookies to improve platform performance. You can manage non-essential cookie preferences in your account settings.
+* **Privacy Updates & Takedowns:** We notify users ahead of material changes to our Privacy Policy. In compliance with applicable U.S. laws—including obligations around non-consensual intimate imagery takedowns (such as federal Take It Down Act protections)—Fireside promptly removes reported unauthorized intimate depictions and honors verified legal requests.
 
-* where the child is nude and experiencing any type of harm;
-* shared with abusive context; and
-* where the child is experiencing moderate or major harm.
+---
 
-For violations of our Physical Child Abuse Media policy, we may:
-Make the content less visible on ‎Fireside‎ by:
-
-* applying a content warning; or
-* requiring post removal. For example, we may ask someone to remove the violating content and serve a period of time in read-only mode before they can post again. Subsequent violations may lead to account suspension.
-Suspend accounts whose sole purpose appears to be to engage in the types of behavior prohibited above.
-
-For violations of our Media of Minors is Physical Altercation policy:
-* We may require post removal upon receiving a report from the minor or an authorized representative. For example, we may ask someone to remove the violating content and serve a period of time in read-only mode before they can post again. Subsequent violations may lead to account suspension;
-* when sharing content that is abusive towards the victim Abusive Behavior policies may apply; and
-* when sharing content that is Graphic or includes Gratuitous Gore, our Sensitive Media policies may apply.
-  
-How to Report
-Anyone can report violations of this policy using our dedicated in-app reporting flow or via our Help Center. An ‎Fireside‎ account is not needed to report potential violations.
-
-If you believe a child is at immediate risk of harm or death, please reach out to your local law enforcement. Additionally, after reporting potential violations of our Child Sexual Exploitation policy to us, you can also notify the National Center for Missing & Exploited Children (NCMEC) by using their CyberTipline portal or calling 1-800-843-5678.
+## 10. How to Report & Contact Us
+* **Emergency:** If someone is at immediate risk of physical harm or death, contact your local law enforcement immediately.
+* **Child Safety:** Report on Fireside and/or notify the NCMEC CyberTipline at **1-800-843-5678**.
+* **General Reports:** Use the in-app **Report** button or visit the Fireside Help Center (no account required to report).
