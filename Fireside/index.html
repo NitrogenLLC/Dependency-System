@@ -220,6 +220,25 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
 .newpill{position:fixed;left:50%;transform:translateX(-50%);bottom:132px;z-index:40;display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:700;box-shadow:0 6px 22px rgba(47,107,255,.5);cursor:pointer}
 .newpill[hidden]{display:none}.seen{font-size:11px;opacity:.75;text-align:right;margin-top:2px}.mrow.pend{opacity:.6}.ib.sm{width:24px;height:24px}.ib.sm .ms{font-size:15px}
 @media (max-width:700px){.newpill{bottom:150px}}
+.nav .item[hidden],.navsep[hidden]{display:none}
+.navsep{margin:10px 16px 2px;padding-top:10px;border-top:1px solid var(--line);color:var(--dim);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:1100px){.navsep span{display:none}.navsep{margin:8px 12px 2px}}
+#rep textarea{width:100%;background:none;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;resize:vertical;outline:0}#rep textarea:focus{border-color:var(--blue)}
+.reasons label{display:flex;gap:10px;align-items:center;margin:0;padding:10px 4px;color:var(--text);font-size:15px;cursor:pointer;border-bottom:1px solid var(--line)}
+.reasons input{width:18px;height:18px;padding:0;border:0;accent-color:var(--blue)}#repH .helpbar{margin-top:12px}
+.rcard{padding:14px 16px;border-bottom:1px solid var(--line)}.rhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rkind{font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue2)}.rchip{background:rgba(255,45,61,.14);color:#ff7b85;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.rtime{margin-left:auto;color:var(--dim);font-size:13px}.rwho{color:var(--dim);font-size:13px;margin:6px 0}.rwho a,.rcard>a{color:var(--blue2)}
+.rsnap{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0d0f;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.rdet{font-size:13px;color:var(--dim);margin:4px 0;overflow-wrap:anywhere}.rctx{margin:6px 0;font-size:13px;color:var(--dim)}.rctx summary{cursor:pointer}
+.ract{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ract .pill{height:34px}.rres{color:var(--dim);font-size:14px;padding:6px 0}
+.rcard input,.rcard textarea{width:100%;background:none;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:8px;outline:0}.rcard textarea{resize:vertical}
+.rcard .chk{display:flex;align-items:center;gap:8px;margin:8px 0;color:var(--text)}.rcard .chk input{width:18px;height:18px;margin:0;padding:0;accent-color:var(--blue)}
+.atts{display:flex;flex-direction:column;gap:8px}.attitem{position:relative}.attx{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.72)!important;color:#fff;z-index:2}
+.ytask{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}.ytask input{flex:1;min-width:170px;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;outline:0}.ytask input:focus{border-color:var(--blue)}.ytask .pill{height:34px}.ytask .msg{flex-basis:100%;min-height:0;margin:0}
+.amenu{position:fixed;z-index:35;width:268px;background:#000;border:1px solid var(--line);border-radius:14px;box-shadow:0 0 22px rgba(255,255,255,.12);overflow:hidden}
+.ai{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;text-align:left;font-weight:600;cursor:pointer;color:var(--text)}
+.ai:hover:not(:disabled){background:#15171a}.ai:disabled{opacity:.55;cursor:default}.ai em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
 </style>
 
 </head>
@@ -233,6 +252,8 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
     <button class="item" data-p="notifications"><span class="ms">notifications</span><span>Notifications</span><i class="ndot dot" hidden></i></button>
     <button class="item" data-p="profile"><span class="ms">person</span><span>Profile</span></button>
     <button class="item" data-p="settings"><span class="ms">settings</span><span>Settings</span></button>
+    <div class="navsep" id="modsep" hidden><span>Staff</span></div>
+    <button class="item" data-p="moderation" id="modnav" hidden><span class="ms">shield_person</span><span>Moderation</span><i class="rdot dot" hidden></i></button>
     <button class="pill" id="nPost"><span class="txt">Post</span><span class="ms">edit_square</span></button>
     <div id="chip" style="margin-top:auto"></div>
   </nav>
@@ -267,6 +288,14 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
   <div class="dhead"><h2 id="docT"></h2><button class="ib" id="docX" type="button" aria-label="Close"><span class="ms">close</span></button></div>
   <div class="dbody" id="docB"></div>
   <div class="dfoot" id="docF"></div>
+</dialog>
+<dialog id="rep" aria-labelledby="repT">
+  <h2 id="repT">Report</h2><p id="repS"></p>
+  <div id="repR"></div>
+  <label for="repD">Details (optional)</label><textarea id="repD" maxlength="500" rows="3" placeholder="Anything that helps our moderators"></textarea>
+  <div id="repH"></div>
+  <div class="msg" id="repM" role="alert"></div>
+  <div class="drow"><span></span><span><button class="pill ghost" id="repC" type="button">Cancel</button> <button class="pill" id="repGo" type="button">Submit report</button></span></div>
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
@@ -328,6 +357,7 @@ function renderMain() { route(); }
 function route() {
   const [page, arg] = getRoute().split("/"); setNav(page); $("tabs").hidden = true; if (page !== "messages") closeThread();
   if (page === "profile") return renderProfile(arg || (session ? myName() : ""));
+  if (page === "moderation") return renderModeration();
   if (page === "notifications") return renderNotifications();
   if (page === "messages") return renderMessages(arg);
   if (page === "tag") return renderTag(arg);
@@ -394,7 +424,7 @@ function postEl(p, big) {
   const c = el("div", "c"), meta = el("div", "meta"), nm = el("span", "nm", dn(pr)); nm.onclick = a.onclick; meta.append(nm);
   marks(pr, meta);
   const when = el("span", "", "@" + un + " \u00b7 " + ago(p.created_at)); meta.append(when);
-  if (p.edited_at) { const t = el("span", "ed", "(Edited)"); t.title = "Edited " + new Date(p.edited_at).toLocaleString(); meta.append(t); }
+  if (p.moderated_at) { const t = el("span", "ed", "(Moderated)"); t.title = "Edited by a Fireside moderator"; meta.append(t); } else if (p.edited_at) { const t = el("span", "ed", "(Edited)"); t.title = "Edited " + new Date(p.edited_at).toLocaleString(); meta.append(t); }
   if (freshId === p.id) { art.classList.add("fresh"); freshId = null; }
   if (session && p.user_id === session.user.id) {
     const ib = (ico, tip, cls) => { const b = el("button", "ib" + (cls ? " " + cls : "")); b.type = "button"; b.title = tip; b.setAttribute("aria-label", tip); b.append(icon(ico)); return b; };
@@ -406,8 +436,10 @@ function postEl(p, big) {
     d.onclick = async () => { if (!d.dataset.s) { d.dataset.s = 1; d.classList.add("arm"); d.title = "Click again to delete"; d.firstChild.textContent = "delete_forever";
         setTimeout(() => { delete d.dataset.s; d.classList.remove("arm"); d.title = "Delete post"; d.firstChild.textContent = "delete"; }, 3000); return; }
       const { error } = await sb.from("posts").delete().eq("id", p.id); if (!error) { await loadPosts(); if (/^(profile|post)/.test(getRoute())) route(); } };
-    grp.append(eb, d); meta.append(grp); }
-  const body = el("div", "md"); body.innerHTML = md(p.body); linkify(body); const eh = el("div", "embeds"), drawEmbeds = () => { eh.innerHTML = ""; if (pr.verified || pr.staff) ytIds(p.body).slice(0, 2).forEach(v => eh.append(ytEmbed(v))); }; drawEmbeds();
+    grp.append(eb, d); meta.append(grp); } else if (session) { const rb = iconBtn("flag", "Report post"), g2 = el("span", "ibs"); rb.onclick = () => openReport("post", p.id, "Report this post by @" + un); g2.append(rb); meta.append(g2); }
+  const body = el("div", "md"); body.innerHTML = md(p.body); linkify(body); const eh = el("div", "embeds"), drawEmbeds = () => { eh.innerHTML = ""; const have = new Set();
+    (Array.isArray(p.attachments) ? p.attachments : []).slice(0, 2).forEach(a => { if (a && a.type === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(a.id || "")) { have.add(a.id); eh.append(ytEmbed({ id: a.id, t: +a.t || 0 })); } });
+    if (pr.verified || pr.staff) ytIds(p.body).filter(v => !have.has(v.id)).slice(0, Math.max(0, 2 - have.size)).forEach(v => eh.append(ytEmbed(v))); }; drawEmbeds();
   c.append(meta, body, eh); if (supportHit(p.body)) c.append(helpBar()); c.append(actions(p)); art.append(a, c);
   const flash = n => { n.classList.remove("fresh"); void n.offsetWidth; n.classList.add("fresh"); setTimeout(() => n.classList.remove("fresh"), 1400); };
   function startEdit() {
@@ -456,11 +488,11 @@ async function loadPosts() {
   degraded = false;
   if (res.error) { const res0 = res.error; res = await sb.from("posts").select("id,body,created_at,user_id").order("created_at", { ascending: false }).limit(100); degraded = !res.error; if (degraded) degradedWhy = res0.message; }
   const { data, error } = res; loaded = true;
-  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 23]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
+  if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 24]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
   await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = data; renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
 }
 async function loadProfile() { profile = null; sugCache = null;
-  if (session) { const { data } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle(); profile = data; } renderChip(); }
+  if (session) { const { data } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle(); profile = data; } renderChip(); staffUI(); }
 
 // ---------- pages ----------
 function renderHome() {
@@ -501,7 +533,7 @@ async function renderProfile(name) {
     const bb = iconBtn(blocked ? "lock_open" : "block", blocked ? "Unblock @" + p.username : "Block @" + p.username, "dang");
     if (blocked) bb.onclick = async () => { if (await unblockUser(p.id)) route(); };
     else bb.onclick = async () => { if (!session) { openAuth("in"); return; } if (!bb.dataset.s) { bb.dataset.s = 1; bb.classList.add("arm"); bb.title = "Click again to block @" + p.username; setTimeout(() => { delete bb.dataset.s; bb.classList.remove("arm"); bb.title = "Block @" + p.username; }, 3000); return; } if (await blockUser(p.id)) route(); };
-    bw.append(bb); r1.append(bw); }
+    const fl = iconBtn("flag", "Report @" + p.username); fl.onclick = () => openReport("profile", p.id, "Report @" + p.username); bw.append(fl, bb); r1.append(bw); }
   const h = el("h2"); h.append(dn(p)); marks(p, h);
   ph.append(r1, h, el("div", "un", "@" + p.username)); if (p.status) ph.append(el("div", "stat", p.status));
   if (!own && myBlocks.has(p.id)) ph.append(el("div", "blocknote", "You blocked @" + p.username + ". You won't see each other's posts, and neither of you can message or follow the other. Unblock to undo."));
@@ -965,9 +997,10 @@ async function renderThread(cid) {
     if (c.is_group && !mine) col.append(el("div", "bn", pname(x.sender_id)));
     const bt = el("div", "bt", x.body);
     if (!mine && myBlocks.has(x.sender_id)) { bt.hidden = true; const rv = el("button", "swap", "Hidden: blocked account. Show"); rv.onclick = () => { bt.hidden = false; rv.remove(); }; col.append(rv); }
-    col.append(bt); const bw = el("div", "bw", pend ? "Sending\u2026" : ago(x.created_at));
+    col.append(bt); const bw = el("div", "bw", pend ? "Sending\u2026" : ago(x.created_at) + (x.moderated_at ? " \u00b7 Moderated" : ""));
     if (mine && !pend) { const d = iconBtn("delete", "Delete message", "dang sm");
       armBtn(d, "delete", "Delete message", "delete_forever", "Click again to delete", async () => { const { error } = await sb.from("messages").delete().eq("id", x.id); if (!error) { row.remove(); rows.delete(x.id); seen.delete(x.id); paintSeen(); } }); bw.append(d); }
+    if (!mine && !pend) { const fb = iconBtn("flag", "Report message", "sm"); fb.onclick = () => openReport("message", x.id, "Report this message from " + pname(x.sender_id)); bw.append(fb); }
     col.append(bw); row.append(col); return row; };
   const addMsg = x => { if (seen.has(x.id)) return; seen.add(x.id); const row = bubble(x); rows.set(x.id, { x, row }); list.append(row); };
   const typers = new Map();
@@ -1007,13 +1040,97 @@ const BTN_ICONS = [[/^follow$/i, "person_add"], [/^following$/i, "check"], [/^me
   [/^post$/i, "send"], [/^reply$/i, "reply"], [/^send$/i, "send"], [/^preview$/i, "visibility"], [/^edit$/i, "edit"], [/^delete$/i, "delete"], [/^sign in$/i, "login"], [/^(create account|sign up)$/i, "person_add"],
   [/^new message$/i, "edit_square"], [/^new group$/i, "group_add"], [/^create group$/i, "group_add"], [/^members$/i, "group"], [/^(add people|add)$/i, "person_add"], [/^rename$/i, "drive_file_rename_outline"],
   [/^leave group$/i, "logout"], [/^log out/i, "logout"], [/^profile$/i, "person"], [/^verify$/i, "verified"], [/^send code$/i, "mail"], [/^resend code/i, "refresh"], [/^later$/i, "schedule"],
-  [/^start$/i, "chat"], [/^unblock$/i, "lock_open"], [/^try again$/i, "refresh"], [/^reset password$/i, "lock_reset"], [/^clear all$/i, "delete_sweep"], [/^(show|hide)$/i, "visibility"]];
+  [/^start$/i, "chat"], [/^unblock$/i, "lock_open"], [/^try again$/i, "refresh"], [/^reset password$/i, "lock_reset"], [/^clear all$/i, "delete_sweep"], [/^(show|hide)$/i, "visibility"], [/^attach$/i, "attach_file"], [/^submit report$/i, "flag"], [/^delete content$/i, "delete"], [/^fix & repost$/i, "edit"], [/^dismiss$/i, "check"], [/^clear profile fields$/i, "cleaning_services"], [/^post fixed version$/i, "publish"], [/^open$/i, "inbox"], [/^resolved$/i, "task_alt"]];
 function decorate(root) { if (!root || !root.querySelectorAll) return; const bs = root.matches && root.matches("button") ? [root] : []; root.querySelectorAll("button").forEach(b => bs.push(b));
   for (const b of bs) { if (b.classList.contains("ib") || b.classList.contains("sw") || b.classList.contains("cdot") || b.classList.contains("chip2") || b.querySelector(".ms") || b.closest(".tabs")) continue;
     const t = (b.textContent || "").trim(), hit = BTN_ICONS.find(([re]) => re.test(t)); if (!hit) continue; const i = icon(hit[1]); i.classList.add("bi"); b.prepend(i); b.classList.add("hasic"); } }
 new MutationObserver(ms => { for (const m of ms) { if (m.type === "childList") { m.addedNodes.forEach(n => { if (n.nodeType === 1) decorate(n); }); if (m.target.nodeType === 1 && m.target.tagName === "BUTTON") decorate(m.target); }
   else if (m.type === "characterData" && m.target.parentElement) decorate(m.target.parentElement.closest("button") || m.target.parentElement); } }).observe(document.body, { childList: true, subtree: true, characterData: true });
 decorate(document.body);
+
+// ---------- reporting ----------
+const REPORT_REASONS = [["spam", "Spam or scam"], ["harassment", "Harassment or bullying"], ["hate", "Hate or slurs"], ["sexual", "Sexual or explicit content"], ["violence", "Threats or violence"],
+  ["selfharm", "Self-harm or suicide concern"], ["impersonation", "Impersonation"], ["illegal", "Illegal activity"], ["other", "Something else"]];
+const REASON_LABEL = Object.fromEntries(REPORT_REASONS); let repCtx = null, repReason = "";
+function openReport(kind, ref, label) {
+  if (!session) { openAuth("in"); return; }
+  repCtx = { kind, ref }; repReason = ""; $("repS").textContent = label; $("repM").textContent = ""; $("repD").value = ""; $("repH").innerHTML = "";
+  const box = $("repR"); box.innerHTML = ""; box.className = "reasons";
+  REPORT_REASONS.forEach(([k, t]) => { const l = el("label"), i = el("input"); i.type = "radio"; i.name = "repr"; i.value = k;
+    i.onchange = () => { repReason = k; $("repH").innerHTML = ""; if (k === "selfharm") $("repH").append(helpBar()); }; l.append(i, el("span", "", t)); box.append(l); });
+  $("rep").showModal();
+}
+async function sendReport() {
+  if (!repReason) { $("repM").textContent = "Choose a reason."; return; } const go2 = $("repGo"); go2.disabled = true;
+  const { error } = await sb.rpc("report_content", { kind: repCtx.kind, target: String(repCtx.ref), reason: repReason, details: $("repD").value.trim() }); go2.disabled = false;
+  if (error) { $("repM").textContent = /function|schema cache/i.test(error.message) ? "Reporting needs the latest fireside-setup.sql in Supabase." : error.message; return; }
+  $("rep").close(); toast("Thanks. Our moderators will review this.");
+}
+
+// ---------- staff moderation (the database only answers staff) ----------
+let repCount = 0, modTab = "open";
+const setRdot = n => { repCount = n; document.querySelectorAll(".rdot").forEach(d => { d.hidden = !n; d.textContent = n > 9 ? "9+" : String(n || ""); }); };
+async function refreshReports() { if (!(profile && profile.staff)) { setRdot(0); return; } const { count, error } = await sb.from("reports").select("id", { count: "exact", head: true }).eq("status", "open"); if (!error) setRdot(count || 0); }
+function staffUI() { const st = !!(profile && profile.staff); $("modsep").hidden = $("modnav").hidden = !st; if (st) refreshReports(); else setRdot(0); }
+function onReport() { if (!(profile && profile.staff)) return; if (getRoute() === "moderation" && modTab === "open") route(); else setRdot(repCount + 1); }
+const ACTION_LABEL = { delete: "Deleted", fix: "Fixed and reposted", dismiss: "Dismissed", clear_profile: "Profile cleared" };
+async function renderModeration() {
+  $("pTitle").textContent = "Moderation"; closeThread(); const m = $("main"), my = ++rid;
+  if (!session) { $("pTitle").textContent = "Not found"; m.innerHTML = ""; m.append(note("Page not found", "")); return; }
+  m.innerHTML = SK.repeat(2); const { data: ok } = await sb.rpc("is_staff"); if (my !== rid) return; m.innerHTML = "";
+  if (ok !== true) { $("pTitle").textContent = "Not found"; m.append(note("Page not found", "")); return; }
+  const top = el("div", "mtop"), tOpen = el("button", "pill" + (modTab === "open" ? "" : " ghost"), "Open"), tDone = el("button", "pill" + (modTab === "done" ? "" : " ghost"), "Resolved");
+  top.append(el("span", "betatag", "Staff"), tOpen, tDone); m.append(top); tOpen.onclick = () => { modTab = "open"; route(); }; tDone.onclick = () => { modTab = "done"; route(); };
+  let q = sb.from("reports").select("*"); q = modTab === "open" ? q.eq("status", "open").order("created_at", { ascending: true }) : q.neq("status", "open").order("resolved_at", { ascending: false });
+  const { data, error } = await q.limit(150); if (my !== rid) return;
+  if (error) { m.append(note("Reports need setup", "Run the latest fireside-setup.sql in Supabase.")); return; }
+  if (modTab === "open") setRdot(data.length);
+  if (!data.length) { m.append(note(modTab === "open" ? "All clear" : "Nothing resolved yet", modTab === "open" ? "No open reports right now." : "Resolved reports will be listed here.")); return; }
+  const ids = new Set(); data.forEach(r => [r.reporter_id, r.target_user_id, r.resolved_by].forEach(i => i && ids.add(i)));
+  (data.flatMap(r => Array.isArray(r.context) ? r.context.map(c => c.sender) : [])).forEach(i => i && ids.add(i)); await profilesFor([...ids]); if (my !== rid) return;
+  const groups = new Map(); data.forEach(r => { const k = r.kind + "|" + r.target_ref + "|" + (r.status === "open" ? "o" : r.resolved_at); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+  groups.forEach(list => m.append(reportCard(list)));
+}
+function reportCard(list) {
+  const r = list[0], card = el("div", "rcard"), head = el("div", "rhead"), tu = PROF[r.target_user_id], who = el("div", "rwho"), reporters = list.map(x => PROF[x.reporter_id] ? "@" + PROF[x.reporter_id].username : "deleted account").join(", ");
+  head.append(el("span", "rkind", { post: "Post", message: "Direct message", profile: "Profile" }[r.kind]));
+  [...new Set(list.map(x => x.reason))].forEach(k => head.append(el("span", "rchip", REASON_LABEL[k] || k)));
+  head.append(el("span", "rtime", list.length + (list.length === 1 ? " report" : " reports") + " \u00b7 " + ago(r.created_at)));
+  const ua = el("a", "", tu ? "@" + tu.username : "unknown"); ua.href = "#"; ua.onclick = e => { e.preventDefault(); if (tu) go("profile/" + tu.username); };
+  who.append("Reported user: ", ua, "  \u00b7  Reported by: " + reporters); card.append(head, who, el("div", "rsnap", r.snapshot || "(empty)"));
+  if (Array.isArray(r.attachments) && r.attachments.length) card.append(el("div", "rdet", "Attached YouTube video: " + r.attachments.map(a => "youtu.be/" + a.id).join(", ")));
+  list.filter(x => x.details).forEach(x => card.append(el("div", "rdet", "\u201c" + x.details + "\u201d \u2014 " + (PROF[x.reporter_id] ? "@" + PROF[x.reporter_id].username : "reporter"))));
+  if (Array.isArray(r.context) && r.context.length) { const d = el("details", "rctx"); d.append(el("summary", "", "Conversation context (" + r.context.length + " earlier messages)"));
+    r.context.forEach(c => d.append(el("div", "rdet", (PROF[c.sender] ? "@" + PROF[c.sender].username : "someone") + ": " + c.body))); card.append(d); }
+  if (r.kind === "post" && r.status === "open") { const o = el("a", "", "Open post"); o.href = "#"; o.onclick = e => { e.preventDefault(); go("post/" + r.target_ref); }; card.append(o); }
+  if (r.status !== "open") { card.append(el("div", "rres", (r.status === "dismissed" ? "Dismissed" : ACTION_LABEL[r.action] || "Actioned") + " by " + (PROF[r.resolved_by] ? "@" + PROF[r.resolved_by].username : "staff") + (r.resolved_at ? " \u00b7 " + ago(r.resolved_at) : "") + (r.staff_note ? " \u2014 " + r.staff_note : ""))); return card; }
+  const noteIn = el("input"), act = el("div", "ract"), msg = el("div", "msg"), fixBox = el("div"); noteIn.placeholder = "Staff note (optional)"; noteIn.maxLength = 300; noteIn.setAttribute("aria-label", "Staff note");
+  const run = async (a, extra) => { card.querySelectorAll("button").forEach(b => b.disabled = true); msg.textContent = "";
+    const { error } = await sb.rpc("resolve_report", { rid: r.id, act: a, note: noteIn.value.trim(), new_body: extra && extra.body != null ? extra.body : null, strip: !!(extra && extra.strip) });
+    if (error) { msg.textContent = error.message; card.querySelectorAll("button").forEach(b => b.disabled = false); return; }
+    card.replaceChildren(el("div", "rres", "Resolved: " + ACTION_LABEL[a])); setTimeout(() => card.remove(), 1400); refreshReports(); };
+  const mk = (txt, cls, fn) => { const b = el("button", "pill " + cls, txt); b.onclick = fn; return b; };
+  if (r.kind === "profile") act.append(mk("Clear profile fields", "ghost danger", () => run("clear_profile")));
+  else {
+    const del = mk("Delete content", "ghost danger", () => { if (!del.dataset.s) { del.dataset.s = 1; del.textContent = "Click again to delete"; setTimeout(() => { delete del.dataset.s; del.textContent = "Delete content"; }, 3000); return; } run("delete"); });
+    const fix = mk("Fix & repost", "ghost", () => { if (fixBox.childNodes.length) { fixBox.innerHTML = ""; return; }
+      const ta = el("textarea"), strip = el("input"), sl = el("label", "chk"), go2 = mk("Post fixed version", "", () => run("fix", { body: ta.value, strip: strip.checked }));
+      ta.value = r.snapshot || ""; ta.maxLength = r.kind === "post" ? 1000 : 2000; ta.rows = 4; ta.setAttribute("aria-label", "Fixed text"); strip.type = "checkbox";
+      sl.append(strip, el("span", "", "Also remove the attached video")); fixBox.append(el("div", "rdet", "Edit out the problem. The fixed text replaces the original and is marked (Moderated)."), ta);
+      if (r.kind === "post" && Array.isArray(r.attachments) && r.attachments.length) fixBox.append(sl); fixBox.append(go2); ta.focus(); });
+    act.append(del, fix); }
+  act.append(mk("Dismiss", "ghost", () => run("dismiss"))); card.append(fixBox, noteIn, act, msg); return card;
+}
+
+// ---------- attachments (📎) ----------
+function openAttachMenu(anchor, canYT, onYT) {
+  document.querySelectorAll(".amenu").forEach(x => x.remove());
+  const mn = el("div", "amenu"), item = (ico, text, on, soon, locked) => { const b = el("button", "ai"); b.type = "button"; b.append(icon(ico), el("span", "", text));
+    if (soon) { b.disabled = true; b.append(el("em", "", "Coming soon")); } else if (locked) { b.disabled = true; b.title = "Only Verified accounts can attach videos"; b.append(el("em", "", "Verified only")); } else b.onclick = () => { mn.remove(); on(); }; return b; };
+  mn.append(item("smart_display", "Embed YouTube Video", onYT, false, !canYT), item("gif_box", "Attach GIF", null, true), item("image", "Attach an Image", null, true), item("videocam", "Attach a Video", null, true));
+  const r = anchor.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(r.left, innerWidth - 276)) + "px"; mn.style.top = (r.bottom + 6) + "px"; document.body.append(mn);
+  setTimeout(() => document.addEventListener("click", function close(e) { if (!mn.contains(e.target)) { mn.remove(); document.removeEventListener("click", close); } }), 0);
+}
 
 // ---------- account menu ----------
 async function signOut() { await sb.auth.signOut(); go("home"); }
@@ -1027,7 +1144,8 @@ function openMenu() {
   const m = $("menu"); if (!m.hidden) { m.hidden = true; return; } m.innerHTML = "";
   const add = (ic, text, fn, cls) => { const b = el("button", cls || ""); b.append(icon(ic), el("span", "", text)); b.onclick = () => { m.hidden = true; fn(); }; m.append(b); };
   if (session) { const h = el("div", "mh"), t = el("div"); t.append(el("b", "", dn(profile)), el("small", "", "@" + myName())); h.append(av(myName(), profile && profile.avatar, profile && profile.avatar_bg), t); m.append(h);
-    add("person", "View profile", () => go("profile")); add("tune", "Edit profile & settings", () => go("settings")); m.append(document.createElement("hr")); add("logout", "Log out @" + myName(), signOut, "out"); }
+    add("person", "View profile", () => go("profile")); add("tune", "Edit profile & settings", () => go("settings"));
+    if (profile && profile.staff) { m.append(document.createElement("hr")); add("shield_person", "Moderation", () => go("moderation")); } m.append(document.createElement("hr")); add("logout", "Log out @" + myName(), signOut, "out"); }
   else { add("login", "Sign in", () => openAuth("in")); add("person_add", "Create account", () => openAuth("up")); }
   m.append(legalBox("lg mlg"));
   m.hidden = false;
@@ -1065,11 +1183,12 @@ function composer(parent) {
   b.innerHTML = `<textarea id="body" rows="2" placeholder="${parent ? "Post your reply" : "What's happening?"}" aria-label="Post text"></textarea>
    <div class="prev md" id="pv" hidden></div>
    <div class="ctools" id="ctools"></div>
-   <div class="bar"><button class="t" id="tg" type="button">Preview</button><span class="cnt" id="cnt"></span><button class="pill" id="send">${parent ? "Reply" : "Post"}</button></div>
+   <div class="atts" id="atts"></div>
+   <div class="bar"><button class="ib" id="att" type="button" title="Attach" aria-label="Attach"><span class="ms">attach_file</span></button><button class="t" id="tg" type="button">Preview</button><span class="cnt" id="cnt"></span><button class="pill" id="send">${parent ? "Reply" : "Post"}</button></div>
    <div class="msg" id="pMsg" role="alert"></div>`;
   c.append(b);
-  const ta = b.querySelector("#body"), pvw = b.querySelector("#pv"), cnt = b.querySelector("#cnt"), send = b.querySelector("#send"), tg = b.querySelector("#tg"); let flagged = false;
-  const upd = () => { const n = ta.value.length; cnt.textContent = n + "/" + MAX; cnt.className = "cnt" + (n > MAX ? " over" : ""); send.disabled = !ta.value.trim() || n > MAX || flagged;
+  const ta = b.querySelector("#body"), pvw = b.querySelector("#pv"), cnt = b.querySelector("#cnt"), send = b.querySelector("#send"), tg = b.querySelector("#tg"); let flagged = false; const attach = [];
+  const upd = () => { const n = ta.value.length; cnt.textContent = n + "/" + MAX; cnt.className = "cnt" + (n > MAX ? " over" : ""); send.disabled = (!ta.value.trim() && !attach.length) || n > MAX || flagged;
     ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 300) + "px"; };
   tg.onclick = () => { pv = !pv; ta.hidden = pv; pvw.hidden = !pv; tg.textContent = pv ? "Edit" : "Preview";
     if (pv) pvw.innerHTML = ta.value.trim() ? md(ta.value) : '<span style="color:var(--dim)">Nothing to preview.</span>'; };
@@ -1079,11 +1198,22 @@ function composer(parent) {
   TCOLORS.forEach(([k, hex]) => { const bt = el("button", "cdot"); bt.type = "button"; bt.title = "Color text " + k; bt.setAttribute("aria-label", "Color text " + k); bt.style.background = hex;
     bt.onclick = () => { const a = ta.selectionStart, z = ta.selectionEnd, sel = ta.value.slice(a, z), ins = "[c=" + k + "]" + sel + "[/c]"; ta.setRangeText(ins, a, z, "end"); if (!sel) ta.setSelectionRange(a + ins.length - 4, a + ins.length - 4); ta.focus(); ta.dispatchEvent(new Event("input")); };
     tools.append(bt); });
+  const atts = b.querySelector("#atts"), attBtn = b.querySelector("#att"), canYT = !!(profile && (profile.verified || profile.staff));
+  const drawAtts = () => { atts.innerHTML = ""; attach.forEach((v, i) => { const w = el("div", "attitem"), x = iconBtn("close", "Remove attachment"); x.classList.add("attx"); x.onclick = () => { attach.splice(i, 1); drawAtts(); upd(); }; w.append(ytEmbed(v), x); atts.append(w); }); };
+  const ytPanel = () => { if (b.querySelector(".ytask")) return; if (attach.length >= 2) { b.querySelector("#pMsg").textContent = "You can attach up to 2 videos."; return; }
+    const pn = el("div", "ytask"), inp = el("input"), ok = el("button", "pill", "Attach"), cx = el("button", "pill ghost", "Cancel"), em = el("div", "msg");
+    inp.placeholder = "Paste a YouTube link"; inp.setAttribute("aria-label", "YouTube link"); pn.append(inp, ok, cx, em); atts.before(pn); inp.focus();
+    const done = () => pn.remove(); cx.onclick = done;
+    ok.onclick = () => { const v = ytIds(inp.value)[0]; if (!v) { em.textContent = "That doesn't look like a YouTube link."; return; } if (attach.some(a => a.id === v.id)) { em.textContent = "Already attached."; return; } attach.push(v); done(); drawAtts(); upd(); };
+    inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); ok.click(); } if (e.key === "Escape") done(); }; };
+  attBtn.onclick = e => { e.stopPropagation(); openAttachMenu(attBtn, canYT, ytPanel); };
   const post = async () => { if (send.disabled) return; send.disabled = true;
     const mE = b.querySelector("#pMsg"); if (await modBad(ta.value)) { flagged = true; mE.textContent = MOD_MSG; upd(); return; }
-    const { data: ins, error } = await sb.from("posts").insert(parent ? { body: ta.value.trim(), parent_id: parent } : { body: ta.value.trim() }).select("id").single();
-    if (error) { mE.textContent = isModErr(error) ? MOD_MSG : error.message; upd(); return; }
-    ta.value = ""; mE.textContent = ""; if (ins) freshId = ins.id; if (pv) tg.click(); upd(); const sl = parent ? "Reply" : "Post"; send.textContent = "\u2713 Posted"; send.classList.add("done"); setTimeout(() => { send.textContent = sl; send.classList.remove("done"); }, 1200); if (parent) { route(); loadPosts(); return; } await loadPosts();
+    const row = parent ? { body: ta.value.trim(), parent_id: parent } : { body: ta.value.trim() };
+    if (attach.length) row.attachments = attach.map(v => ({ type: "youtube", id: v.id, t: v.t || 0 }));
+    const { data: ins, error } = await sb.from("posts").insert(row).select("id").single();
+    if (error) { mE.textContent = isModErr(error) ? MOD_MSG : (/attachments|posts_has_content/i.test(error.message) ? "Attachments need the latest fireside-setup.sql in Supabase." : error.message); upd(); return; }
+    ta.value = ""; mE.textContent = ""; attach.length = 0; drawAtts(); if (ins) freshId = ins.id; if (pv) tg.click(); upd(); const sl = parent ? "Reply" : "Post"; send.textContent = "\u2713 Posted"; send.classList.add("done"); setTimeout(() => { send.textContent = sl; send.classList.remove("done"); }, 1200); if (parent) { route(); loadPosts(); return; } await loadPosts();
     if (ins && !posts.some(x => x.id === ins.id)) mE.textContent = "Posted, but the feed can't read it back. Run fireside-setup.sql in Supabase.";
   };
   send.onclick = post; ta.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) post(); };
@@ -1140,10 +1270,11 @@ $("aGo").onclick = async () => {
 
 
 $("q").oninput = e => { q = e.target.value; if (getRoute().split("/")[0] !== "search") go("search"); else route(); };
-document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const p = b.dataset.p; if ((p === "profile" || p === "settings" || p === "messages" || p === "notifications") && !session) { openAuth("in"); return; } go(p); });
+document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const p = b.dataset.p; if ((p === "profile" || p === "settings" || p === "messages" || p === "notifications" || p === "moderation") && !session) { openAuth("in"); return; } go(p); });
 $("bMenu").onclick = openMenu;
+$("repC").onclick = () => $("rep").close(); $("repGo").onclick = sendReport;
 $("docX").onclick = () => $("doc").close(); $("doc").addEventListener("click", e => { if (e.target === $("doc")) $("doc").close(); });
-setInterval(() => { if (session && !document.hidden) { refreshUnread(); refreshNotifs(); } }, 60000); window.addEventListener("focus", () => { refreshUnread(); refreshNotifs(); });
+setInterval(() => { if (session && !document.hidden) { refreshUnread(); refreshNotifs(); refreshReports(); } }, 60000); window.addEventListener("focus", () => { refreshUnread(); refreshNotifs(); });
 $("foot").append(legalBox("lg"));
 $("tAll").onclick = () => setTab("all"); $("tFol").onclick = () => setTab("following");
 const compose = () => { if (!session) { openAuth("in"); return; } go("home"); setTimeout(() => { const t = $("body"); if (t) t.focus(); }, 60); };
@@ -1160,6 +1291,7 @@ $("nPost").onclick = $("fab").onclick = compose;
     .on("postgres_changes", { event: "DELETE", schema: "public", table: "messages" }, e => onMsgDel(e.old))
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "conversation_members" }, e => onRead(e.new))
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications" }, e => onNotif(e.new))
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "reports" }, () => onReport())
     .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, e => { const r = e.new || {};
       if (e.eventType === "INSERT" && r.parent_id) { if (!(session && r.user_id === session.user.id)) bump("reply", r.parent_id, 1); return; }
       loadPosts(); })
