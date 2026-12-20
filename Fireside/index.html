@@ -205,8 +205,6 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
 .dbody{overflow:auto;padding:18px 22px;line-height:1.6;flex:1;min-height:120px}.dbody.txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}.dbody.md{font-size:15px}
 .dfoot{padding:10px 18px;border-top:1px solid var(--line);font-size:13px}.dfoot a{color:var(--blue2)}
 .yt{position:relative;margin:10px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a0b0c;aspect-ratio:16/9}
-.ytplay{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(135deg,#1a0a0c,#0a0e1a);border:0;color:var(--text);font-weight:600;cursor:pointer}
-.ytplay .ms{font-size:60px;color:var(--red)}.ytplay:hover .ms{transform:scale(1.08)}.ytlink{position:absolute;bottom:8px;right:12px;font-size:12px;color:var(--dim)}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .tc-red{color:#ff5c6a}.tc-orange{color:#ff9a3c}.tc-yellow{color:#ffd166}.tc-green{color:#5be584}.tc-blue{color:#5b8cff}.tc-purple{color:#b794ff}.tc-pink{color:#ff7ac6}.tc-gray{color:#9aa0a6}
 .ctools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0 8px}.clbl{font-size:12px;color:var(--dim);margin-right:4px}
@@ -448,11 +446,10 @@ function ytIds(text) {
   return out;
 }
 function ytEmbed(v) {
-  const box = el("div", "yt"), btn = el("button", "ytplay"), lk = el("a", "ytlink", "Watch on YouTube"); btn.type = "button"; btn.append(icon("play_circle"), el("span", "", "Play YouTube video"));
-  btn.onclick = () => { const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0&autoplay=1" + (v.t ? "&start=" + v.t : ""); f.title = "YouTube video player"; f.loading = "lazy";
-    f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
-    f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups"); box.innerHTML = ""; box.append(f); };
-  lk.href = "https://www.youtube.com/watch?v=" + v.id; lk.target = "_blank"; lk.rel = "noopener noreferrer"; box.append(btn, lk); return box;
+  const box = el("div", "yt"), f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0" + (v.t ? "&start=" + v.t : ""); f.title = "YouTube video player"; f.loading = "lazy";
+  f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+  f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups"); box.append(f); return box;
 }
 function postEl(p, big) {
   const pr = p.profiles || {}, un = pr.username || "unknown", art = el("article", "post" + (big ? " big" : ""));
