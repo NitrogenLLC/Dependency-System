@@ -303,6 +303,33 @@ button.popt:hover{background:rgba(47,107,255,.14)}
 #drafts{width:min(520px,94vw);padding:0}#drafts[open]{display:flex;flex-direction:column}
 .drow2{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.drow2>div{flex:1;min-width:0}.drow2 .dsn{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.drow2 small{color:var(--dim)}
 .pbtns.wrap{flex-wrap:wrap}
+/* v3: mentions, reactions, history, communities, analytics, notifications */
+.comp .body,.editor,.part{position:relative}
+.mnpop{position:absolute;left:0;right:0;z-index:40;background:#0d0f11;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.55);overflow:hidden}
+.mnr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:8px 12px;color:var(--text)}.mnr:hover,.mnr.on{background:#16191c}.mnr .av{width:30px;height:30px;font-size:13px;flex:none}.mnr b{display:block;font-size:14px}.mnr small{color:var(--dim)}
+.tg.mn{color:var(--blue2);font-weight:600}.tg.mn.me{background:rgba(255,209,102,.16);color:#ffd166;border-radius:5px;padding:0 3px}
+.rxslot{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.rxc{background:#101214;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px;color:var(--dim);font-weight:700}.rxc:hover{border-color:var(--blue2)}.rxc.mine{background:rgba(47,107,255,.18);border-color:var(--blue2);color:var(--text)}
+.rxpick{display:flex!important;gap:2px;padding:6px!important;width:auto!important;min-width:0!important}.rxp{background:none;border:0;font-size:24px;border-radius:10px;padding:4px 7px;transition:transform .12s}.rxp:hover{background:#1a1d20;transform:scale(1.18)}.rxp.mine{background:rgba(47,107,255,.25)}
+ins{background:rgba(91,229,132,.2);text-decoration:none;border-radius:3px}del{background:rgba(255,45,61,.2);border-radius:3px}
+.ed.lnk{cursor:pointer}.ed.lnk:hover{text-decoration:underline}
+.hv{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.hv.cur{border-color:var(--blue2)}.hvh{color:var(--dim);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}.hvb{white-space:pre-wrap;overflow-wrap:anywhere}
+.cchip{margin:2px 0 4px}.cchip a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--blue2);cursor:pointer;background:rgba(47,107,255,.1);border-radius:999px;padding:2px 10px}.cchip .ms{font-size:16px}
+.csel{background:#101214;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;max-width:190px}
+.ctop{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}.ctop input{flex:1;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--text);font:inherit;outline:0}.ctop input:focus{border-color:var(--blue)}
+.csec{padding:12px 16px 4px;color:var(--dim);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.crow .csub{color:var(--dim);font-size:13px}.crow .cdesc{font-size:14px;color:var(--dim);overflow-wrap:anywhere;margin-top:2px}.av.emo.cic{font-size:22px}
+.chead{display:flex;gap:14px;padding:16px;border-bottom:1px solid var(--line)}.chead .av.emo{width:64px;height:64px;font-size:34px;flex:none}.chead h2{font-size:22px;margin:0}.chead .cd{margin:6px 0;overflow-wrap:anywhere}.chead .cbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbadge{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--dim);margin-left:8px;vertical-align:middle}
+.crules{padding:0 16px 12px}.crules summary{cursor:pointer;color:var(--blue2);font-weight:700;padding:8px 0}.crules div{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dim)}
+.cmanage{padding:8px 16px 12px;border-bottom:1px solid var(--line);background:#07080a}.cmanage h4{margin:12px 0 4px;font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.mrow2{display:flex;align-items:center;gap:10px;padding:6px 0}.mrow2>div{flex:1;min-width:0}.mrow2 .pill{height:30px;padding:0 12px;font-size:13px}
+.fld{margin:10px 0}.fld label{display:block;color:var(--dim);font-size:13px;margin-bottom:4px}.fld input,.fld textarea,.fld select{width:100%;background:none;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--text);font:inherit;outline:0}.fld select{background:#101214}.fld input:focus,.fld textarea:focus{border-color:var(--blue)}
+.icpick{display:flex;flex-wrap:wrap;gap:6px}.icpick button{background:#101214;border:1px solid var(--line);border-radius:10px;font-size:22px;padding:4px 9px}.icpick button.on{border-color:var(--blue2);background:rgba(47,107,255,.2)}
+.nflt{display:flex;gap:6px;align-items:center;padding:10px 16px;overflow-x:auto;border-bottom:1px solid var(--line)}.nflt button{flex:none;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 13px;color:var(--dim);font-weight:700;font-size:14px}.nflt button.on{background:var(--blue);border-color:var(--blue);color:#fff}.nflt .pill{margin-left:auto}
+.anag{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.anat{border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}.anat b{display:block;font-size:22px}.anat span{color:var(--dim);font-size:12px}
+.anabars{display:flex;align-items:flex-end;gap:3px;height:80px;margin:10px 0 2px}.anabars i{flex:1;background:rgba(47,107,255,.65);border-radius:3px 3px 0 0;min-height:2px}.anacap{color:var(--dim);font-size:12px}
+.atop{padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.atop:hover{background:#0a0b0c}.atop small{color:var(--dim)}
+.bnrow{display:flex;align-items:center;gap:10px;margin:6px 0;color:var(--text)}.bnrow input{width:18px;height:18px}
 </style>
 
 </head>
@@ -312,6 +339,7 @@ button.popt:hover{background:rgba(47,107,255,.14)}
     <div class="logo"><img class="flame" alt="" data-logo><span>Fireside</span></div>
     <button class="item" data-p="home"><span class="ms">home</span><span>Home</span></button>
     <button class="item" data-p="search"><span class="ms">search</span><span>Search</span></button>
+    <button class="item" data-p="communities"><span class="ms">groups</span><span>Communities</span></button>
     <button class="item" data-p="messages"><span class="ms">mail</span><span>Messages</span><i class="mdot dot" hidden></i></button>
     <button class="item" data-p="notifications"><span class="ms">notifications</span><span>Notifications</span><i class="ndot dot" hidden></i></button>
     <button class="item" data-p="profile"><span class="ms">person</span><span>Profile</span></button>
@@ -360,6 +388,18 @@ button.popt:hover{background:rgba(47,107,255,.14)}
   <div id="repH"></div>
   <div class="msg" id="repM" role="alert"></div>
   <div class="drow"><span></span><span><button class="pill ghost" id="repC" type="button">Cancel</button> <button class="pill" id="repGo" type="button">Submit report</button></span></div>
+</dialog>
+<dialog id="hist" aria-labelledby="histT">
+  <div class="dhead"><h2 id="histT">Edit history</h2><button class="ib" id="histX" type="button" aria-label="Close"><span class="ms">close</span></button></div>
+  <div class="dbody" id="histB"></div>
+</dialog>
+<dialog id="ana" aria-labelledby="anaT">
+  <div class="dhead"><h2 id="anaT">Post analytics</h2><button class="ib" id="anaX" type="button" aria-label="Close"><span class="ms">close</span></button></div>
+  <div class="dbody" id="anaB"></div>
+</dialog>
+<dialog id="cdlg" aria-labelledby="cdT">
+  <div class="dhead"><h2 id="cdT">Create a community</h2><button class="ib" id="cdX" type="button" aria-label="Close"><span class="ms">close</span></button></div>
+  <div class="dbody" id="cdB"></div>
 </dialog>
 <dialog id="drafts" aria-labelledby="draftsT">
   <div class="dhead"><h2 id="draftsT">Drafts</h2><button class="ib" id="draftsX" type="button" aria-label="Close"><span class="ms">close</span></button></div>
@@ -434,10 +474,10 @@ const T = hashTarget();
 const getRoute = () => { try { return decodeURIComponent((T.location.hash || "").replace(/^#\/?/, "")) || "home"; } catch { return "home"; } };
 const go = r => { if (getRoute() === r) route(); else T.location.hash = r; window.scrollTo(0, 0); };
 T.addEventListener("hashchange", () => route());
-function setNav(page) { document.querySelectorAll("[data-p]").forEach(b => b.classList.toggle("on", b.dataset.p === page)); }
+function setNav(page) { document.querySelectorAll("[data-p]").forEach(b => b.classList.toggle("on", b.dataset.p === (page === "community" ? "communities" : page))); }
 function renderMain() { route(); }
 function route() {
-  const [page, arg] = getRoute().split("/"); setNav(page); $("tabs").hidden = true; if (page !== "messages") closeThread();
+  const [page, arg] = getRoute().split("/"); setNav(page); if (page !== "community") curCommId = null; $("tabs").hidden = true; if (page !== "messages") closeThread();
   if (page === "profile") return renderProfile(arg || (session ? myName() : ""));
   if (page === "moderation") return renderModeration();
   if (page === "notifications") return renderNotifications();
@@ -446,6 +486,9 @@ function route() {
   if (page === "followers" || page === "following") return renderFollowList(page, arg);
   if (page === "post") return renderPost(arg);
   if (page === "settings") return renderSettings();
+  if (page === "communities") return renderCommunities();
+  if (page === "community") return renderCommunity(arg);
+  if (page === "analytics") return renderAnalytics();
   if (page === "search") return renderSearch();
   renderHome();
 }
@@ -467,7 +510,7 @@ function burst(node, kind) {
     if (!like && i % 3 === 0) { f.textContent = "\u2728"; f.style.cssText += ";background:none;width:auto;height:auto;font-size:14px;line-height:1"; }
     document.body.append(f); setTimeout(() => f.remove(), 750); }
 }
-const live = { like: new Map(), reply: new Map(), follow: new Map(), rp: new Map() };
+const live = { like: new Map(), reply: new Map(), follow: new Map(), rp: new Map(), rx: new Map() };
 function track(kind, id, node, fn) { const m = live[kind]; if (!m.has(id)) m.set(id, new Set()); m.get(id).add({ node, fn }); }
 function bump(kind, id, d) { const set = live[kind].get(id); if (!set) return; for (const x of [...set]) { if (!x.node.isConnected) set.delete(x); else x.fn(d); } }
 function actions(p) {
@@ -490,7 +533,8 @@ function actions(p) {
   const paintR = () => { const s = rpState.get(p.id) || { n: 0, mine: false }; rb.classList.toggle("reposted", !!s.mine); rn2.textContent = s.n || ""; }; paintR();
   track("rp", p.id, rb, paintR); queueRp(p.id, paintR);
   rb.onclick = e => { e.stopPropagation(); openRepostMenu(rb, p); };
-  w.append(rep, rb, lk, nb); return w;
+  const xb = el("button", "act"); xb.title = "React"; xb.setAttribute("aria-label", "React"); xb.append(icon("add_reaction")); xb.onclick = e => { e.stopPropagation(); openRxPicker(xb, p); };
+  w.append(rep, rb, lk, xb, nb); return w;
 }
 function ytIds(text) {
   const re = /https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^\s]*?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})([^\s<>"']*)/gi, out = [], seen = new Set(); let m;
@@ -510,7 +554,7 @@ function postEl(p, big) {
   const c = el("div", "c"), meta = el("div", "meta"), nm = el("span", "nm", dn(pr)); nm.onclick = a.onclick; meta.append(nm);
   marks(pr, meta);
   const when = el("span", "", "@" + un + " \u00b7 " + ago(p.created_at)); meta.append(when);
-  if (p.moderated_at) { const t = el("span", "ed", "(Moderated)"); t.title = "Edited by a Fireside moderator"; meta.append(t); } else if (p.edited_at) { const t = el("span", "ed", "(Edited)"); t.title = "Edited " + new Date(p.edited_at).toLocaleString(); meta.append(t); }
+  if (p.moderated_at) { const t = el("span", "ed", "(Moderated)"); t.title = "Edited by a Fireside moderator"; meta.append(t); } else if (p.edited_at) { const t = el("span", "ed lnk", "(Edited)"); t.title = "Edited " + new Date(p.edited_at).toLocaleString() + " \u00b7 view history"; t.onclick = e => { e.stopPropagation(); openHistory(p); }; meta.append(t); }
   if (freshId === p.id) { art.classList.add("fresh"); freshId = null; }
   if (session && p.user_id === session.user.id) {
     const ib = (ico, tip, cls) => { const b = el("button", "ib" + (cls ? " " + cls : "")); b.type = "button"; b.title = tip; b.setAttribute("aria-label", tip); b.append(icon(ico)); return b; };
@@ -522,11 +566,14 @@ function postEl(p, big) {
     d.onclick = async () => { if (!d.dataset.s) { d.dataset.s = 1; d.classList.add("arm"); d.title = "Click again to delete"; d.firstChild.textContent = "delete_forever";
         setTimeout(() => { delete d.dataset.s; d.classList.remove("arm"); d.title = "Delete post"; d.firstChild.textContent = "delete"; }, 3000); return; }
       const { error } = await sb.from("posts").delete().eq("id", p.id); if (!error) { await loadPosts(); if (/^(profile|post)/.test(getRoute())) route(); } };
-    grp.append(eb, d); meta.append(grp); } else if (session) { const rb = iconBtn("flag", "Report post"), g2 = el("span", "ibs"); rb.onclick = () => openReport("post", p.id, "Report this post by @" + un); g2.append(rb); meta.append(g2); }
-  const body = el("div", "md"); body.innerHTML = md(p.body); linkify(body); const eh = el("div", "embeds"), drawEmbeds = () => { eh.innerHTML = ""; const have = new Set();
+    const ab = ib("bar_chart", "View analytics"); ab.onclick = () => openAnalytics(p); grp.append(ab, eb, d); meta.append(grp); } else if (session) { const rb = iconBtn("flag", "Report post"), g2 = el("span", "ibs"); rb.onclick = () => openReport("post", p.id, "Report this post by @" + un); g2.append(rb); meta.append(g2); }
+  const body = el("div", "md"); body.innerHTML = md(p.body); linkify(body); resolveMentions(body); const eh = el("div", "embeds"), drawEmbeds = () => { eh.innerHTML = ""; const have = new Set();
     (Array.isArray(p.attachments) ? p.attachments : []).slice(0, 2).forEach(a => { if (a && a.type === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(a.id || "")) { have.add(a.id); eh.append(ytEmbed({ id: a.id, t: +a.t || 0 })); } });
     if (pr.verified || pr.staff) ytIds(p.body).filter(v => !have.has(v.id)).slice(0, Math.max(0, 2 - have.size)).forEach(v => eh.append(ytEmbed(v))); }; drawEmbeds();
-  const ns = el("div", "cnslot"), qs = el("div", "qslot"), ps = el("div", "pollslot"), ts = el("div", "thslot"); c.append(meta, body, qs, ps, eh); if (supportHit(p.body)) c.append(helpBar()); c.append(ts, ns, actions(p)); art.append(a, c); if (!big) queueNote(p.id, ns);
+  const ns = el("div", "cnslot"), qs = el("div", "qslot"), ps = el("div", "pollslot"), ts = el("div", "thslot"), cs = el("div", "cchip"); c.append(meta, cs, body, qs, ps, eh); if (supportHit(p.body)) c.append(helpBar()); c.append(ts, ns, rxSlot(p), actions(p)); art.append(a, c); if (!big) queueNote(p.id, ns);
+  if (p.community_id && p.community_id !== curCommId) queueComm(p.community_id, cs);
+  { const mineP = session && p.user_id === session.user.id; if (viewObs && !mineP) { art.dataset.pid = p.id; viewObs.observe(art); } if (big && !mineP) trackPost(p.id, "open");
+    body.addEventListener("click", e => { const a2 = e.target.closest("a"); if (a2 && !a2.classList.contains("tg") && !mineP) trackPost(p.id, "click"); }); }
   if (p.quote_of) queueQuote(p.quote_of, qs);
   if (!p.parent_id) queuePoll(p, ps);
   if (!big && !p.parent_id) queueThread(p.id, ts);
@@ -539,14 +586,14 @@ function postEl(p, big) {
     ta.value = p.body; ta.maxLength = MAX; ta.rows = 3; ta.setAttribute("aria-label", "Edit post");
     let flaggedE = false;
     const upd = () => { cn.textContent = ta.value.length + "/" + MAX; sv.disabled = !ta.value.trim() || ta.value.trim() === p.body || flaggedE; ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 320) + "px"; };
-    ta.oninput = upd; modLive(ta, bad => { flaggedE = bad; em.textContent = bad ? MOD_MSG : ""; upd(); }); row.append(cn, cx, sv); edr.append(ta, row, em); body.hidden = true; body.after(edr); ta.focus(); upd();
+    ta.oninput = upd; modLive(ta, bad => { flaggedE = bad; em.textContent = bad ? MOD_MSG : ""; upd(); }); row.append(cn, cx, sv); edr.append(ta, row, em); attachMentions(ta, edr); body.hidden = true; body.after(edr); ta.focus(); upd();
     const close = () => { edr.remove(); body.hidden = false; };
     cx.onclick = close;
     sv.onclick = async () => { sv.disabled = true; em.textContent = ""; if (await modBad(ta.value)) { flaggedE = true; em.textContent = MOD_MSG; upd(); return; }
       const { data, error } = await sb.from("posts").update({ body: ta.value.trim() }).eq("id", p.id).select("body,edited_at").single();
       if (error) { em.textContent = isModErr(error) ? MOD_MSG : /column|schema cache|permission|policy/i.test(error.message) ? "Editing needs the latest fireside-setup.sql in Supabase." : error.message; upd(); return; }
-      p.body = data.body; p.edited_at = data.edited_at || new Date().toISOString(); body.innerHTML = md(p.body); linkify(body); drawEmbeds(); close();
-      if (!meta.querySelector(".ed")) { const t = el("span", "ed", "(Edited)"); t.title = "Edited just now"; when.after(t); } flash(art); };
+      p.body = data.body; p.edited_at = data.edited_at || new Date().toISOString(); body.innerHTML = md(p.body); linkify(body); resolveMentions(body); drawEmbeds(); close();
+      if (!meta.querySelector(".ed")) { const t = el("span", "ed lnk", "(Edited)"); t.title = "Edited just now \u00b7 view history"; t.onclick = e => { e.stopPropagation(); openHistory(p); }; when.after(t); } flash(art); };
     ta.onkeydown = e => { if (e.key === "Escape") close(); if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !sv.disabled) sv.click(); };
   }
   art.onclick = e => { const t = e.target.closest("a.tg"); if (t) { e.preventDefault(); go(t.dataset.r); return; } if (!e.target.closest("a,button,.nm,textarea,.editor,.yt,.poll,.qcard,.spoil,.thl,.rpl")) go("post/" + p.id); };
@@ -580,7 +627,7 @@ async function loadPosts() {
   if (res.error) { const res0 = res.error; res = await sb.from("posts").select("id,body,created_at,user_id").order("created_at", { ascending: false }).limit(100); degraded = !res.error; if (degraded) degradedWhy = res0.message; }
   const { data, error } = res; loaded = true;
   if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 24]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
-  await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = await mergeReposts(data); renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
+  await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = await mergeReposts(data.filter(x => !x.community_id)); renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
 }
 async function loadProfile() { profile = null; sugCache = null;
   if (session) { const { data } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle(); profile = data; } renderChip(); staffUI(); }
@@ -648,7 +695,7 @@ async function renderProfile(name) {
   let lr = await sb.from("posts").select(PSEL).eq("user_id", p.id).is("parent_id", null).order("created_at", { ascending: false }).limit(100);
   if (lr.error) lr = await sb.from("posts").select("id,body,created_at,user_id").eq("user_id", p.id).order("created_at", { ascending: false }).limit(100);
   if (my !== rid) return; if (lr.error) { f.append(note("Could not load posts", lr.error.message)); return; }
-  let list = lr.data; if (list) { list.forEach(x => x.profiles = p); list = await mergeReposts(list, [p.id]); }
+  let list = lr.data; if (list) { list.forEach(x => x.profiles = p); list = await mergeReposts(list.filter(x => !x.community_id), [p.id]); }
   await Promise.all([loadMyLikes(list || []), withReplyCounts(list || [])]); if (my !== rid) return; const nOwn = (list || []).filter(x => !x._rp).length; j.textContent += " · " + nOwn + (nOwn === 1 ? " post" : " posts");
   if (!list || !list.length) f.append(note("No posts yet", own ? "Say something from Home." : "Nothing here yet."));
   else { let pin = null;
@@ -728,6 +775,7 @@ function renderSettings() {
   (async () => { const ids = [...myBlocks]; if (!ids.length) { bl.append(el("div", "un", "You haven't blocked anyone.")); return; } await profilesFor(ids);
     ids.forEach(id => { const u = PROF[id], r = el("div", "person"), t = el("div"), ub = el("button", "pill ghost", "Unblock"); t.style.flex = "1"; t.append(el("b", "", dn(u)), el("small", "", u ? " @" + u.username : ""));
       ub.onclick = async () => { if (await unblockUser(id)) r.remove(); }; r.append(av(dn(u), u && u.avatar, u && u.avatar_bg), t, ub); bl.append(r); }); })();
+  bnSettings(f); { const an = el("button", "pill ghost", "View my analytics"); an.type = "button"; an.style.marginTop = "10px"; an.onclick = () => go("analytics"); f.append(el("h3", "", "Analytics"), el("div", "un", "Impressions, opens and link clicks for your posts."), an); }
   f.append(el("h3", "", "Your data"), el("div", "un", "Download a copy of what Fireside has saved for you: profile, posts, likes, follows, blocks, notes, reposts, poll votes, messages you sent and drafts."));
   const dbar = el("div", "pbtns wrap"), dmsg = el("div", "msg"); dmsg.setAttribute("role", "status");
   const dbtn = (txt, ico, fn) => { const b = el("button", "pill ghost hasic"); b.type = "button"; const i = icon(ico); i.classList.add("bi"); b.append(i, txt); b.onclick = async () => { b.disabled = true; dmsg.style.color = ""; dmsg.textContent = "Preparing your data\u2026"; try { await fn(); dmsg.style.color = "var(--ok)"; dmsg.textContent = "Download started."; } catch (e) { dmsg.style.color = ""; dmsg.textContent = "Could not export: " + (e.message || e); } b.disabled = false; }; return b; };
@@ -777,7 +825,7 @@ async function loadFollowingFeed() {
   fposts = null; renderFeed(); const ids = [...myFollowing]; if (profile) ids.push(profile.id);
   if (!ids.length) { fposts = []; renderFeed(); return; }
   const r = await postsQ((sel, top) => { let qb = sb.from("posts").select(sel).in("user_id", ids); if (top) qb = qb.is("parent_id", null); return qb.order("created_at", { ascending: false }).limit(100); });
-  const d = r.data || []; await hydrate(d); fposts = await mergeReposts(d, ids); renderFeed();
+  const d = r.data || []; await hydrate(d); fposts = await mergeReposts(d.filter(x => !x.community_id), ids); renderFeed();
 }
 async function loadFollowing() { myFollowing.clear(); if (!session) return;
   const { data } = await sb.from("follows").select("following_id").eq("follower_id", session.user.id).limit(1000); (data || []).forEach(r => myFollowing.add(r.following_id)); }
@@ -992,28 +1040,10 @@ function armBtn(b, ico, tip, armIco, armTip, action) {
 let msgCount = 0, notifCount = 0;
 const updateTitle = () => { const n = msgCount + notifCount; document.title = (n ? "(" + (n > 99 ? "99+" : n) + ") " : "") + "Fireside"; };
 const setNdot = n => { notifCount = n; document.querySelectorAll(".ndot").forEach(d => { d.hidden = !n; d.textContent = n > 9 ? "9+" : String(n || ""); }); updateTitle(); };
-async function refreshNotifs() { if (!session) { setNdot(0); return; } const { count, error } = await sb.from("notifications").select("id", { count: "exact", head: true }).is("read_at", null); if (!error) setNdot(count || 0); }
+async function refreshNotifs() { if (!session) { setNdot(0); return; } await syncNotifs(); const { count, error } = await sb.from("notifications").select("id", { count: "exact", head: true }).is("read_at", null); if (!error) setNdot(count || 0); }
 const NOTE_TXT = { like: "liked your post", reply: "replied to your post", follow: "started following you", mention: "mentioned you in a post" };
 const NOTE_ICO = { like: ["favorite", "var(--red)"], reply: ["chat_bubble", "var(--blue2)"], follow: ["person_add", "var(--blue2)"], mention: ["alternate_email", "#ffd166"] };
-function onNotif(n) { if (!session || !n || n.user_id !== session.user.id) return; if (getRoute() === "notifications") route(); else setNdot(notifCount + 1); }
-async function renderNotifications() {
-  $("pTitle").textContent = "Notifications"; if (!session) return signInPrompt("to see your notifications.");
-  const m = $("main"), my = ++rid; closeThread(); m.innerHTML = SK.repeat(2);
-  const { data, error } = await sb.from("notifications").select("*").order("created_at", { ascending: false }).limit(60); if (my !== rid) return; m.innerHTML = "";
-  if (error) { m.append(note("Notifications need setup", "Run the latest fireside-setup.sql in Supabase.")); return; }
-  if (!data.length) { m.append(note("Nothing yet", "Likes, replies, follows and @mentions will show up here.")); return; }
-  const top = el("div", "mtop"), clr = el("button", "pill ghost", "Clear all"); clr.style.marginLeft = "auto"; top.append(clr); m.append(top);
-  clr.onclick = async () => { await sb.from("notifications").delete().eq("user_id", session.user.id); setNdot(0); route(); };
-  await profilesFor(data.map(n => n.actor_id)); const pids = [...new Set(data.filter(n => n.post_id).map(n => n.post_id))], PM = {};
-  if (pids.length) { const { data: ps } = await sb.from("posts").select("id,body,parent_id").in("id", pids); (ps || []).forEach(x => PM[x.id] = x); } if (my !== rid) return;
-  data.forEach(n => { const u = PROF[n.actor_id], ps = PM[n.post_id], r = el("div", "person notif" + (n.read_at ? "" : " unread")), box = el("div"), line = el("div", "nline"), bi = el("span", "nico"), [ico, col] = NOTE_ICO[n.type] || ["notifications", "var(--dim)"];
-    bi.append(icon(ico)); bi.style.color = col; line.append(el("b", "", dn(u)), " " + (NOTE_TXT[n.type] || "interacted with you"), el("span", "ntime", " \u00b7 " + ago(n.created_at))); box.append(line); box.style.cssText = "flex:1;min-width:0";
-    if (ps) { const s = (ps.body || "").replace(/\[\/?c(=[a-z]+)?\]/gi, "").replace(/\s+/g, " ").trim(); box.append(el("div", "nsnip", s.length > 110 ? s.slice(0, 110) + "\u2026" : s)); }
-    r.append(bi, av(dn(u), u && u.avatar, u && u.avatar_bg), box);
-    r.onclick = () => { if (n.type === "follow") go("profile/" + (u ? u.username : "")); else go("post/" + ((ps && ps.parent_id) || n.post_id)); }; m.append(r); });
-  const ids = data.filter(n => !n.read_at).map(n => n.id);
-  if (ids.length) { await sb.from("notifications").update({ read_at: new Date().toISOString() }).in("id", ids); refreshNotifs(); }
-}
+function onNotif(n) { if (!session || !n || n.user_id !== session.user.id) return; bnShow(n); if (getRoute() === "notifications") route(); else setNdot(notifCount + 1); }
 
 // ---------- messages & group messages (beta) ----------
 const PROF = {}; let curThread = null;
@@ -1028,7 +1058,7 @@ async function refreshUnread() { if (!session) { setDot(0); return; } const { da
 async function startDM(uid) { if (!session) { openAuth("in"); return; } const { data, error } = await sb.rpc("start_dm", { other: uid });
   if (error) { toast(/function|schema cache/i.test(error.message) ? "Messages need the latest fireside-setup.sql in Supabase." : error.message); return; } go("messages/" + data); }
 function closeThread() { if (curThread) { try { if (curThread.ch) sb.removeChannel(curThread.ch); } catch (e) {} window.removeEventListener("scroll", curThread.onScroll); } curThread = null; }
-function onMsg(x) { if (!session || !x) return; if (curThread && x.conversation_id === curThread.cid) { curThread.add(x); return; }
+function onMsg(x) { if (!session || !x) return; bnMsg(x); if (curThread && x.conversation_id === curThread.cid) { curThread.add(x); return; }
   refreshUnread(); if (getRoute() === "messages" && !document.querySelector(".picker")) route(); }
 const onMsgDel = o => { if (curThread && o && o.id != null) curThread.remove(o.id); };
 const onRead = r => { if (curThread && r && r.conversation_id === curThread.cid && r.user_id !== session.user.id) curThread.read(r.user_id, r.last_read_at); };
@@ -1270,7 +1300,7 @@ async function mergeReposts(list, userIds) {
   if (need.length) { const r = await postsQ((sel, top) => { let q2 = sb.from("posts").select(sel).in("id", need); if (top) q2 = q2.is("parent_id", null); return q2; }); extra = r.data || []; await hydrate(extra); }
   await profilesFor(data.map(r => r.user_id));
   const byId = new Map([...list, ...extra].map(x => [x.id, x])), seen = new Set(), entries = [];
-  data.forEach(r => { const base = byId.get(r.post_id); if (!base || base.parent_id) return; const k = r.post_id + ":" + r.user_id; if (seen.has(k)) return; seen.add(k); entries.push(Object.assign({}, base, { _rp: { user_id: r.user_id, at: r.created_at } })); });
+  data.forEach(r => { const base = byId.get(r.post_id); if (!base || base.parent_id || base.community_id) return; const k = r.post_id + ":" + r.user_id; if (seen.has(k)) return; seen.add(k); entries.push(Object.assign({}, base, { _rp: { user_id: r.user_id, at: r.created_at } })); });
   const when = x => new Date(x._rp ? x._rp.at : x.created_at).getTime();
   return [...list, ...entries].sort((a, b) => when(b) - when(a)).slice(0, 120);
 }
@@ -1279,7 +1309,7 @@ const quoteCache = new Map(); let quoteQ = new Map(), quoteTm = 0;
 function quoteCard(q, id) {
   const box = el("div", "qcard"); if (!q) { box.classList.add("gone"); box.textContent = "This post is unavailable."; return box; }
   const u = q.profiles || PROF[q.user_id] || {}, h = el("div", "qh"), nm = el("b", "", dn(u)); h.append(nm); marks(u, h); h.append(el("span", "", "@" + (u.username || "unknown") + " \u00b7 " + ago(q.created_at)));
-  const body = el("div", "md"); body.innerHTML = md(q.body); box.append(h, body); box.onclick = e => { if (e.target.closest("a,.spoil")) return; e.stopPropagation(); go("post/" + q.id); }; return box;
+  const body = el("div", "md"); body.innerHTML = md(q.body); linkify(body); resolveMentions(body); box.append(h, body); box.onclick = e => { if (e.target.closest("a,.spoil")) return; e.stopPropagation(); go("post/" + q.id); }; return box;
 }
 function queueQuote(id, host) {
   const c = quoteCache.get(id); if (c && Date.now() - c.t < 60000) { host.append(quoteCard(c.q, id)); return; }
@@ -1367,6 +1397,257 @@ async function downloadMyData(kind) {
     const nm = id => PROF[id] ? "@" + PROF[id].username : id; if (Array.isArray(out.following)) out.following = out.following.map(x => ({ user: nm(x.following_id), since: x.created_at })); if (Array.isArray(out.followers)) out.followers = out.followers.map(x => ({ user: nm(x.follower_id), since: x.created_at })); } catch (e) {}
   out.drafts_on_this_device = loadDrafts();
   downloadBlob("fireside-data-" + un + "-" + stamp + ".json", "application/json", JSON.stringify(out, null, 2));
+}
+
+// ---------- v3: reactions, history, mentions, communities, analytics, browser notifications ----------
+// reactions
+const REACTS = ["\u{1F525}", "\u{1F602}", "\u{1F440}", "\u{1F62E}", "\u{1F622}", "\u{1F44F}"];
+const rxState = new Map(); let rxQ = new Set(), rxCbs = [], rxTm = 0, rxOff = false;
+function queueRx(id, cb) { if (rxOff) return; const s = rxState.get(id); if (s && Date.now() - s.t < 60000) return; rxQ.add(id); rxCbs.push(cb); clearTimeout(rxTm); rxTm = setTimeout(flushRx, 40); }
+async function flushRx() {
+  const ids = [...rxQ], cbs = rxCbs; rxQ = new Set(); rxCbs = []; if (!ids.length) return;
+  const [r1, r2] = await Promise.all([sb.from("reaction_counts_v").select("post_id,emoji,n").in("post_id", ids), session ? sb.from("post_reactions").select("post_id,emoji").eq("user_id", session.user.id).in("post_id", ids) : Promise.resolve({ data: [] })]);
+  if (r1.error) { if (notesMissing(r1.error)) rxOff = true; return; }
+  const c = {}, mine = {}; (r1.data || []).forEach(r => { (c[r.post_id] = c[r.post_id] || {})[r.emoji] = +r.n; }); (r2.data || []).forEach(r => { (mine[r.post_id] = mine[r.post_id] || new Set()).add(r.emoji); });
+  ids.forEach(id => rxState.set(id, { c: c[id] || {}, mine: mine[id] || new Set(), t: Date.now() })); cbs.forEach(f => f());
+}
+function rxSlot(p) {
+  const w = el("div", "rxslot"), paint = () => { w.innerHTML = ""; const s = rxState.get(p.id); if (s) REACTS.forEach(e => { const n = s.c[e] || 0; if (!n) return; const b = el("button", "rxc" + (s.mine.has(e) ? " mine" : ""), e + " " + n); b.type = "button"; b.title = s.mine.has(e) ? "Remove your reaction" : "React " + e; b.onclick = ev => { ev.stopPropagation(); toggleReact(p, e); }; w.append(b); }); w.hidden = !w.children.length; };
+  w.hidden = true; track("rx", p.id, w, paint); paint(); queueRx(p.id, paint); return w;
+}
+async function toggleReact(p, e) {
+  if (!session) { openAuth("in"); return; } let s = rxState.get(p.id); if (!s) { s = { c: {}, mine: new Set(), t: Date.now() }; rxState.set(p.id, s); }
+  const had = s.mine.has(e), flip = add => { if (add) { s.mine.add(e); s.c[e] = (s.c[e] || 0) + 1; } else { s.mine.delete(e); s.c[e] = Math.max(0, (s.c[e] || 0) - 1); } bump("rx", p.id, 0); }; flip(!had);
+  const { error } = had ? await sb.from("post_reactions").delete().eq("post_id", p.id).eq("user_id", session.user.id).eq("emoji", e) : await sb.from("post_reactions").insert({ post_id: p.id, emoji: e });
+  if (error) { flip(had); toast(notesMissing(error) ? "Reactions need fireside-update-3.sql run in Supabase." : error.message); }
+}
+function openRxPicker(anchor, p) {
+  if (!session) { openAuth("in"); return; } document.querySelectorAll(".amenu").forEach(x => x.remove()); const mn = el("div", "amenu rxpick"), s = rxState.get(p.id);
+  REACTS.forEach(e => { const b = el("button", "rxp" + (s && s.mine.has(e) ? " mine" : ""), e); b.type = "button"; b.title = "React " + e; b.onclick = () => { mn.remove(); toggleReact(p, e); }; mn.append(b); });
+  const r = anchor.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(r.left - 40, innerWidth - 300)) + "px"; mn.style.top = Math.max(8, r.top - 54) + "px"; document.body.append(mn);
+  setTimeout(() => document.addEventListener("click", function close(ev) { if (!mn.contains(ev.target)) { mn.remove(); document.removeEventListener("click", close); } }), 0);
+}
+// edit history
+function wordDiff(a, b) {
+  const A = a.split(/(\s+)/), B = b.split(/(\s+)/), n = A.length, m = B.length, out = document.createDocumentFragment(); if (n * m > 160000) { out.append(b); return out; }
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1)); for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const add = (t, k) => { if (!t) return; out.append(k ? el(k === "d" ? "del" : "ins", "", t) : document.createTextNode(t)); }; let i = 0, j = 0;
+  while (i < n && j < m) { if (A[i] === B[j]) { add(A[i], ""); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) { add(A[i], "d"); i++; } else { add(B[j], "i"); j++; } }
+  while (i < n) add(A[i++], "d"); while (j < m) add(B[j++], "i"); return out;
+}
+async function openHistory(p) {
+  const dlg = $("hist"), box = $("histB"); box.innerHTML = ""; box.append(el("div", "un", "Loading\u2026")); dlg.showModal();
+  const { data, error } = await sb.from("post_edits").select("id,body,edited_at").eq("post_id", p.id).order("edited_at", { ascending: false }).limit(50); box.innerHTML = "";
+  if (error) { box.append(el("div", "un", notesMissing(error) ? "Edit history needs fireside-update-3.sql run in Supabase." : error.message)); return; }
+  if (!data || !data.length) { box.append(el("div", "un", "No earlier versions were saved. This post was edited before history was turned on.")); return; }
+  const vs = [{ body: p.body, label: "Current version \u00b7 edited " + new Date(p.edited_at || Date.now()).toLocaleString(), cur: true }, ...data.map((r, i) => ({ body: r.body, label: i === data.length - 1 ? "Original post \u00b7 posted " + new Date(p.created_at).toLocaleString() : "Earlier version \u00b7 replaced " + new Date(r.edited_at).toLocaleString() }))];
+  const tg = el("label", "bnrow"), cb = el("input"); cb.type = "checkbox"; cb.checked = true; tg.append(cb, el("span", "", "Highlight changes (green added, red removed)")); const list = el("div");
+  const draw = () => { list.innerHTML = ""; vs.forEach((v, i) => { const r = el("div", "hv" + (v.cur ? " cur" : "")), b = el("div", "hvb"); r.append(el("div", "hvh", v.label)); if (cb.checked && vs[i + 1]) b.append(wordDiff(vs[i + 1].body, v.body)); else b.textContent = v.body; r.append(b); list.append(r); }); };
+  cb.onchange = draw; draw(); box.append(tg, list);
+}
+// mentions
+function attachMentions(ta, host) {
+  const pop = el("div", "mnpop"); pop.hidden = true; host.append(pop); let items = [], sel = 0, tmr = 0, seq = 0;
+  const ctx = () => { const pos = ta.selectionStart, m = /(^|[^\w@&\/])@([A-Za-z]\w{0,28})?$/.exec(ta.value.slice(0, pos)); return m ? { q: m[2] || "", start: pos - (m[2] || "").length - 1, pos } : null; };
+  const close = () => { pop.hidden = true; items = []; };
+  const pick = u => { const c = ctx(); if (!c) return; ta.value = ta.value.slice(0, c.start) + "@" + u.username + " " + ta.value.slice(c.pos); const np = c.start + u.username.length + 2; ta.setSelectionRange(np, np); close(); ta.dispatchEvent(new Event("input")); ta.focus(); };
+  const draw = () => { pop.innerHTML = ""; if (!items.length) { pop.hidden = true; return; } pop.hidden = false; pop.style.top = (ta.offsetTop + ta.offsetHeight + 4) + "px";
+    items.forEach((u, i) => { const r = el("button", "mnr" + (i === sel ? " on" : "")), t = el("div"); r.type = "button"; t.append(el("b", "", dn(u)), el("small", "", "@" + u.username + (myFollowing.has(u.id) ? " \u00b7 following" : ""))); r.append(av(dn(u), u.avatar, u.avatar_bg), t); r.onmousedown = e => { e.preventDefault(); pick(u); }; pop.append(r); }); };
+  const rank = (a, q) => a.filter(u => u && u.username && (u.username.toLowerCase().startsWith(q) || (u.display_name || "").toLowerCase().startsWith(q))).sort((x, y) => (myFollowing.has(y.id) - myFollowing.has(x.id)) || x.username.localeCompare(y.username));
+  const run = async () => { const c = ctx(); if (!c) { close(); return; } const my = ++seq, q = c.q.toLowerCase();
+    if (!q) await profilesFor([...myFollowing].slice(0, 30)); if (my !== seq) return; items = rank(Object.values(PROF), q).slice(0, 6); sel = 0; draw(); if (!q) return;
+    const { data } = await sb.from("profiles").select("*").ilike("username", q.replace(/[%_\\]/g, "") + "%").limit(8); if (my !== seq || !data) return; data.forEach(u => { PROF[u.id] = u; });
+    const seen = new Set(items.map(u => u.id)); items = [...items, ...data.filter(u => !seen.has(u.id))]; items = rank(items, q).slice(0, 6); sel = 0; draw(); };
+  ta.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(run, 120); });
+  ta.addEventListener("keydown", e => { if (pop.hidden || !items.length) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % items.length; draw(); } else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel + items.length - 1) % items.length; draw(); }
+    else if ((e.key === "Enter" && !e.ctrlKey && !e.metaKey) || e.key === "Tab") { e.preventDefault(); e.stopImmediatePropagation(); pick(items[sel]); } else if (e.key === "Escape") { e.stopPropagation(); close(); } }, true);
+  ta.addEventListener("blur", () => setTimeout(close, 160));
+}
+const PROFN = new Map(); let mnQ = new Map(), mnTm = 0;
+function applyMention(a, u) { if (!a.isConnected) return; if (!u) { a.replaceWith(document.createTextNode(a.textContent)); return; } a.classList.add("mn"); a.dataset.r = "profile/" + u.username; a.title = dn(u) + " (@" + u.username + ")"; if (session && u.id === session.user.id) a.classList.add("me"); }
+function resolveMentions(root) {
+  root.querySelectorAll('a.tg[data-r^="profile/"]').forEach(a => { const k = a.dataset.r.slice(8).toLowerCase(), c = PROFN.get(k); if (c !== undefined) { applyMention(a, c); return; } if (!mnQ.has(k)) mnQ.set(k, new Set()); mnQ.get(k).add(a); });
+  if (mnQ.size) { clearTimeout(mnTm); mnTm = setTimeout(flushMentions, 40); }
+}
+async function flushMentions() {
+  const q = mnQ; mnQ = new Map(); const names = [...q.keys()]; if (!names.length) return;
+  const { data, error } = await sb.from("profiles").select("*").or(names.map(n => "username.ilike." + n).join(",")); if (error) return;
+  const by = new Map(); (data || []).forEach(u => { PROF[u.id] = u; by.set(u.username.toLowerCase(), u); });
+  names.forEach(n => { const u = by.get(n) || null; PROFN.set(n, u); q.get(n).forEach(a => applyMention(a, u)); });
+}
+// communities
+const COMM = new Map(), myComms = new Map(); let commOff = false, curCommId = null, commQ = new Map(), commTm = 0, commManageOpen = false, commFeedTm = 0, curCommFeed = null;
+const commErr = e => isModErr(e) ? MOD_MSG : /does not exist|schema cache|Could not find/i.test(e.message || "") ? "Communities need fireside-update-3.sql run in Supabase." : e.message;
+async function commRpc(name, args) { const { data, error } = await sb.rpc(name, args); if (error) { toast(commErr(error)); return null; } return data == null ? "ok" : data; }
+async function loadMyCommunities() {
+  myComms.clear(); if (!session || commOff) return; const { data, error } = await sb.from("community_members").select("community_id,role,status").eq("user_id", session.user.id); if (error) { if (notesMissing(error)) commOff = true; return; }
+  const ids = (data || []).map(r => r.community_id), cs = ids.length ? (await sb.from("communities_v").select("*").in("id", ids)).data || [] : []; cs.forEach(c => COMM.set(c.id, c)); (data || []).forEach(r => myComms.set(r.community_id, r));
+}
+function commChip(c) { const a = el("a"); a.append(icon("groups"), "c/" + c.slug); a.onclick = e => { e.stopPropagation(); go("community/" + c.slug); }; return a; }
+function queueComm(id, host) {
+  if (commOff) return; const c = COMM.get(id); if (c) { host.append(commChip(c)); return; }
+  if (!commQ.has(id)) commQ.set(id, new Set()); commQ.get(id).add(host); clearTimeout(commTm); commTm = setTimeout(flushComm, 40);
+}
+async function flushComm() {
+  const q = commQ; commQ = new Map(); const ids = [...q.keys()]; if (!ids.length) return; const { data, error } = await sb.from("communities_v").select("*").in("id", ids); if (error) { if (notesMissing(error)) commOff = true; return; }
+  (data || []).forEach(c => COMM.set(c.id, c)); ids.forEach(id => { const c = COMM.get(id); q.get(id).forEach(h => { if (c && h.isConnected && !h.firstChild) h.append(commChip(c)); }); });
+}
+function commJoinBtn(c, done) {
+  const b = el("button", "pill fol"), paint = () => { const m = myComms.get(c.id); b.textContent = !m ? (c.is_private ? "Request to join" : "Join") : m.status === "pending" ? "Requested" : m.status === "banned" ? "Banned" : m.role === "owner" ? "Owner" : "Joined"; b.className = "pill fol" + (m ? " ghost on" : ""); b.disabled = !!m && (m.role === "owner" || m.status === "banned"); }; paint();
+  b.onclick = async e => { e.stopPropagation(); if (!session) { openAuth("in"); return; } const m = myComms.get(c.id); b.disabled = true;
+    if (m) { if (m.status === "active" && !confirm("Leave c/" + c.slug + "?")) { paint(); return; } const r = await commRpc("community_leave", { cid: c.id }); if (r) myComms.delete(c.id); }
+    else { const r = await commRpc("community_join", { cid: c.id }); if (r) myComms.set(c.id, { community_id: c.id, role: "member", status: r === "pending" ? "pending" : "active" }); }
+    paint(); if (done) done(); };
+  return b;
+}
+function commRow(c) {
+  const r = el("div", "person crow"), t = el("div"), l = el("div", "meta"), nm = el("b", "", c.name); nm.style.color = "var(--text)"; t.style.cssText = "flex:1;min-width:0"; l.append(nm); if (c.is_private) l.append(icon("lock")); t.append(l, el("div", "csub", "c/" + c.slug + " \u00b7 " + c.member_count + (c.member_count === 1 ? " member" : " members")));
+  if (c.description) t.append(el("div", "cdesc", c.description.length > 140 ? c.description.slice(0, 140) + "\u2026" : c.description));
+  r.append(el("div", "av emo cic", c.icon || "\u{1F525}"), t, commJoinBtn(c)); r.onclick = () => go("community/" + c.slug); return r;
+}
+async function renderCommunities() {
+  $("pTitle").textContent = "Communities"; const m = $("main"), my = ++rid; closeThread(); m.innerHTML = "";
+  const top = el("div", "ctop"), inp = el("input"), cb = el("button", "pill", "Create"), list = el("div"); inp.placeholder = "Search communities"; inp.setAttribute("aria-label", "Search communities"); top.append(inp, cb); m.append(top, list);
+  cb.onclick = () => { if (!session) { openAuth("in"); return; } openCommunityForm(null, c => go("community/" + c.slug)); };
+  const load = async q => { list.innerHTML = SK; let qb = sb.from("communities_v").select("*").order("member_count", { ascending: false }).limit(40); const t = (q || "").replace(/[%,()*\\_]/g, " ").trim(); if (t) qb = qb.or("name.ilike.%" + t + "%,slug.ilike.%" + t + "%");
+    const { data, error } = await qb; if (my !== rid) return; list.innerHTML = ""; if (error) { list.append(note("Communities need setup", "Run fireside-update-3.sql in Supabase, then refresh.")); return; }
+    (data || []).forEach(c => COMM.set(c.id, c)); await loadMyCommunities(); if (my !== rid) return;
+    const mine = [...myComms.values()].filter(x => x.status !== "banned").map(x => COMM.get(x.community_id)).filter(Boolean), mineIds = new Set(mine.map(c => c.id));
+    if (!t && mine.length) { list.append(el("div", "csec", "Your communities")); mine.forEach(c => list.append(commRow(c))); }
+    const rest = (data || []).filter(c => t || !mineIds.has(c.id)); list.append(el("div", "csec", t ? "Results" : "Discover")); if (!rest.length) list.append(note(t ? "No matches" : "No communities yet", t ? "Try another search." : "Create the first one.")); rest.forEach(c => list.append(commRow(c))); };
+  let tm; inp.oninput = () => { clearTimeout(tm); tm = setTimeout(() => load(inp.value), 250); }; load("");
+}
+function refreshCommFeed() { clearTimeout(commFeedTm); commFeedTm = setTimeout(() => { if (curCommFeed && curCommFeed.host.isConnected) loadCommFeed(curCommFeed.c, curCommFeed.host); }, 400); }
+async function loadCommFeed(c, host) {
+  const r = await postsQ((sel, top) => { let q = sb.from("posts").select(sel).eq("community_id", c.id); if (top) q = q.is("parent_id", null); return q.order("created_at", { ascending: false }).limit(100); });
+  if (!host.isConnected) return; const d = r.data || []; await hydrate(d); if (!host.isConnected) return; host.innerHTML = ""; if (!d.length) { host.append(note("No posts yet", "Start the conversation in c/" + c.slug + ".")); return; } d.forEach(p => host.append(postEl(p)));
+}
+async function renderCommunity(slug) {
+  const m = $("main"), my = ++rid; closeThread(); m.innerHTML = SK; $("pTitle").textContent = "Community"; await loadMyCommunities();
+  const { data: c, error } = await sb.from("communities_v").select("*").eq("slug", String(slug || "").toLowerCase()).maybeSingle(); if (my !== rid) return; m.innerHTML = "";
+  if (error) { m.append(note("Communities need setup", "Run fireside-update-3.sql in Supabase, then refresh.")); return; } if (!c) { m.append(note("Community not found", "c/" + slug + " doesn't exist.")); return; }
+  COMM.set(c.id, c); curCommId = c.id; $("pTitle").textContent = "c/" + c.slug;
+  const mem = myComms.get(c.id), active = !!mem && mem.status === "active", isMod = active && (mem.role === "owner" || mem.role === "mod"), isOwner = active && mem.role === "owner", canSee = !c.is_private || active || !!(profile && profile.staff);
+  const h = el("div", "chead"), info = el("div"), t1 = el("h2", "", c.name); info.style.cssText = "flex:1;min-width:0"; t1.append(el("span", "cbadge", c.is_private ? "Private" : "Public"));
+  info.append(t1, el("div", "csub", "c/" + c.slug + " \u00b7 " + c.member_count + (c.member_count === 1 ? " member" : " members"))); if (c.description) info.append(el("div", "cd", c.description));
+  const bt = el("div", "cbtns"); bt.append(commJoinBtn(c, () => renderCommunity(slug)));
+  if (isMod) { const mg = el("button", "pill ghost", "Manage"); mg.onclick = () => { mp.hidden = !mp.hidden; if (!mp.hidden) loadManage(c, mp, isOwner); }; bt.append(mg); }
+  if (isOwner) { const ed = el("button", "pill ghost", "Edit"); ed.onclick = () => openCommunityForm(c, () => renderCommunity(slug)); bt.append(ed); }
+  info.append(bt); h.append(el("div", "av emo", c.icon || "\u{1F525}"), info); m.append(h);
+  if (c.rules) { const d = el("details", "crules"); d.append(el("summary", "", "Community rules"), el("div", "", c.rules)); m.append(d); }
+  const mp = el("div", "cmanage"); mp.hidden = true; m.append(mp); if (isMod && commManageOpen) { commManageOpen = false; mp.hidden = false; loadManage(c, mp, isOwner); }
+  if (!canSee) { m.append(note("This community is private", mem && mem.status === "pending" ? "Your request is waiting for a moderator to approve it." : "Request to join to see and share posts.")); return; }
+  if (active) m.append(composer(null, { community: c, scope: "c:" + c.id, onDone: () => refreshCommFeed() })); else if (session && !(mem && mem.status === "banned")) m.append(note("Join to post", "Join c/" + c.slug + " to share posts here.")); else if (!session) { const j = el("div", "join"); j.innerHTML = "<div><b>Join the conversation</b></div>"; const b = el("button", "pill", "Sign in"); b.onclick = () => openAuth("in"); j.append(b); m.append(j); }
+  const feed = el("div"); feed.append(el("div", "sk")); m.append(feed); curCommFeed = { c, host: feed }; loadCommFeed(c, feed);
+  if (isOwner) { const dz = el("div"); dz.style.cssText = "padding:16px;text-align:center"; const db = el("button", "pill ghost dang", "Delete community"); db.onclick = async () => { if (!confirm("Delete c/" + c.slug + " and all of its posts? This cannot be undone.")) return; const r = await commRpc("community_delete", { cid: c.id }); if (r) { toast("Community deleted"); go("communities"); } }; dz.append(db); m.append(dz); }
+}
+async function loadManage(c, host, isOwner) {
+  host.innerHTML = ""; host.append(el("div", "un", "Loading\u2026")); const { data, error } = await sb.from("community_members").select("user_id,role,status,created_at").eq("community_id", c.id).order("created_at", { ascending: false }).limit(300); host.innerHTML = "";
+  if (error) { host.append(el("div", "un", commErr(error))); return; } await profilesFor((data || []).map(r => r.user_id));
+  const act = async (uid, a) => { const r = await commRpc("community_manage", { cid: c.id, uid, act: a }); if (r) { await loadManage(c, host, isOwner); } };
+  const sec = (title, rows, btns) => { if (!rows.length) return; host.append(el("h4", "", title)); rows.forEach(r => { const u = PROF[r.user_id], row = el("div", "mrow2"), t = el("div"); t.append(el("b", "", dn(u)), el("small", "", " @" + (u ? u.username : "?") + (r.role !== "member" ? " \u00b7 " + r.role : ""))); row.append(av(dn(u), u && u.avatar, u && u.avatar_bg), t);
+    btns(r).forEach(([txt, a, ghost]) => { const b = el("button", "pill" + (ghost ? " ghost" : ""), txt); b.onclick = () => act(r.user_id, a); row.append(b); }); host.append(row); }); };
+  const rows = data || [];
+  sec("Join requests", rows.filter(r => r.status === "pending"), () => [["Approve", "approve"], ["Reject", "reject", true]]);
+  sec("Members", rows.filter(r => r.status === "active"), r => r.role === "owner" || r.user_id === session.user.id ? [] : r.role === "mod" ? (isOwner ? [["Demote", "demote", true], ["Remove", "remove", true]] : []) : [...(isOwner ? [["Make mod", "promote", true]] : []), ["Remove", "remove", true], ["Ban", "ban", true]]);
+  sec("Banned", rows.filter(r => r.status === "banned"), () => [["Unban", "unban", true]]); if (!rows.length) host.append(el("div", "un", "No members yet."));
+}
+function openCommunityForm(ex, done) {
+  const dlg = $("cdlg"), box = $("cdB"); box.innerHTML = ""; $("cdT").textContent = ex ? "Edit community" : "Create a community";
+  const fld = (lab2, node) => { const w = el("div", "fld"); w.append(el("label", "", lab2), node); return w; }, name = el("input"), slug = el("input"), desc = el("textarea"), rules = el("textarea"), vis = el("select"), msg = el("div", "msg"), go2 = el("button", "pill", ex ? "Save" : "Create");
+  name.maxLength = 40; slug.maxLength = 24; desc.maxLength = 300; rules.maxLength = 1000; desc.rows = 3; rules.rows = 4; name.value = ex ? ex.name : ""; slug.value = ex ? ex.slug : ""; slug.disabled = !!ex; desc.value = ex ? ex.description || "" : ""; rules.value = ex ? ex.rules || "" : "";
+  [["0", "Public: anyone can join and read"], ["1", "Private: members must be approved; only members see posts"]].forEach(([v, t]) => { const o = el("option", "", t); o.value = v; vis.append(o); }); vis.value = ex && ex.is_private ? "1" : "0";
+  if (!ex) { name.oninput = () => { if (!slug.dataset.t) slug.value = name.value.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 24); }; slug.oninput = () => { slug.dataset.t = 1; }; }
+  let icon2 = ex ? ex.icon : "\u{1F525}"; const ip = el("div", "icpick"); ["\u{1F525}", "\u{1F3AE}", "\u{1F3A8}", "\u{1F3B5}", "\u{1F4DA}", "\u{1F30D}", "\u26BD", "\u{1F680}", "\u{1F355}", "\u{1F4BB}", "\u{1F43E}", "\u{1F6E1}\uFE0F"].forEach(e => { const b = el("button", e === icon2 ? "on" : "", e); b.type = "button"; b.onclick = () => { icon2 = e; ip.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); }; ip.append(b); });
+  box.append(fld("Name", name), fld("Handle (c/…)", slug), fld("Icon", ip), fld("Description", desc), fld("Rules (optional)", rules), fld("Visibility", vis), go2, msg);
+  go2.onclick = async () => { msg.textContent = ""; const n = name.value.trim(), s = slug.value.trim().toLowerCase();
+    if (n.length < 3) { msg.textContent = "Name must be at least 3 characters."; return; } if (!ex && !/^[a-z0-9_]{3,24}$/.test(s)) { msg.textContent = "Handle: 3-24 letters, numbers or _."; return; }
+    go2.disabled = true; if (await modBad([n, s, desc.value, rules.value].join(" "))) { msg.textContent = MOD_MSG; go2.disabled = false; return; }
+    const args = { p_name: n, p_description: desc.value.trim(), p_rules: rules.value.trim(), p_icon: icon2, p_private: vis.value === "1" }, r = ex ? await commRpc("community_update", { cid: ex.id, ...args }) : await commRpc("community_create", { p_slug: s, ...args });
+    go2.disabled = false; if (!r) return; dlg.close(); await loadMyCommunities(); done(ex ? ex : (typeof r === "object" ? r : { slug: s })); };
+  dlg.showModal(); name.focus();
+}
+// analytics
+let statsOff = false, statTm = 0; const seenStat = { view: new Set(), open: new Set(), click: new Set() }; let statQ = { view: new Set(), open: new Set(), click: new Set() };
+function trackPost(id, kind) { if (statsOff || seenStat[kind].has(id)) return; seenStat[kind].add(id); statQ[kind].add(id); clearTimeout(statTm); statTm = setTimeout(flushStats, 3000); }
+async function flushStats() { for (const k of ["view", "open", "click"]) { const ids = [...statQ[k]]; statQ[k] = new Set(); for (let i = 0; i < ids.length; i += 30) { const { error } = await sb.rpc("track_post", { ids: ids.slice(i, i + 30), kind: k }); if (error) { if (/function|schema cache|does not exist/i.test(error.message)) statsOff = true; break; } } } }
+const viewObs = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { const t = e.target; if (e.isIntersecting) { t._vt = setTimeout(() => { trackPost(t.dataset.pid, "view"); viewObs.unobserve(t); }, 1000); } else clearTimeout(t._vt); }), { threshold: 0.6 }) : null;
+const anaTile = (k, v) => { const t = el("div", "anat"); t.append(el("b", "", v == null ? "\u2014" : String(v)), el("span", "", k)); return t; };
+function anaBars(days, key) { const max = Math.max(1, ...days.map(d => +d[key] || 0)), w = el("div", "anabars"); days.forEach(d => { const i = document.createElement("i"); i.style.height = Math.max(2, Math.round((+d[key] || 0) / max * 100)) + "%"; i.title = d.day + ": " + (d[key] || 0); w.append(i); }); return w; }
+async function openAnalytics(p) {
+  const dlg = $("ana"), box = $("anaB"); box.innerHTML = ""; box.append(el("div", "un", "Loading\u2026")); dlg.showModal(); const { data, error } = await sb.rpc("post_analytics", { pid: p.id }); box.innerHTML = "";
+  if (error) { box.append(el("div", "un", /function|schema cache|does not exist/i.test(error.message) ? "Analytics need fireside-update-3.sql run in Supabase." : error.message)); return; }
+  const d = data || {}, rxn = Object.values(d.reactions || {}).reduce((a, x) => a + (+x), 0), eng = (d.likes || 0) + (d.replies || 0) + (d.reposts || 0) + (d.quotes || 0) + rxn, g = el("div", "anag");
+  [["Impressions", d.views], ["Post opens", d.opens], ["Link clicks", d.clicks], ["Likes", d.likes], ["Replies", d.replies], ["Reposts", d.reposts], ["Quotes", d.quotes], ["Reactions", rxn], ["Engagement", d.views ? (eng / d.views * 100).toFixed(1) + "%" : "\u2014"]].forEach(([k, v]) => g.append(anaTile(k, v)));
+  if (d.poll_votes) g.append(anaTile("Poll votes", d.poll_votes)); if (d.notes) g.append(anaTile("Community notes", d.notes)); box.append(g);
+  const rk = Object.entries(d.reactions || {}); if (rk.length) { const r = el("div", "rxslot"); rk.forEach(([e, n]) => r.append(el("span", "rxc", e + " " + n))); box.append(r); }
+  if (d.daily && d.daily.length) box.append(anaBars(d.daily, "views"), el("div", "anacap", "Impressions, last " + d.daily.length + " days"));
+  box.append(el("div", "anacap", "An impression counts when your post is on someone's screen for a moment. Your own views aren't counted, and numbers start from when analytics was turned on."));
+}
+async function renderAnalytics() {
+  $("pTitle").textContent = "Analytics"; if (!session) return signInPrompt("to see your analytics."); const m = $("main"), my = ++rid; closeThread(); m.innerHTML = SK;
+  const { data, error } = await sb.rpc("my_analytics"); if (my !== rid) return; m.innerHTML = ""; const box = el("div"); box.style.padding = "12px 16px"; m.append(box);
+  if (error) { box.append(note("Analytics need setup", /function|schema cache|does not exist/i.test(error.message) ? "Run fireside-update-3.sql in Supabase, then refresh." : error.message)); return; }
+  const d = data || {}, t = d.totals || {}, g = el("div", "anag"); [["Impressions", t.views], ["Post opens", t.opens], ["Link clicks", t.clicks]].forEach(([k, v]) => g.append(anaTile(k, v)));
+  box.append(el("h3", "", "Last 28 days"), g); if (d.daily && d.daily.length) box.append(anaBars(d.daily, "views"), el("div", "anacap", "Impressions per day"));
+  box.append(el("h3", "", "Top posts")); const top = d.top || []; if (!top.length) box.append(el("div", "un", "No impressions yet. Numbers appear as people see your posts."));
+  top.forEach(x => { const r = el("div", "atop"); r.append(el("div", "", (x.body || "").replace(/\[\/?c(=[a-z]+)?\]/gi, "").slice(0, 120) || "(no text)"), el("small", "", x.views + " impressions \u00b7 " + x.opens + " opens \u00b7 " + x.clicks + " clicks \u00b7 " + x.likes + " likes")); r.onclick = () => go("post/" + x.id); box.append(r); });
+}
+// notifications: new types, filters, browser alerts
+Object.assign(NOTE_TXT, { repost: "reposted your post", quote: "quoted your post", note: "A community note was added to your post", note_helpful: "Your community note was rated helpful", poll_end: "A poll has ended" });
+Object.assign(NOTE_ICO, { repost: ["repeat", "#5be584"], quote: ["format_quote", "var(--blue2)"], reaction: ["add_reaction", "#ffd166"], note: ["sticky_note_2", "var(--blue2)"], note_helpful: ["thumb_up", "#5be584"], poll_end: ["poll", "var(--blue2)"], community_request: ["groups", "#ffd166"], community_approved: ["groups", "#5be584"] });
+const NOTE_SYS = new Set(["note", "note_helpful", "poll_end"]);
+const NF = { all: ["All", null], mentions: ["Mentions", ["mention"]], replies: ["Replies", ["reply"]], reactions: ["Reactions", ["like", "reaction", "repost", "quote"]], communities: ["Communities", ["community_request", "community_approved"]] };
+let notifFilter = "all", lastSync = 0, syncOff = false;
+function notifText(n) { const m = n.meta || ""; return n.type === "reaction" ? "reacted " + m + " to your post" : n.type === "community_request" ? "wants to join c/" + m : n.type === "community_approved" ? "approved your request to join c/" + m : NOTE_TXT[n.type] || "interacted with you"; }
+function notifRoute(n, ps, u) { if (n.type === "follow") return "profile/" + (u ? u.username : ""); if (/^community_/.test(n.type)) { if (n.type === "community_request") commManageOpen = true; return "community/" + n.meta; } if (n.type === "note" || n.type === "note_helpful") notesJump = true; return "post/" + ((ps && ps.parent_id) || n.post_id); }
+async function syncNotifs() { if (!session || syncOff || Date.now() - lastSync < 300000) return; lastSync = Date.now(); const { error } = await sb.rpc("sync_notifications"); if (error && /function|schema cache|does not exist/i.test(error.message)) syncOff = true; }
+async function renderNotifications() {
+  $("pTitle").textContent = "Notifications"; if (!session) return signInPrompt("to see your notifications."); const m = $("main"), my = ++rid; closeThread(); m.innerHTML = SK; lastSync = 0; await syncNotifs();
+  const { data, error } = await sb.from("notifications").select("*").order("created_at", { ascending: false }).limit(100); if (my !== rid) return; m.innerHTML = "";
+  if (error) { m.append(note("Notifications need setup", "Run the latest fireside-setup.sql in Supabase.")); return; } if (!data.length) { m.append(note("Nothing yet", "Likes, replies, mentions, reposts, reactions and more will show up here.")); return; }
+  await profilesFor(data.map(n => n.actor_id)); const pids = [...new Set(data.filter(n => n.post_id).map(n => n.post_id))], PM = {};
+  if (pids.length) { const { data: ps } = await sb.from("posts").select("id,body,parent_id").in("id", pids); (ps || []).forEach(x => PM[x.id] = x); } if (my !== rid) return;
+  const bar = el("div", "nflt"), list = el("div"), chips = {}, clr = el("button", "pill ghost", "Clear all");
+  Object.entries(NF).forEach(([k, [lab2]]) => { const b = el("button", k === notifFilter ? "on" : "", lab2); b.type = "button"; b.onclick = () => { notifFilter = k; Object.entries(chips).forEach(([kk, bb]) => bb.classList.toggle("on", kk === k)); draw(); }; chips[k] = b; bar.append(b); }); bar.append(clr); m.append(bar, list);
+  clr.onclick = async () => { await sb.from("notifications").delete().eq("user_id", session.user.id); setNdot(0); route(); };
+  const draw = () => { list.innerHTML = ""; const types = NF[notifFilter][1], rows = data.filter(n => !types || types.includes(n.type)); if (!rows.length) { list.append(note("Nothing here", "No notifications in this view.")); return; }
+    rows.forEach(n => { const sys = NOTE_SYS.has(n.type), u = sys ? null : PROF[n.actor_id], ps = PM[n.post_id], r = el("div", "person notif" + (n.read_at ? "" : " unread")), box = el("div"), line = el("div", "nline"), bi = el("span", "nico"), [ico, col] = NOTE_ICO[n.type] || ["notifications", "var(--dim)"];
+      bi.append(icon(ico)); bi.style.color = col; if (!sys) line.append(el("b", "", dn(u)), " "); line.append(notifText(n), el("span", "ntime", " \u00b7 " + ago(n.created_at))); box.append(line); box.style.cssText = "flex:1;min-width:0";
+      if (ps) { const s = (ps.body || "").replace(/\[\/?c(=[a-z]+)?\]/gi, "").replace(/\|\|/g, "").replace(/\s+/g, " ").trim(); box.append(el("div", "nsnip", s.length > 110 ? s.slice(0, 110) + "\u2026" : s)); }
+      r.append(bi, sys ? el("div", "av emo", "\u{1F514}") : av(dn(u), u && u.avatar, u && u.avatar_bg), box); r.onclick = () => go(notifRoute(n, ps, u)); list.append(r); }); }; draw();
+  const ids = data.filter(n => !n.read_at).map(n => n.id); if (ids.length) { await sb.from("notifications").update({ read_at: new Date().toISOString() }).in("id", ids); refreshNotifs(); }
+}
+const BN_TYPES = [["mention", "Mentions"], ["reply", "Replies"], ["follow", "New followers"], ["repost", "Reposts"], ["quote", "Quotes"], ["reaction", "Reactions"], ["like", "Likes"], ["note", "Community notes on your posts"], ["note_helpful", "Your notes rated helpful"], ["poll_end", "Poll results"], ["community_request", "Community join requests"], ["community_approved", "Community approvals"], ["message", "Direct messages"]], BN_OFF = new Set(["like", "reaction"]);
+const bnKey = () => "fs_bn_" + (session ? session.user.id : "x");
+function bnPrefs() { try { const p = JSON.parse(safeStorage.getItem(bnKey()) || "{}"); return { on: !!p.on, types: p.types || {} }; } catch (e) { return { on: false, types: {} }; } }
+const bnSave = p => safeStorage.setItem(bnKey(), JSON.stringify(p)), bnWants = (p, t) => p.types[t] === undefined ? !BN_OFF.has(t) : !!p.types[t];
+const bnIdle = () => !(document.visibilityState === "visible" && document.hasFocus());
+async function bnFire(title, body, route2, tag) {
+  const pr = bnPrefs(); if (!pr.on || !("Notification" in window) || Notification.permission !== "granted") return; const opts = { body, icon: "icon-192.png", badge: "icon-192.png", tag, data: { go: route2 } };
+  try { const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null; if (reg && reg.showNotification) { await reg.showNotification(title, opts); return; } } catch (e) {}
+  try { const nt = new Notification(title, opts); nt.onclick = () => { window.focus(); go(route2); nt.close(); }; } catch (e) {}
+}
+async function bnShow(n) {
+  const pr = bnPrefs(); if (!pr.on || !bnWants(pr, n.type) || !bnIdle()) return; await profilesFor([n.actor_id]); let snip = "";
+  if (n.post_id) { const { data } = await sb.from("posts").select("body,parent_id").eq("id", n.post_id).maybeSingle(); if (data) snip = (data.body || "").replace(/\[\/?c(=[a-z]+)?\]/gi, "").replace(/\|\|[\s\S]*?\|\|/g, "\u2588\u2588\u2588").replace(/\s+/g, " ").trim().slice(0, 120); }
+  const sys = NOTE_SYS.has(n.type), u = PROF[n.actor_id]; bnFire(sys ? "Fireside" : dn(u), notifText(n) + (snip ? ": " + snip : ""), notifRoute(n, null, u), "fs-" + n.type + "-" + (n.post_id || n.id));
+}
+async function bnMsg(x) {
+  if (!session || x.sender_id === session.user.id) return; const pr = bnPrefs(); if (!pr.on || !bnWants(pr, "message") || !bnIdle()) return; await profilesFor([x.sender_id]);
+  bnFire(pname(x.sender_id), (x.body || "New message").slice(0, 140), "messages/" + x.conversation_id, "fs-msg-" + x.conversation_id);
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.go) go(e.data.go); });
+function bnSettings(f) {
+  f.append(el("h3", "", "Browser notifications")); const info = el("div", "un"), host = el("div"); f.append(info, host);
+  const draw = () => { host.innerHTML = ""; const sup = "Notification" in window, perm = sup ? Notification.permission : "denied", pr = bnPrefs();
+    info.textContent = !sup ? "This browser doesn't support notifications. On iPhone, install Fireside to your home screen first." : perm === "denied" ? "Notifications are blocked for this site. Allow them in your browser's site settings, then come back." : "Get alerts when Fireside is open in a tab or installed as an app but you're looking at something else. Fireside can't send alerts after it has been fully closed.";
+    if (!sup || perm === "denied") return;
+    const b = el("button", "pill" + (pr.on && perm === "granted" ? " ghost" : ""), pr.on && perm === "granted" ? "Turn off" : "Turn on notifications");
+    b.onclick = async () => { if (pr.on && perm === "granted") { pr.on = false; bnSave(pr); draw(); return; } let p2 = Notification.permission; if (p2 !== "granted") p2 = await Notification.requestPermission(); if (p2 === "granted") { pr.on = true; bnSave(pr); bnFire("Fireside", "Browser notifications are on.", "notifications", "fs-test"); } draw(); }; host.append(b);
+    if (pr.on && perm === "granted") BN_TYPES.forEach(([k, lab2]) => { const r = el("label", "bnrow"), c = el("input"); c.type = "checkbox"; c.checked = bnWants(pr, k); c.onchange = () => { pr.types[k] = c.checked; bnSave(pr); }; r.append(c, el("span", "", lab2)); host.append(r); }); };
+  draw();
 }
 
 // ---------- reporting ----------
@@ -1465,9 +1746,9 @@ function openMenu() {
   const m = $("menu"); if (!m.hidden) { m.hidden = true; return; } m.innerHTML = "";
   const add = (ic, text, fn, cls) => { const b = el("button", cls || ""); b.append(icon(ic), el("span", "", text)); b.onclick = () => { m.hidden = true; fn(); }; m.append(b); };
   if (session) { const h = el("div", "mh"), t = el("div"); t.append(el("b", "", dn(profile)), el("small", "", "@" + myName())); h.append(av(myName(), profile && profile.avatar, profile && profile.avatar_bg), t); m.append(h);
-    add("person", "View profile", () => go("profile")); add("tune", "Edit profile & settings", () => go("settings"));
+    add("person", "View profile", () => go("profile")); add("groups", "Communities", () => go("communities")); add("insights", "Analytics", () => go("analytics")); add("tune", "Edit profile & settings", () => go("settings"));
     if (profile && profile.staff) { m.append(document.createElement("hr")); add("shield_person", "Moderation", () => go("moderation")); } m.append(document.createElement("hr")); add("logout", "Log out @" + myName(), signOut, "out"); }
-  else { add("login", "Sign in", () => openAuth("in")); add("person_add", "Create account", () => openAuth("up")); }
+  else { add("groups", "Communities", () => go("communities")); add("login", "Sign in", () => openAuth("in")); add("person_add", "Create account", () => openAuth("up")); }
   m.append(legalBox("lg mlg"));
   m.hidden = false;
 }
@@ -1530,11 +1811,14 @@ function composer(parent, opts) {
   tg.onclick = () => { pvv = !pvv; ta.hidden = pvv; pvw.hidden = !pvv; tg.textContent = pvv ? "Edit" : "Preview";
     if (pvv) pvw.innerHTML = ta.value.trim() ? md(ta.value) : '<span style="color:var(--dim)">Nothing to preview.</span>'; };
   ta.oninput = upd; modLive(ta, bad => { flagged = bad; msg.textContent = bad ? MOD_MSG : ""; upd(); });
-  const sup = helpBar(); sup.hidden = true; b.append(sup); ta.addEventListener("input", () => { sup.hidden = !supportHit(ta.value); });
+  attachMentions(ta, b); const sup = helpBar(); sup.hidden = true; b.append(sup); ta.addEventListener("input", () => { sup.hidden = !supportHit(ta.value); });
   const tools = b.querySelector("#ctools"); tools.append(el("span", "clbl", "Text color"));
   TCOLORS.forEach(([k, hex]) => { const bt = el("button", "cdot"); bt.type = "button"; bt.title = "Color text " + k; bt.setAttribute("aria-label", "Color text " + k); bt.style.background = hex;
     bt.onclick = () => { const t = curTa, a = t.selectionStart, z = t.selectionEnd, sel = t.value.slice(a, z), ins = "[c=" + k + "]" + sel + "[/c]"; t.setRangeText(ins, a, z, "end"); if (!sel) t.setSelectionRange(a + ins.length - 4, a + ins.length - 4); t.focus(); t.dispatchEvent(new Event("input")); };
     tools.append(bt); });
+  let commId = opts.community ? opts.community.id : null; const commList = [...myComms.values()].filter(x => x.status === "active").map(x => COMM.get(x.community_id)).filter(Boolean);
+  if (thr && !opts.community && commList.length) { const cs = el("select", "csel"), o0 = el("option", "", "Everyone"); o0.value = ""; cs.setAttribute("aria-label", "Post to"); cs.append(o0); commList.forEach(c2 => { const o = el("option", "", (c2.icon || "") + " c/" + c2.slug); o.value = c2.id; cs.append(o); }); cs.onchange = () => { commId = cs.value || null; }; tools.append(el("span", "clbl", "Post to"), cs); }
+  else if (opts.community) tools.append(el("span", "clbl", "Posting in c/" + opts.community.slug));
   b.querySelector("#spl").onclick = () => { const t = curTa, a = t.selectionStart, z = t.selectionEnd, sel = t.value.slice(a, z); t.setRangeText("||" + sel + "||", a, z, "end"); if (!sel) t.setSelectionRange(a + 2, a + 2); t.focus(); t.dispatchEvent(new Event("input")); };
   // attachments (YouTube)
   const atts = b.querySelector("#atts"), attBtn = b.querySelector("#att"), canYT = !!(profile && (profile.verified || profile.staff));
@@ -1562,7 +1846,7 @@ function composer(parent, opts) {
     t.rows = 2; t.placeholder = "Add another post to the thread"; t.setAttribute("aria-label", "Thread post"); t.value = txt || ""; const x = { w, ta: t, cn: cn2, flagged: false }; extra.push(x);
     t.oninput = upd; modLive(t, bad => { x.flagged = bad; msg.textContent = (bad || flagged || extra.some(y => y.flagged)) ? MOD_MSG : ""; upd(); });
     rm.onclick = () => { extra.splice(extra.indexOf(x), 1); w.remove(); renumber(); upd(); };
-    foot.append(lab, cn2, rm); w.append(t, foot); partsBox.append(w); renumber(); upd(); return x; };
+    foot.append(lab, cn2, rm); w.append(t, foot); partsBox.append(w); attachMentions(t, w); renumber(); upd(); return x; };
   const thrBtn = b.querySelector("#thr"); if (thrBtn) thrBtn.onclick = () => { const x = addPart(); if (x) x.ta.focus(); };
   // state / drafts
   const setState = s => { loadingState = true; ta.value = (s.p && s.p[0]) || ""; extra.length = 0; partsBox.innerHTML = "";
@@ -1574,7 +1858,7 @@ function composer(parent, opts) {
       { ico: "folder_open", text: "Open drafts", em: n ? String(n) : "", fn: () => openDrafts(setState) }]); };
   try { const sv = JSON.parse(safeStorage.getItem(AKEY) || "null"); if (sv && sv.p && !isEmpty(sv)) { setState(sv); dsv.textContent = "Draft restored"; setTimeout(() => dsv.textContent = "", 2200); } } catch (e) {}
   upd();
-  const friendly = e => isModErr(e) ? MOD_MSG : /attachments|posts_has_content/i.test(e.message) ? "Attachments need the latest fireside-setup.sql in Supabase." : /quote_of|thread_root|polls|poll_votes|poll_/i.test(e.message) ? "Run fireside-update-2.sql in Supabase to enable quotes, threads and polls." : e.message;
+  const friendly = e => isModErr(e) ? MOD_MSG : /attachments|posts_has_content/i.test(e.message) ? "Attachments need the latest fireside-setup.sql in Supabase." : /quote_of|thread_root|polls|poll_votes|poll_|community_id/i.test(e.message) ? "Run fireside-update-2.sql in Supabase to enable quotes, threads and polls." : e.message;
   const post = async () => { if (send.disabled) return; send.disabled = true; msg.textContent = "";
     const texts = [ta.value.trim(), ...extra.map(x => x.ta.value.trim())], po = pollOn ? popts.map(s => s.trim()).filter(Boolean) : null;
     if (await modBad(texts.join("\n\n") + (po ? "\n\n" + po.join("\n") : ""))) { flagged = true; msg.textContent = MOD_MSG; upd(); return; }
@@ -1582,7 +1866,7 @@ function composer(parent, opts) {
     for (let i = 0; i < texts.length; i++) {
       const row = { body: texts[i] }, first = i === 0 && !cont;
       if (prev) { row.parent_id = prev; row.thread_root = root; } else if (parent) row.parent_id = parent;
-      if (first) { if (quote) row.quote_of = quote.id; if (attach.length) row.attachments = attach.map(v => ({ type: "youtube", id: v.id, t: v.t || 0 })); }
+      if (first) { if (quote) row.quote_of = quote.id; if (attach.length) row.attachments = attach.map(v => ({ type: "youtube", id: v.id, t: v.t || 0 })); if (commId) row.community_id = commId; }
       const { data: ins, error } = await sb.from("posts").insert(row).select("id").single();
       if (error) { const em = friendly(error);
         if (done) { const rest = texts.slice(i); loadingState = true; ta.value = rest[0]; extra.length = 0; partsBox.innerHTML = ""; rest.slice(1).forEach(t => addPart(t)); pollOn = false; attach.length = 0; drawAtts(); drawPoll(); loadingState = false; cont = { root, prev };
@@ -1595,6 +1879,7 @@ function composer(parent, opts) {
     const wasParent = !!parent; resetAll(); if (firstId) freshId = firstId; const sl = parent ? "Reply" : "Post"; send.textContent = "\u2713 Posted"; send.classList.add("done"); setTimeout(() => { send.textContent = sl; send.classList.remove("done"); }, 1200);
     if (pvv) tg.click();
     if (opts.onDone) { opts.onDone(firstId); return; }
+    if (commId) { const tc = COMM.get(commId); if (tc) { toast("Posted in c/" + tc.slug); go("community/" + tc.slug); return; } }
     if (wasParent) { route(); loadPosts(); return; } await loadPosts();
     if (firstId && !posts.some(x => x.id === firstId)) msg.textContent = "Posted, but the feed can't read it back. Run fireside-setup.sql in Supabase.";
   };
@@ -1660,21 +1945,21 @@ $("foot").append(legalBox("lg"));
 $("tAll").onclick = () => setTab("all"); $("tFol").onclick = () => setTab("following");
 const compose = () => { if (!session) { openAuth("in"); return; } go("home"); setTimeout(() => { const t = $("body"); if (t) t.focus(); }, 60); };
 $("nPost").onclick = $("fab").onclick = compose;
-$("draftsX").onclick = () => $("drafts").close(); $("qX").onclick = () => $("qdlg").close();
+$("draftsX").onclick = () => $("drafts").close(); $("histX").onclick = () => $("hist").close(); $("anaX").onclick = () => $("ana").close(); $("cdX").onclick = () => $("cdlg").close(); $("qX").onclick = () => $("qdlg").close();
 
 (async function () {
   renderChip(); $("main").innerHTML = '<div class="sk"></div>'.repeat(3);
   const { data } = await sb.auth.getSession(); session = data.session; await supportReady;
-  await loadProfile(); await loadFollowing(); await loadBlocks(); route(); loadPosts(); refreshUnread(); refreshNotifs();
+  await loadProfile(); await loadFollowing(); await loadBlocks(); await loadMyCommunities(); route(); loadPosts(); refreshUnread(); refreshNotifs();
   sb.auth.onAuthStateChange(async (_e, s) => { const ch = s?.user?.id !== session?.user?.id; session = s;
-    if (ch) { myLikes.clear(); myFollowing.clear(); myBlocks.clear(); sugCache = null; feedTab = "all"; fposts = null; await loadProfile(); await loadFollowing(); await loadBlocks(); route(); loadPosts(); refreshUnread(); refreshNotifs(); } });
+    if (ch) { myLikes.clear(); myFollowing.clear(); myBlocks.clear(); sugCache = null; feedTab = "all"; fposts = null; await loadProfile(); await loadFollowing(); await loadBlocks(); await loadMyCommunities(); route(); loadPosts(); refreshUnread(); refreshNotifs(); } });
   sb.channel("fireside")
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, e => onMsg(e.new))
     .on("postgres_changes", { event: "DELETE", schema: "public", table: "messages" }, e => onMsgDel(e.old))
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "conversation_members" }, e => onRead(e.new))
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications" }, e => onNotif(e.new))
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "reports" }, () => onReport())
-    .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, e => { const r = e.new || {};
+    .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, e => { const r = e.new || {}; if (/^community\//.test(getRoute()) && !r.parent_id) refreshCommFeed();
       if (e.eventType === "INSERT" && r.parent_id) { if (!(session && r.user_id === session.user.id)) bump("reply", r.parent_id, 1); return; }
       loadPosts(); })
     .on("postgres_changes", { event: "*", schema: "public", table: "likes" }, e => { const r = (e.new && e.new.post_id) ? e.new : (e.old || {});
