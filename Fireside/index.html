@@ -239,6 +239,34 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
 .amenu{position:fixed;z-index:35;width:268px;background:#000;border:1px solid var(--line);border-radius:14px;box-shadow:0 0 22px rgba(255,255,255,.12);overflow:hidden}
 .ai{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;text-align:left;font-weight:600;cursor:pointer;color:var(--text)}
 .ai:hover:not(:disabled){background:#15171a}.ai:disabled{opacity:.55;cursor:default}.ai em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+/* community notes */
+.cnb{margin:10px 0 2px;border:1px solid rgba(91,140,255,.45);border-radius:14px;background:rgba(47,107,255,.07);padding:10px 12px}
+.cnb-h{display:flex;align-items:center;gap:6px;color:var(--blue2);font-weight:800;font-size:13px}.cnb-h .ms{font-size:18px;font-variation-settings:'FILL' 1}
+.cnb-t{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
+.cnb-s{margin-top:6px;font-size:13px}.cnb-s a{color:var(--blue2);overflow-wrap:anywhere}
+.cnb-f{margin-top:6px;font-size:12px;color:var(--dim)}
+.cnp{border-bottom:1px solid var(--line);padding:14px 16px}
+.cnp-h{display:flex;align-items:center;gap:8px;font-size:18px}.cnp-h .ms{color:var(--blue2);font-size:24px;font-variation-settings:'FILL' 1}
+.cnp-sub{color:var(--dim);font-size:13px;margin:4px 0 10px}
+.cni{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#0b0d0f}
+.cni.nh{opacity:.6}
+.cni-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cstat{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--dim)}
+.cstat.ok{color:#5be584;border-color:rgba(91,229,132,.5);background:rgba(91,229,132,.08)}
+.cstat.bad{color:#ff7b85;border-color:rgba(255,45,61,.45)}
+.cni-t{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cni-r{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cni-r .pill{height:32px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font-size:14px}.cni-r .pill .ms{font-size:18px}
+.cni-r .pill.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.cni-r small{color:var(--dim);margin-left:auto}
+.cnw{margin-top:10px}.cnw textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;min-height:84px}.cnw textarea:focus,.cnw input:focus{border-color:var(--blue)}
+.cnw input{width:100%;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;margin-top:8px;font-size:14px;outline:0}
+.cnw .erow{margin-top:8px}
+/* game accounts */
+.games{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.gchip{display:inline-flex;align-items:center;gap:6px;background:#101214;border:1px solid var(--line);border-radius:999px;padding:5px 13px 5px 9px;font-size:13px}
+.gchip:hover{border-color:var(--blue)}.gchip .ms{font-size:18px;color:var(--blue2)}.gchip .gl{color:var(--dim)}.gchip b{font-weight:700}
 </style>
 
 </head>
@@ -309,6 +337,13 @@ document.querySelectorAll("[data-logo]").forEach(i => i.src = LOGO); $("fav").hr
 if (document.fonts) document.fonts.load('24px "Material Symbols Rounded"', "home").then(() => document.documentElement.classList.add("ms-ready")).catch(() => {});
 const MAX = 1000;
 const SOCIALS = [["youtube","YouTube","https://www.youtube.com/@"],["github","GitHub","https://github.com/"],["snapchat","Snapchat","https://www.snapchat.com/add/"],["tiktok","TikTok","https://www.tiktok.com/@"],["instagram","Instagram","https://www.instagram.com/"],["facebook","Facebook","https://www.facebook.com/"],["x","X","https://x.com/"]];
+const GAMES = [
+  ["game_roblox", "Roblox", "sports_esports", /^[A-Za-z0-9_]{3,20}$/, "3-20 letters, numbers or _"],
+  ["game_minecraft", "Minecraft", "sports_esports", /^[A-Za-z0-9_]{3,16}$/, "3-16 letters, numbers or _"],
+  ["game_epic", "Epic Games Store", "sports_esports", /^[A-Za-z0-9][A-Za-z0-9 ._\[\]-]{2,31}$/, "3-32 characters: letters, numbers, spaces and . _ - [ ]"],
+  ["game_ps5", "PlayStation (PS5)", "sports_esports", /^[A-Za-z][A-Za-z0-9_-]{2,15}$/, "3-16 characters, starts with a letter; letters, numbers, - and _"],
+  ["game_xbox", "Xbox", "sports_esports", /^[A-Za-z0-9][A-Za-z0-9 ]{0,14}(#[0-9]{1,4})?$/, "letters, numbers and spaces (up to 15), optional #1234"]
+];
 const EMOJIS = ["😀", "😃", "😄", "😁", "😆", "😅", "😂", "🤣", "🥲", "😊", "😇", "🙂", "😉", "😍", "🥰", "😘", "😎", "🤩", "🥳", "😏", "😴", "🤔", "🫡", "🤫", "🤭", "🙄", "😬", "😤", "😡", "🥶", "🥵", "🤯", "😱", "🤗", "🤠", "🥸", "🤓", "🧐", "😈", "👿", "💀", "☠️", "👻", "👽", "👾", "🤖", "🎃", "🥷", "🧙", "🧛", "🧟", "🧑\u200d🚀", "🧑\u200d🚒", "🧑\u200d🎤", "🦸", "🦹", "🐶", "🐱", "🐭", "🐹", "🐰", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🐸", "🐵", "🙈", "🐔", "🐧", "🐦", "🦅", "🦉", "🦇", "🐺", "🐗", "🐴", "🦄", "🐝", "🦋", "🐢", "🐍", "🐙", "🦑", "🦀", "🐠", "🐬", "🐳", "🦈", "🐊", "🦖", "🐉", "🦎", "🦂", "🕷️", "🌵", "🌲", "🌴", "🍀", "🌸", "🌻", "🌙", "⭐", "🌈", "🔥", "💧", "⚡", "❄️", "🌊", "🌋", "🏔️", "☀️", "☄️", "🍕", "🍔", "🌮", "🍣", "🍩", "🍪", "🍦", "🍓", "🍉", "🥑", "🌶️", "☕", "🍺", "🎮", "🎧", "🎸", "🎹", "🥁", "🎯", "🎲", "♟️", "🏀", "⚽", "🏈", "🏆", "🥇", "🚀", "✈️", "🚗", "🏍️", "🚁", "⚓", "🛡️", "⚔️", "🏴\u200d☠️", "🔮", "💎", "👑", "💰", "🔑", "🧠", "🦾", "💡", "📷", "🎬", "🔭", "🧲", "❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "💯", "✨", "💥", "🌀", "🔱", "☮️", "☯️", "🇺🇸"];
 const BANNERS = { ember: "linear-gradient(120deg,rgba(255,45,61,.75),rgba(47,107,255,.75))", ocean: "linear-gradient(120deg,#0b3d91,#00b4d8)", forest: "linear-gradient(120deg,#0f5132,#52b788)", royal: "linear-gradient(120deg,#3a0ca3,#b5179e)", sunset: "linear-gradient(120deg,#ff512f,#dd2476)", mono: "linear-gradient(120deg,#111,#5a5f66)", mint: "linear-gradient(120deg,#00b09b,#96c93d)", rose: "linear-gradient(120deg,#ee0979,#ff6a00)" };
 const AVBG = { dark: "#15171a", blue: "#2f6bff", red: "#ff2d3d", green: "#16a34a", purple: "#7c3aed", orange: "#f97316", teal: "#0d9488", pink: "#ec4899" };
@@ -403,7 +438,8 @@ function actions(p) {
     const { error } = had ? await sb.from("likes").delete().eq("post_id", p.id).eq("user_id", session.user.id) : await sb.from("likes").insert({ post_id: p.id });
     if (error) { if (had) { myLikes.add(p.id); p._likes++; } else { myLikes.delete(p.id); p._likes = Math.max(0, p._likes - 1); } paint(); }
     lk.disabled = false; };
-  w.append(rep, lk); return w;
+  const nb = el("button", "act"); nb.title = "Community notes"; nb.setAttribute("aria-label", "Community notes"); nb.append(icon("sticky_note_2")); nb.onclick = () => { notesJump = true; go("post/" + p.id); };
+  w.append(rep, lk, nb); return w;
 }
 function ytIds(text) {
   const re = /https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^\s]*?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})([^\s<>"']*)/gi, out = [], seen = new Set(); let m;
@@ -440,7 +476,7 @@ function postEl(p, big) {
   const body = el("div", "md"); body.innerHTML = md(p.body); linkify(body); const eh = el("div", "embeds"), drawEmbeds = () => { eh.innerHTML = ""; const have = new Set();
     (Array.isArray(p.attachments) ? p.attachments : []).slice(0, 2).forEach(a => { if (a && a.type === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(a.id || "")) { have.add(a.id); eh.append(ytEmbed({ id: a.id, t: +a.t || 0 })); } });
     if (pr.verified || pr.staff) ytIds(p.body).filter(v => !have.has(v.id)).slice(0, Math.max(0, 2 - have.size)).forEach(v => eh.append(ytEmbed(v))); }; drawEmbeds();
-  c.append(meta, body, eh); if (supportHit(p.body)) c.append(helpBar()); c.append(actions(p)); art.append(a, c);
+  const ns = el("div", "cnslot"); c.append(meta, body, eh); if (supportHit(p.body)) c.append(helpBar()); c.append(ns, actions(p)); art.append(a, c); if (!big) queueNote(p.id, ns);
   const flash = n => { n.classList.remove("fresh"); void n.offsetWidth; n.classList.add("fresh"); setTimeout(() => n.classList.remove("fresh"), 1400); };
   function startEdit() {
     if (c.querySelector(".editor")) return;
@@ -511,11 +547,12 @@ async function renderPost(id) {
   const { data: reps } = await sb.from("posts").select(PSEL).eq("parent_id", p.id).order("created_at", { ascending: true }).limit(200);
   const all = [p, ...(reps || [])]; await Promise.all([withProfiles(all), loadMyLikes(all), withReplyCounts(all)]); if (my !== rid) return; m.innerHTML = "";
   if (p.parent_id) { const b = el("button", "swap", "\u2190 View parent post"); b.style.cssText = "margin:12px 16px;display:block"; b.onclick = () => go("post/" + p.parent_id); m.append(b); }
-  m.append(postEl(p, true));
+  m.append(postEl(p, true)); m.append(notesPanel(p));
   if (session) m.append(composer(p.id));
   else { const j = el("div", "join"); j.innerHTML = '<div><b>Join the conversation</b><div style="color:var(--dim)">Sign in to reply.</div></div>'; const b = el("button", "pill", "Sign in"); b.onclick = () => openAuth("in"); j.append(b); m.append(j); }
   (reps || []).forEach(x => m.append(postEl(x)));
   if (!reps || !reps.length) m.append(note("No replies yet", "Be the first to reply."));
+  if (notesJump) { notesJump = false; setTimeout(() => { const n = $("cnotes"); if (n) n.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
 }
 function signInPrompt(t) { const m = $("main"); m.innerHTML = ""; const n = note("Sign in", t); const b = el("button", "pill", "Sign in"); b.style.marginTop = "16px"; b.onclick = () => openAuth("in"); n.append(document.createElement("br"), b); m.append(n); }
 async function renderProfile(name) {
@@ -540,6 +577,10 @@ async function renderProfile(name) {
   if (p.bio) ph.append(el("div", "bio", p.bio));
   const soc = el("div", "soc"); for (const [k, label, base] of SOCIALS) if (p[k] && /^[A-Za-z0-9._-]{1,40}$/.test(p[k])) { const a = el("a", "", label); a.href = base + p[k]; a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; soc.append(a); }
   if (soc.children.length) ph.append(soc);
+  { const gl = GAMES.filter(([k]) => p[k]); if (gl.length && (p.game_public !== false || own)) { const gw = el("div", "games");
+      gl.forEach(([k, label, ico]) => { const b = el("button", "gchip"); b.type = "button"; b.title = "Copy " + label + " username"; b.append(icon(ico), el("span", "gl", label), el("b", "", p[k]));
+        b.onclick = async () => { try { await navigator.clipboard.writeText(p[k]); toast("Copied " + p[k]); } catch (e) { toast(label + ": " + p[k]); } }; gw.append(b); });
+      ph.append(gw); if (own && p.game_public === false) ph.append(el("div", "un", "Your Game Accounts are hidden from other people.")); } }
   
   const j = el("div", "joined", "Joined " + new Date(p.created_at).toLocaleDateString(undefined, { month: "long", year: "numeric" })); ph.append(j); profileStats(ph, p);
   const cv = el("div", "cover"); const bcss = bannerCss(p.banner); if (bcss) cv.style.background = bcss; m.append(cv, ph);
@@ -601,13 +642,20 @@ function renderSettings() {
   const g = el("div", "grid2"), ins = {};
   for (const [k, label] of SOCIALS) { const w = el("div"), i = el("input"); i.id = "s_" + k; i.value = profile[k] || ""; i.placeholder = "@handle"; i.maxLength = 120; ins[k] = i; w.append(lab(label, i.id), i); g.append(w); }
   f.append(g);
+  f.append(el("h3", "", "Game Accounts"), el("div", "un", "Your usernames, so friends can find you. Only add accounts you're happy to share."));
+  const gg = el("div", "grid2"), gins = {};
+  for (const [k, label, , , hint] of GAMES) { const w = el("div"), i = el("input"); i.id = "g_" + k; i.value = profile[k] || ""; i.placeholder = "Username"; i.maxLength = 32; i.title = hint; gins[k] = i; w.append(lab(label, i.id), i); gg.append(w); }
+  f.append(gg);
+  const gpl = el("label", "chk"), gpc = el("input"); gpc.type = "checkbox"; gpc.checked = profile.game_public !== false; gpl.append(gpc, el("span", "", "Show Game Accounts on my profile")); f.append(gpl);
   const msg = el("div", "msg"); msg.setAttribute("role", "alert"); const save = el("button", "pill", "Save changes"); save.style.marginTop = "18px";
   save.onclick = async () => {
     const patch = { display_name: nick.value.trim() || null, bio: bio.value.trim() || null, avatar: sel || null, avatar_bg: abg || null, banner: ban || null, status: sta.value.trim() || null }; msg.style.color = ""; msg.textContent = "";
-    if (await modBad([nick.value, bio.value, sta.value].join(" "))) { msg.textContent = MOD_MSG; return; }
+    if (await modBad([nick.value, bio.value, sta.value, ...GAMES.map(([k]) => gins[k].value)].join(" "))) { msg.textContent = MOD_MSG; return; }
     for (const [k, label] of SOCIALS) { const h = hnd(ins[k].value); if (!/^[A-Za-z0-9._-]{0,40}$/.test(h)) { msg.textContent = label + " handle can only use letters, numbers, . _ -"; return; } patch[k] = h || null; }
+    for (const [k, label, , re, hint] of GAMES) { const v = gins[k].value.trim(); if (v && !re.test(v)) { msg.textContent = label + " username: " + hint + "."; return; } patch[k] = v || null; }
+    patch.game_public = gpc.checked;
     save.disabled = true; const { error } = await sb.from("profiles").update(patch).eq("id", session.user.id); save.disabled = false;
-    if (error) { msg.textContent = isModErr(error) ? MOD_MSG : /column|schema cache|profile_fields_ok/i.test(error.message) ? "Run the latest fireside-setup.sql in Supabase to enable the new profile options." : error.message; return; }
+    if (error) { msg.textContent = isModErr(error) ? MOD_MSG : /game_/i.test(error.message) ? "Run fireside-update.sql in Supabase to enable Game Accounts." : /column|schema cache|profile_fields_ok/i.test(error.message) ? "Run the latest fireside-setup.sql in Supabase to enable the new profile options." : error.message; return; }
     msg.style.color = "var(--ok)"; msg.textContent = "Saved."; save.textContent = "\u2713 Saved"; save.classList.add("done"); setTimeout(() => { save.textContent = "Save changes"; save.classList.remove("done"); }, 1400); await loadProfile(); loadPosts();
   };
   f.append(save, msg);
@@ -1047,6 +1095,74 @@ function decorate(root) { if (!root || !root.querySelectorAll) return; const bs 
 new MutationObserver(ms => { for (const m of ms) { if (m.type === "childList") { m.addedNodes.forEach(n => { if (n.nodeType === 1) decorate(n); }); if (m.target.nodeType === 1 && m.target.tagName === "BUTTON") decorate(m.target); }
   else if (m.type === "characterData" && m.target.parentElement) decorate(m.target.parentElement.closest("button") || m.target.parentElement); } }).observe(document.body, { childList: true, subtree: true, characterData: true });
 decorate(document.body);
+
+// ---------- community notes ----------
+let notesJump = false, notesOff = false, noteQ = new Map(), noteTm = null; const noteCache = new Map(), NOTE_MIN = 20, NOTE_MAX = 500, NOTE_TTL = 60000;
+const notesMissing = e => !!e && /relation|schema cache|community_notes|does not exist/i.test(e.message || "");
+const safeUrl = u => /^https?:\/\/[^\s]+$/i.test(u || "") ? u : "";
+function noteBox(n) {
+  const b = el("div", "cnb"), h = el("div", "cnb-h"); h.append(icon("sticky_note_2"), "Readers added context");
+  b.append(h, el("div", "cnb-t", n.body));
+  const su = safeUrl(n.source_url); if (su) { const s = el("div", "cnb-s"), a = el("a", "", "Source: " + su.replace(/^https?:\/\/(www\.)?/i, "").slice(0, 60)); a.href = su; a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; s.append(a); b.append(s); }
+  b.append(el("div", "cnb-f", "Rated helpful by " + n.helpful_count + (n.helpful_count === 1 ? " person" : " people") + " \u00b7 Click to see all notes and rate")); return b;
+}
+function queueNote(pid, host) {
+  if (notesOff) return; const c = noteCache.get(pid);
+  if (c && Date.now() - c.t < NOTE_TTL) { if (c.n) host.append(noteBox(c.n)); return; }
+  if (!noteQ.has(pid)) noteQ.set(pid, new Set()); noteQ.get(pid).add(host); clearTimeout(noteTm); noteTm = setTimeout(flushNotes, 40);
+}
+async function flushNotes() {
+  const q = noteQ; noteQ = new Map(); const ids = [...q.keys()]; if (!ids.length) return;
+  const { data, error } = await sb.from("community_notes_v").select("id,post_id,body,source_url,helpful_count").in("post_id", ids).eq("status", "helpful").order("helpful_count", { ascending: false });
+  if (error) { if (notesMissing(error)) notesOff = true; return; }
+  const by = {}; (data || []).forEach(n => { if (!by[n.post_id]) by[n.post_id] = n; });
+  ids.forEach(id => noteCache.set(id, { n: by[id] || null, t: Date.now() }));
+  q.forEach((hosts, id) => { const n = by[id]; if (n) hosts.forEach(h => { if (h.isConnected && !h.firstChild) h.append(noteBox(n)); }); });
+}
+function notesPanel(p) {
+  const box = el("section", "cnp"); box.id = "cnotes";
+  const h = el("div", "cnp-h"); h.append(icon("sticky_note_2"), el("b", "", "Community notes")); box.append(h, el("div", "cnp-sub", "Add context that helps people understand this post. A note appears on the post once enough people rate it helpful."));
+  const list = el("div"), form = el("div", "cnw"); box.append(list, form);
+  const STAT = { helpful: ["Rated helpful", "ok"], not_helpful: ["Rated not helpful", "bad"], pending: ["Needs more ratings", ""] };
+  const refresh = async () => { noteCache.delete(p.id); await load(); };
+  async function rate(n, val) { if (!session) { openAuth("in"); return; }
+    const { error } = n.my_rating === val ? await sb.from("community_note_ratings").delete().eq("note_id", n.id).eq("user_id", session.user.id)
+      : await sb.from("community_note_ratings").upsert({ note_id: n.id, helpful: val }, { onConflict: "note_id,user_id" });
+    if (error) { toast(error.message); return; } refresh(); }
+  async function load() {
+    const { data, error } = await sb.from("community_notes_v").select("*").eq("post_id", p.id).order("helpful_count", { ascending: false }).order("created_at", { ascending: true });
+    list.innerHTML = "";
+    if (error) { list.append(el("div", "un", notesMissing(error) ? "Community notes need fireside-update.sql run in Supabase." : error.message)); form.innerHTML = ""; return; }
+    if (!data.length) list.append(el("div", "un", "No notes yet. Be the first to add context."));
+    let mineExists = false;
+    data.forEach(n => { if (n.mine) mineExists = true; const st = STAT[n.status] || STAT.pending, it = el("div", "cni" + (n.status === "not_helpful" ? " nh" : "")), top = el("div", "cni-top");
+      top.append(el("span", "cstat " + st[1], st[0])); if (n.mine) top.append(el("span", "ed", "Your note"));
+      if (n.mine || (profile && profile.staff)) { const d = iconBtn("delete", "Delete note", "dang"); d.style.marginLeft = "auto"; armBtn(d, "delete", "Delete note", "delete_forever", "Click again to delete", async () => {
+        const { error: e2 } = await sb.from("community_notes").delete().eq("id", n.id); if (e2) { toast(e2.message); return; } refresh(); }); top.append(d); }
+      it.append(top, el("div", "cni-t", n.body));
+      const su = safeUrl(n.source_url); if (su) { const s = el("div", "cnb-s"), a = el("a", "", "Source: " + su.replace(/^https?:\/\/(www\.)?/i, "").slice(0, 70)); a.href = su; a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; s.append(a); it.append(s); }
+      const r = el("div", "cni-r");
+      if (!n.mine) { const mk = (val, ico, txt) => { const b = el("button", "pill ghost" + (n.my_rating === val ? " sel" : "")); b.type = "button"; b.append(icon(ico), txt); b.onclick = () => rate(n, val); return b; };
+        r.append(mk(true, "thumb_up", "Helpful"), mk(false, "thumb_down", "Not helpful")); }
+      r.append(el("small", "", n.helpful_count + " helpful \u00b7 " + n.not_helpful_count + " not helpful")); it.append(r); list.append(it); });
+    form.innerHTML = "";
+    if (!session) { const b = el("button", "pill", "Sign in to add a note"); b.onclick = () => openAuth("in"); form.append(b); return; }
+    if (mineExists) { form.append(el("div", "un", "You've already added a note to this post.")); return; }
+    const ta = el("textarea"), su = el("input"), row = el("div", "erow"), cn = el("span", "cnt"), sv = el("button", "pill", "Submit note"), em = el("div", "msg"); let flagged = false;
+    ta.maxLength = NOTE_MAX; ta.placeholder = "Explain what's missing or misleading. Be neutral and factual."; ta.setAttribute("aria-label", "Community note");
+    su.placeholder = "Source link (optional, https://...)"; su.maxLength = 300; su.setAttribute("aria-label", "Source link");
+    const upd = () => { const n = ta.value.trim().length; cn.textContent = ta.value.length + "/" + NOTE_MAX; sv.disabled = n < NOTE_MIN || flagged; }; ta.oninput = upd;
+    modLive(ta, bad => { flagged = bad; em.textContent = bad ? MOD_MSG : ""; upd(); });
+    row.append(cn, sv); form.append(ta, su, row, em); upd();
+    sv.onclick = async () => { em.textContent = ""; const body = ta.value.trim(), url = su.value.trim();
+      if (url && !safeUrl(url)) { em.textContent = "The source must be a link starting with http:// or https://"; return; }
+      sv.disabled = true; if (await modBad(body)) { flagged = true; em.textContent = MOD_MSG; upd(); return; }
+      const { error: e3 } = await sb.from("community_notes").insert({ post_id: p.id, body, source_url: url || null });
+      if (e3) { em.textContent = isModErr(e3) ? MOD_MSG : /duplicate|unique/i.test(e3.message) ? "You've already added a note to this post." : notesMissing(e3) ? "Community notes need fireside-update.sql run in Supabase." : e3.message; upd(); return; }
+      toast("Note submitted. It shows on the post once people rate it helpful."); refresh(); };
+  }
+  load(); return box;
+}
 
 // ---------- reporting ----------
 const REPORT_REASONS = [["spam", "Spam or scam"], ["harassment", "Harassment or bullying"], ["hate", "Hate or slurs"], ["sexual", "Sexual or explicit content"], ["violence", "Threats or violence"],
