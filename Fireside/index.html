@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fireside</title>
 <link rel="icon" id="fav">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Fireside">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block">
 <style>
@@ -265,6 +269,40 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
 .games{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .gchip{display:inline-flex;align-items:center;gap:6px;background:#101214;border:1px solid var(--line);border-radius:999px;padding:5px 13px 5px 9px;font-size:13px}
 .gchip:hover{border-color:var(--blue)}.gchip .ms{font-size:18px;color:var(--blue2)}.gchip .gl{color:var(--dim)}.gchip b{font-weight:700}
+
+/* spoilers */
+.spoil{background:#2a2e33;color:transparent;border-radius:5px;padding:0 3px;cursor:pointer;transition:background .15s;user-select:none;-webkit-user-select:none}
+.spoil *{color:transparent!important}.spoil:not(.rev) a,.spoil:not(.rev) code{pointer-events:none}.spoil:hover:not(.rev){background:#343a40}
+.spoil.rev{background:rgba(255,255,255,.09);color:inherit;user-select:text;-webkit-user-select:text;cursor:text}.spoil.rev *{color:inherit!important}.spoil.rev a{color:var(--blue2)!important}
+/* repost / quote */
+.acts{gap:20px}.act.rp.reposted{color:#5be584}.act.rp:hover{color:#5be584;background:rgba(91,229,132,.12)}
+.rpl{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;font-weight:700;margin-bottom:2px}.rpl .ms{font-size:16px}.rpl a{cursor:pointer;color:inherit}.rpl a:hover{text-decoration:underline}
+.qcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;cursor:pointer;max-height:210px;overflow:hidden}
+.qcard:hover{background:#0a0b0c}.qcard .qh{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;color:var(--dim);font-size:14px}.qcard .qh b{color:var(--text)}
+.qcard .md{font-size:15px;margin-top:2px}.qcard.gone{color:var(--dim);cursor:default}
+#qdlg{width:min(600px,94vw);padding:14px 16px}#qdlg .comp{border:0;padding:6px 0}
+/* polls */
+.poll{margin:10px 0 4px}
+.popt{position:relative;display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:1px solid var(--blue2);border-radius:12px;background:none;color:var(--blue2);font-weight:700;overflow:hidden}
+button.popt:hover{background:rgba(47,107,255,.14)}
+.popt.res{border-color:var(--line);color:var(--text);font-weight:600;cursor:default;display:flex;justify-content:space-between;gap:10px}
+.popt .pbar{position:absolute;inset:0 auto 0 0;background:rgba(47,107,255,.26);transition:width .4s}.popt.mine .pbar{background:rgba(47,107,255,.5)}
+.popt>span{position:relative}.popt .ms{font-size:18px;vertical-align:-4px;margin-right:4px}
+.pfootr{color:var(--dim);font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.pbuild{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.phd{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.prow{display:flex;gap:6px;margin:6px 0}.prow input{flex:1;background:none;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:15px;outline:0}.prow input:focus{border-color:var(--blue)}
+.pbuild select{background:#101214;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.pbuild .row2{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+/* threads + drafts */
+.part{border-left:2px solid var(--line);margin:8px 0 8px 6px;padding-left:12px}.part textarea{font-size:18px}
+.pfoot{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px}.pfoot .cnt{margin-left:auto}
+.thl{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;color:var(--blue2);font-size:14px;font-weight:600;background:none;border:0;padding:0}.thl:hover{text-decoration:underline}.thl .ms{font-size:18px}
+.thh{padding:12px 16px 0;color:var(--dim);font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}.thh .ms{font-size:18px;color:var(--blue2)}
+.dsv{color:var(--dim);font-size:12px;margin-left:4px}
+#drafts{width:min(520px,94vw);padding:0}#drafts[open]{display:flex;flex-direction:column}
+.drow2{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.drow2>div{flex:1;min-width:0}.drow2 .dsn{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.drow2 small{color:var(--dim)}
+.pbtns.wrap{flex-wrap:wrap}
 </style>
 
 </head>
@@ -323,6 +361,15 @@ a.tg{color:var(--blue2);text-decoration:none}a.tg:hover{text-decoration:underlin
   <div class="msg" id="repM" role="alert"></div>
   <div class="drow"><span></span><span><button class="pill ghost" id="repC" type="button">Cancel</button> <button class="pill" id="repGo" type="button">Submit report</button></span></div>
 </dialog>
+<dialog id="drafts" aria-labelledby="draftsT">
+  <div class="dhead"><h2 id="draftsT">Drafts</h2><button class="ib" id="draftsX" type="button" aria-label="Close"><span class="ms">close</span></button></div>
+  <div class="dbody" id="draftsB"></div>
+  <div class="dfoot" style="color:var(--dim)">Drafts are saved on this device only.</div>
+</dialog>
+<dialog id="qdlg" aria-labelledby="qT">
+  <div class="dhead" style="padding:0 0 8px;border:0"><h2 id="qT" style="font-size:18px">Quote post</h2><button class="ib" id="qX" type="button" aria-label="Close"><span class="ms">close</span></button></div>
+  <div id="qhost"></div>
+</dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
@@ -358,10 +405,12 @@ const safeStorage = {
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storage: safeStorage } });
 let wasDown = false, freshId = null, feedTab = "all", fposts = null, degradedWhy = "", degraded = false, loaded = false, dismissed = false, session = null, profile = null, posts = [], mode = "in", q = "", pv = false, rid = 0;
 
-DOMPurify.addHook("afterSanitizeAttributes", n => { if (n.tagName === "A") { n.setAttribute("target","_blank"); n.setAttribute("rel","noopener noreferrer nofollow"); } });
+DOMPurify.addHook("afterSanitizeAttributes", n => { if (n.tagName === "A") { n.setAttribute("target","_blank"); n.setAttribute("rel","noopener noreferrer nofollow"); }
+  if (n.tagName === "SPAN" && n.classList && n.classList.contains("spoil")) { n.setAttribute("tabindex","0"); n.setAttribute("role","button"); n.setAttribute("title","Spoiler: click to reveal"); } });
 const TCOLORS = [["red", "#ff5c6a"], ["orange", "#ff9a3c"], ["yellow", "#ffd166"], ["green", "#5be584"], ["blue", "#5b8cff"], ["purple", "#b794ff"], ["pink", "#ff7ac6"], ["gray", "#9aa0a6"]];
 const colorize = t => String(t).replace(/\[c=(red|orange|yellow|green|blue|purple|pink|gray)\]([\s\S]*?)\[\/c\]/gi, (m, k, x) => '<span class="tc-' + k.toLowerCase() + '">' + x + '</span>');
-const md = t => { try { return DOMPurify.sanitize(marked.parse(colorize(t), { breaks: true, gfm: true }), {
+const spoilize = t => String(t).split(/(```[\s\S]*?```|`[^`\n]*`)/g).map((s, i) => i % 2 ? s : s.replace(/\|\|(?=\S)([^\n]*?\S)\|\|/g, '<span class="spoil">$1</span>')).join("");
+const md = t => { try { return DOMPurify.sanitize(marked.parse(spoilize(colorize(t)), { breaks: true, gfm: true }), {
   FORBID_TAGS: ["img","picture","video","audio","iframe","svg","style","form","input"], ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|#)/i }); }
   catch (e) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML.replace(/\n/g, "<br>"); } };
 const ago = d => { const s = (Date.now() - new Date(d)) / 1000;
@@ -418,7 +467,7 @@ function burst(node, kind) {
     if (!like && i % 3 === 0) { f.textContent = "\u2728"; f.style.cssText += ";background:none;width:auto;height:auto;font-size:14px;line-height:1"; }
     document.body.append(f); setTimeout(() => f.remove(), 750); }
 }
-const live = { like: new Map(), reply: new Map(), follow: new Map() };
+const live = { like: new Map(), reply: new Map(), follow: new Map(), rp: new Map() };
 function track(kind, id, node, fn) { const m = live[kind]; if (!m.has(id)) m.set(id, new Set()); m.get(id).add({ node, fn }); }
 function bump(kind, id, d) { const set = live[kind].get(id); if (!set) return; for (const x of [...set]) { if (!x.node.isConnected) set.delete(x); else x.fn(d); } }
 function actions(p) {
@@ -437,7 +486,11 @@ function actions(p) {
     if (error) { if (had) { myLikes.add(p.id); p._likes++; } else { myLikes.delete(p.id); p._likes = Math.max(0, p._likes - 1); } paint(); }
     lk.disabled = false; };
   const nb = el("button", "act"); nb.title = "Community notes"; nb.setAttribute("aria-label", "Community notes"); nb.append(icon("sticky_note_2")); nb.onclick = () => { notesJump = true; go("post/" + p.id); };
-  w.append(rep, lk, nb); return w;
+  const rb = el("button", "act rp"), rn2 = el("span"); rb.title = "Repost or quote"; rb.setAttribute("aria-label", "Repost or quote"); rb.append(icon("repeat"), rn2);
+  const paintR = () => { const s = rpState.get(p.id) || { n: 0, mine: false }; rb.classList.toggle("reposted", !!s.mine); rn2.textContent = s.n || ""; }; paintR();
+  track("rp", p.id, rb, paintR); queueRp(p.id, paintR);
+  rb.onclick = e => { e.stopPropagation(); openRepostMenu(rb, p); };
+  w.append(rep, rb, lk, nb); return w;
 }
 function ytIds(text) {
   const re = /https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^\s]*?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})([^\s<>"']*)/gi, out = [], seen = new Set(); let m;
@@ -473,7 +526,12 @@ function postEl(p, big) {
   const body = el("div", "md"); body.innerHTML = md(p.body); linkify(body); const eh = el("div", "embeds"), drawEmbeds = () => { eh.innerHTML = ""; const have = new Set();
     (Array.isArray(p.attachments) ? p.attachments : []).slice(0, 2).forEach(a => { if (a && a.type === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(a.id || "")) { have.add(a.id); eh.append(ytEmbed({ id: a.id, t: +a.t || 0 })); } });
     if (pr.verified || pr.staff) ytIds(p.body).filter(v => !have.has(v.id)).slice(0, Math.max(0, 2 - have.size)).forEach(v => eh.append(ytEmbed(v))); }; drawEmbeds();
-  const ns = el("div", "cnslot"); c.append(meta, body, eh); if (supportHit(p.body)) c.append(helpBar()); c.append(ns, actions(p)); art.append(a, c); if (!big) queueNote(p.id, ns);
+  const ns = el("div", "cnslot"), qs = el("div", "qslot"), ps = el("div", "pollslot"), ts = el("div", "thslot"); c.append(meta, body, qs, ps, eh); if (supportHit(p.body)) c.append(helpBar()); c.append(ts, ns, actions(p)); art.append(a, c); if (!big) queueNote(p.id, ns);
+  if (p.quote_of) queueQuote(p.quote_of, qs);
+  if (!p.parent_id) queuePoll(p, ps);
+  if (!big && !p.parent_id) queueThread(p.id, ts);
+  if (p.thread_root && !big) { const tl = el("button", "thl"); tl.type = "button"; tl.append(icon("forum"), "Part of a thread \u00b7 View thread"); tl.onclick = () => go("post/" + p.thread_root); ts.append(tl); }
+  if (p._rp) { const rl = el("div", "rpl"), u = PROF[p._rp.user_id], mineRp = session && p._rp.user_id === session.user.id, a2 = el("a", "", mineRp ? "You" : dn(u)); a2.onclick = e => { e.stopPropagation(); if (u) go("profile/" + u.username); }; rl.append(icon("repeat"), a2, " reposted"); c.prepend(rl); }
   const flash = n => { n.classList.remove("fresh"); void n.offsetWidth; n.classList.add("fresh"); setTimeout(() => n.classList.remove("fresh"), 1400); };
   function startEdit() {
     if (c.querySelector(".editor")) return;
@@ -491,7 +549,7 @@ function postEl(p, big) {
       if (!meta.querySelector(".ed")) { const t = el("span", "ed", "(Edited)"); t.title = "Edited just now"; when.after(t); } flash(art); };
     ta.onkeydown = e => { if (e.key === "Escape") close(); if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !sv.disabled) sv.click(); };
   }
-  art.onclick = e => { const t = e.target.closest("a.tg"); if (t) { e.preventDefault(); go(t.dataset.r); return; } if (!e.target.closest("a,button,.nm,textarea,.editor,.yt")) go("post/" + p.id); };
+  art.onclick = e => { const t = e.target.closest("a.tg"); if (t) { e.preventDefault(); go(t.dataset.r); return; } if (!e.target.closest("a,button,.nm,textarea,.editor,.yt,.poll,.qcard,.spoil,.thl,.rpl")) go("post/" + p.id); };
   { const fk = fxKind(p.body); if (fk) fxWatch(art, p.id, fk); }
   return art;
 }
@@ -512,8 +570,8 @@ async function withProfiles(list) {
 }
 const PSEL = "*,likes(count)";
 async function withReplyCounts(list) { const ids = list.map(x => x.id); if (!ids.length) return;
-  const { data } = await sb.from("posts").select("parent_id").in("parent_id", ids); const c = {};
-  (data || []).forEach(r => c[r.parent_id] = (c[r.parent_id] || 0) + 1); list.forEach(x => x.replies = [{ count: c[x.id] || 0 }]); }
+  let { data, error } = await sb.from("posts").select("parent_id,thread_root").in("parent_id", ids); if (error) ({ data } = await sb.from("posts").select("parent_id").in("parent_id", ids)); const c = {};
+  (data || []).forEach(r => { if (!r.thread_root) c[r.parent_id] = (c[r.parent_id] || 0) + 1; }); list.forEach(x => x.replies = [{ count: c[x.id] || 0 }]); }
 async function loadMyLikes(list) { if (!session || !list.length) return;
   const { data } = await sb.from("likes").select("post_id").eq("user_id", session.user.id).in("post_id", list.map(x => x.id)); (data || []).forEach(r => myLikes.add(r.post_id)); }
 async function loadPosts() {
@@ -522,7 +580,7 @@ async function loadPosts() {
   if (res.error) { const res0 = res.error; res = await sb.from("posts").select("id,body,created_at,user_id").order("created_at", { ascending: false }).limit(100); degraded = !res.error; if (degraded) degradedWhy = res0.message; }
   const { data, error } = res; loaded = true;
   if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 24]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
-  await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = data; renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
+  await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = await mergeReposts(data); renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
 }
 async function loadProfile() { profile = null; sugCache = null;
   if (session) { const { data } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle(); profile = data; } renderChip(); staffUI(); }
@@ -542,13 +600,18 @@ async function renderPost(id) {
   if (my !== rid) return;
   if (!p) { m.innerHTML = ""; m.append(note("Post not found", pe ? pe.message : "It may have been deleted.")); return; }
   const { data: reps } = await sb.from("posts").select(PSEL).eq("parent_id", p.id).order("created_at", { ascending: true }).limit(200);
-  const all = [p, ...(reps || [])]; await Promise.all([withProfiles(all), loadMyLikes(all), withReplyCounts(all)]); if (my !== rid) return; m.innerHTML = "";
-  if (p.parent_id) { const b = el("button", "swap", "\u2190 View parent post"); b.style.cssText = "margin:12px 16px;display:block"; b.onclick = () => go("post/" + p.parent_id); m.append(b); }
-  m.append(postEl(p, true)); m.append(notesPanel(p));
+  const rootId = p.thread_root || p.id; let tAll = [];
+  { const tr = await sb.from("posts").select(PSEL).eq("thread_root", rootId).order("created_at", { ascending: true }).limit(30);
+    if (!tr.error && tr.data && tr.data.length) { let root = p.id === rootId ? p : null; if (!root) { const rr = await sb.from("posts").select(PSEL).eq("id", rootId).maybeSingle(); root = rr.data; }
+      if (root) tAll = [root, ...tr.data].map(x => x.id === p.id ? p : x); } }
+  const all = [p, ...(reps || []), ...tAll.filter(x => x !== p)]; await Promise.all([withProfiles(all), loadMyLikes(all), withReplyCounts(all)]); if (my !== rid) return; m.innerHTML = "";
+  if (p.parent_id && !p.thread_root) { const b = el("button", "swap", "\u2190 View parent post"); b.style.cssText = "margin:12px 16px;display:block"; b.onclick = () => go("post/" + p.parent_id); m.append(b); }
+  if (tAll.length) { const th = el("div", "thh"); th.append(icon("forum"), "Thread \u00b7 " + tAll.length + " posts"); m.append(th); tAll.forEach(x => { m.append(postEl(x, x.id === p.id)); if (x.id === p.id) m.append(notesPanel(p)); }); }
+  else { m.append(postEl(p, true)); m.append(notesPanel(p)); }
   if (session) m.append(composer(p.id));
   else { const j = el("div", "join"); j.innerHTML = '<div><b>Join the conversation</b><div style="color:var(--dim)">Sign in to reply.</div></div>'; const b = el("button", "pill", "Sign in"); b.onclick = () => openAuth("in"); j.append(b); m.append(j); }
-  (reps || []).forEach(x => m.append(postEl(x)));
-  if (!reps || !reps.length) m.append(note("No replies yet", "Be the first to reply."));
+  const reps2 = (reps || []).filter(x => !x.thread_root); reps2.forEach(x => m.append(postEl(x)));
+  if (!reps2.length) m.append(note("No replies yet", "Be the first to reply."));
   if (notesJump) { notesJump = false; setTimeout(() => { const n = $("cnotes"); if (n) n.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
 }
 function signInPrompt(t) { const m = $("main"); m.innerHTML = ""; const n = note("Sign in", t); const b = el("button", "pill", "Sign in"); b.style.marginTop = "16px"; b.onclick = () => openAuth("in"); n.append(document.createElement("br"), b); m.append(n); }
@@ -585,14 +648,14 @@ async function renderProfile(name) {
   let lr = await sb.from("posts").select(PSEL).eq("user_id", p.id).is("parent_id", null).order("created_at", { ascending: false }).limit(100);
   if (lr.error) lr = await sb.from("posts").select("id,body,created_at,user_id").eq("user_id", p.id).order("created_at", { ascending: false }).limit(100);
   if (my !== rid) return; if (lr.error) { f.append(note("Could not load posts", lr.error.message)); return; }
-  const list = lr.data;
-  await Promise.all([loadMyLikes(list || []), withReplyCounts(list || [])]); if (my !== rid) return; j.textContent += " · " + (list || []).length + ((list || []).length === 1 ? " post" : " posts");
+  let list = lr.data; if (list) { list.forEach(x => x.profiles = p); list = await mergeReposts(list, [p.id]); }
+  await Promise.all([loadMyLikes(list || []), withReplyCounts(list || [])]); if (my !== rid) return; const nOwn = (list || []).filter(x => !x._rp).length; j.textContent += " · " + nOwn + (nOwn === 1 ? " post" : " posts");
   if (!list || !list.length) f.append(note("No posts yet", own ? "Say something from Home." : "Nothing here yet."));
   else { let pin = null;
     if (p.pinned_post_id) { pin = list.find(x => x.id === p.pinned_post_id) || null;
       if (!pin) { const pr = await sb.from("posts").select(PSEL).eq("id", p.pinned_post_id).maybeSingle(); pin = pr.data; if (pin) await Promise.all([loadMyLikes([pin]), withReplyCounts([pin])]); } }
     if (pin) { pin.profiles = p; const lab = el("div", "pinl"); lab.append(icon("push_pin"), "Pinned"); f.append(lab, postEl(pin)); }
-    list.filter(x => !pin || x.id !== pin.id).forEach(x => { x.profiles = p; f.append(postEl(x)); }); }
+    list.filter(x => !pin || x.id !== pin.id).forEach(x => { if (!x._rp) x.profiles = p; f.append(postEl(x)); }); }
 }
 const g1 = s => { s = (s || "").trim(); if (!s) return ""; return (window.Intl && Intl.Segmenter) ? [...new Intl.Segmenter().segment(s)][0].segment : Array.from(s)[0]; };
 const hnd = v => (v || "").trim().replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop().replace(/^@/, "");
@@ -665,6 +728,13 @@ function renderSettings() {
   (async () => { const ids = [...myBlocks]; if (!ids.length) { bl.append(el("div", "un", "You haven't blocked anyone.")); return; } await profilesFor(ids);
     ids.forEach(id => { const u = PROF[id], r = el("div", "person"), t = el("div"), ub = el("button", "pill ghost", "Unblock"); t.style.flex = "1"; t.append(el("b", "", dn(u)), el("small", "", u ? " @" + u.username : ""));
       ub.onclick = async () => { if (await unblockUser(id)) r.remove(); }; r.append(av(dn(u), u && u.avatar, u && u.avatar_bg), t, ub); bl.append(r); }); })();
+  f.append(el("h3", "", "Your data"), el("div", "un", "Download a copy of what Fireside has saved for you: profile, posts, likes, follows, blocks, notes, reposts, poll votes, messages you sent and drafts."));
+  const dbar = el("div", "pbtns wrap"), dmsg = el("div", "msg"); dmsg.setAttribute("role", "status");
+  const dbtn = (txt, ico, fn) => { const b = el("button", "pill ghost hasic"); b.type = "button"; const i = icon(ico); i.classList.add("bi"); b.append(i, txt); b.onclick = async () => { b.disabled = true; dmsg.style.color = ""; dmsg.textContent = "Preparing your data\u2026"; try { await fn(); dmsg.style.color = "var(--ok)"; dmsg.textContent = "Download started."; } catch (e) { dmsg.style.color = ""; dmsg.textContent = "Could not export: " + (e.message || e); } b.disabled = false; }; return b; };
+  dbar.append(dbtn("Download all (JSON)", "download", () => downloadMyData("json")), dbtn("Posts only (CSV)", "table_view", () => downloadMyData("csv"))); f.append(dbar, dmsg);
+  f.append(el("h3", "", "Install app"), el("div", "un", "Add Fireside to your home screen or desktop for a full-screen app."));
+  const inst = dbtn("Install Fireside", "install_mobile", async () => { if (isStandalone()) { toast("Fireside is already installed."); return; } if (deferredPrompt) { deferredPrompt.prompt(); try { await deferredPrompt.userChoice; } catch (e) {} deferredPrompt = null; } else toast("Use your browser menu: Install app, or Add to Home Screen."); });
+  inst.style.marginTop = "10px"; f.append(inst);
   f.append(el("h3", "", "Legal & help"), legalBox("lg slg"));
 }
 function renderSearch() {
@@ -707,7 +777,7 @@ async function loadFollowingFeed() {
   fposts = null; renderFeed(); const ids = [...myFollowing]; if (profile) ids.push(profile.id);
   if (!ids.length) { fposts = []; renderFeed(); return; }
   const r = await postsQ((sel, top) => { let qb = sb.from("posts").select(sel).in("user_id", ids); if (top) qb = qb.is("parent_id", null); return qb.order("created_at", { ascending: false }).limit(100); });
-  const d = r.data || []; await hydrate(d); fposts = d; renderFeed();
+  const d = r.data || []; await hydrate(d); fposts = await mergeReposts(d, ids); renderFeed();
 }
 async function loadFollowing() { myFollowing.clear(); if (!session) return;
   const { data } = await sb.from("follows").select("following_id").eq("follower_id", session.user.id).limit(1000); (data || []).forEach(r => myFollowing.add(r.following_id)); }
@@ -1161,6 +1231,144 @@ function notesPanel(p) {
   load(); return box;
 }
 
+// ---------- reposts, quotes, polls, threads, drafts, data export, PWA ----------
+const rpState = new Map(); let rpQ = new Set(), rpCbs = [], rpTm = 0, rpOff = false, pollsOff = false, threadsOff = false, draftApply = null, deferredPrompt = null;
+const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
+addEventListener("appinstalled", () => { deferredPrompt = null; toast("Fireside installed"); });
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+// spoilers
+document.addEventListener("click", e => { const s = e.target.closest && e.target.closest(".spoil"); if (!s) return; if (!s.classList.contains("rev")) { e.preventDefault(); e.stopPropagation(); s.classList.add("rev"); } }, true);
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("spoil")) { e.preventDefault(); e.target.classList.toggle("rev"); } });
+function popMenu(anchor, items) {
+  document.querySelectorAll(".amenu").forEach(x => x.remove()); const mn = el("div", "amenu");
+  items.forEach(it => { const bt = el("button", "ai"); bt.type = "button"; bt.append(icon(it.ico), el("span", "", it.text)); if (it.em) bt.append(el("em", "", it.em)); if (it.off) bt.disabled = true; else bt.onclick = () => { mn.remove(); it.fn(); }; mn.append(bt); });
+  const r = anchor.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(r.left, innerWidth - 276)) + "px"; mn.style.top = Math.max(8, Math.min(r.bottom + 6, innerHeight - items.length * 48 - 16)) + "px"; document.body.append(mn);
+  setTimeout(() => document.addEventListener("click", function close(e) { if (!mn.contains(e.target)) { mn.remove(); document.removeEventListener("click", close); } }), 0);
+}
+// reposts
+function queueRp(id, cb) { if (rpOff) return; const s = rpState.get(id); if (s && Date.now() - s.t < 60000) return; rpQ.add(id); rpCbs.push(cb); clearTimeout(rpTm); rpTm = setTimeout(flushRp, 40); }
+async function flushRp() {
+  const ids = [...rpQ], cbs = rpCbs; rpQ = new Set(); rpCbs = []; if (!ids.length) return;
+  const { data, error } = await sb.from("reposts").select("post_id,user_id").in("post_id", ids); if (error) { if (notesMissing(error)) rpOff = true; return; }
+  const n = {}, mine = new Set(); (data || []).forEach(r => { n[r.post_id] = (n[r.post_id] || 0) + 1; if (session && r.user_id === session.user.id) mine.add(r.post_id); });
+  ids.forEach(id => rpState.set(id, { n: n[id] || 0, mine: mine.has(id), t: Date.now() })); cbs.forEach(f => f());
+}
+function openRepostMenu(anchor, p) { if (!session) { openAuth("in"); return; } const s = rpState.get(p.id) || { mine: false };
+  popMenu(anchor, [{ ico: "repeat", text: s.mine ? "Undo repost" : "Repost", fn: () => toggleRepost(p) }, { ico: "format_quote", text: "Quote", fn: () => openQuote(p) }]); }
+async function toggleRepost(p) {
+  const s = rpState.get(p.id) || { n: 0, mine: false, t: Date.now() }, had = s.mine; s.mine = !had; s.n = Math.max(0, s.n + (had ? -1 : 1)); rpState.set(p.id, s); bump("rp", p.id, 0);
+  const { error } = had ? await sb.from("reposts").delete().eq("post_id", p.id).eq("user_id", session.user.id) : await sb.from("reposts").insert({ post_id: p.id });
+  if (error) { s.mine = had; s.n = Math.max(0, s.n + (had ? 1 : -1)); bump("rp", p.id, 0); toast(notesMissing(error) ? "Reposts need fireside-update-2.sql run in Supabase." : error.message); return; }
+  toast(had ? "Repost removed" : "Reposted"); if (getRoute().split("/")[0] === "home") { if (feedTab === "following") loadFollowingFeed(); else loadPosts(); }
+}
+async function mergeReposts(list, userIds) {
+  if (rpOff) return list;
+  let qb = sb.from("reposts").select("post_id,user_id,created_at").order("created_at", { ascending: false }).limit(40); if (userIds) qb = qb.in("user_id", userIds);
+  const { data, error } = await qb; if (error) { if (notesMissing(error)) rpOff = true; return list; } if (!data || !data.length) return list;
+  const have = new Map(list.map(x => [x.id, x])), need = [...new Set(data.map(r => r.post_id))].filter(id => !have.has(id)); let extra = [];
+  if (need.length) { const r = await postsQ((sel, top) => { let q2 = sb.from("posts").select(sel).in("id", need); if (top) q2 = q2.is("parent_id", null); return q2; }); extra = r.data || []; await hydrate(extra); }
+  await profilesFor(data.map(r => r.user_id));
+  const byId = new Map([...list, ...extra].map(x => [x.id, x])), seen = new Set(), entries = [];
+  data.forEach(r => { const base = byId.get(r.post_id); if (!base || base.parent_id) return; const k = r.post_id + ":" + r.user_id; if (seen.has(k)) return; seen.add(k); entries.push(Object.assign({}, base, { _rp: { user_id: r.user_id, at: r.created_at } })); });
+  const when = x => new Date(x._rp ? x._rp.at : x.created_at).getTime();
+  return [...list, ...entries].sort((a, b) => when(b) - when(a)).slice(0, 120);
+}
+// quotes
+const quoteCache = new Map(); let quoteQ = new Map(), quoteTm = 0;
+function quoteCard(q, id) {
+  const box = el("div", "qcard"); if (!q) { box.classList.add("gone"); box.textContent = "This post is unavailable."; return box; }
+  const u = q.profiles || PROF[q.user_id] || {}, h = el("div", "qh"), nm = el("b", "", dn(u)); h.append(nm); marks(u, h); h.append(el("span", "", "@" + (u.username || "unknown") + " \u00b7 " + ago(q.created_at)));
+  const body = el("div", "md"); body.innerHTML = md(q.body); box.append(h, body); box.onclick = e => { if (e.target.closest("a,.spoil")) return; e.stopPropagation(); go("post/" + q.id); }; return box;
+}
+function queueQuote(id, host) {
+  const c = quoteCache.get(id); if (c && Date.now() - c.t < 60000) { host.append(quoteCard(c.q, id)); return; }
+  if (!quoteQ.has(id)) quoteQ.set(id, new Set()); quoteQ.get(id).add(host); clearTimeout(quoteTm); quoteTm = setTimeout(flushQuotes, 40);
+}
+async function flushQuotes() {
+  const q = quoteQ; quoteQ = new Map(); const ids = [...q.keys()]; if (!ids.length) return;
+  const { data } = await sb.from("posts").select("id,body,created_at,user_id").in("id", ids); await profilesFor((data || []).map(x => x.user_id)); const by = {}; (data || []).forEach(x => by[x.id] = x);
+  ids.forEach(id => { quoteCache.set(id, { q: by[id] || null, t: Date.now() }); q.get(id).forEach(h => { if (h.isConnected && !h.firstChild) h.append(quoteCard(by[id] || null, id)); }); });
+}
+function openQuote(p) { if (!session) { openAuth("in"); return; } const host = $("qhost"); host.innerHTML = "";
+  host.append(composer(null, { quote: p, scope: "q:" + p.id, onDone: () => { $("qdlg").close(); toast("Posted"); if (getRoute().split("/")[0] === "home") loadPosts(); else route(); } })); $("qdlg").showModal(); const t = host.querySelector("textarea"); if (t) t.focus(); }
+// polls
+const pollCache = new Map(); let pollQ = new Map(), pollTm = 0;
+function queuePoll(p, host) {
+  if (pollsOff) return; const c = pollCache.get(p.id); if (c && Date.now() - c.t < 30000) { if (c.poll) host.append(pollEl(p, c, host)); return; }
+  if (!pollQ.has(p.id)) pollQ.set(p.id, { p, hosts: new Set() }); pollQ.get(p.id).hosts.add(host); clearTimeout(pollTm); pollTm = setTimeout(flushPolls, 40);
+}
+async function flushPolls() {
+  const q = pollQ; pollQ = new Map(); const ids = [...q.keys()]; if (!ids.length) return;
+  const r1 = await sb.from("polls").select("post_id,options,ends_at").in("post_id", ids); if (r1.error) { if (notesMissing(r1.error)) pollsOff = true; return; }
+  const info = {}; (r1.data || []).forEach(x => info[x.post_id] = x); const wp = Object.keys(info), counts = {}, mine = {};
+  if (wp.length) { const [r2, r3] = await Promise.all([sb.from("poll_counts_v").select("post_id,option_idx,votes").in("post_id", wp), session ? sb.from("poll_votes").select("post_id,option_idx").eq("user_id", session.user.id).in("post_id", wp) : Promise.resolve({ data: [] })]);
+    (r2.data || []).forEach(x => { (counts[x.post_id] = counts[x.post_id] || [])[x.option_idx] = +x.votes; }); (r3.data || []).forEach(x => mine[x.post_id] = x.option_idx); }
+  ids.forEach(id => { const poll = info[id] || null, c = { poll, counts: poll ? poll.options.map((_, i) => (counts[id] || [])[i] || 0) : [], mine: mine[id] === undefined ? null : mine[id], t: Date.now() }; pollCache.set(id, c);
+    const o = q.get(id); if (poll) o.hosts.forEach(h => { if (h.isConnected && !h.firstChild) h.append(pollEl(o.p, c, h)); }); });
+}
+function timeLeft(t) { const s = (new Date(t) - Date.now()) / 1000; if (s <= 0) return ""; if (s < 3600) return Math.max(1, Math.round(s / 60)) + "m left"; if (s < 86400) return Math.round(s / 3600) + "h left"; return Math.round(s / 86400) + "d left"; }
+function pollEl(p, c, host) {
+  const w = el("div", "poll"), ended = new Date(c.poll.ends_at) <= Date.now(), total = c.counts.reduce((a, x) => a + x, 0), voted = c.mine !== null, own2 = session && p.user_id === session.user.id, show = ended || voted || own2 || c.peek;
+  const redraw = () => { host.innerHTML = ""; host.append(pollEl(p, c, host)); };
+  c.poll.options.forEach((o, i) => {
+    if (show) { const r = el("div", "popt res" + (c.mine === i ? " mine" : "")), pct = total ? Math.round(c.counts[i] * 100 / total) : 0, bar = el("div", "pbar"), l = el("span"); bar.style.width = pct + "%"; if (c.mine === i) l.append(icon("check")); l.append(o);
+      r.append(bar, l, el("span", "", pct + "%")); r.title = c.counts[i] + (c.counts[i] === 1 ? " vote" : " votes"); w.append(r); }
+    else { const bt = el("button", "popt", o); bt.type = "button"; bt.onclick = async () => { if (!session) { openAuth("in"); return; } bt.disabled = true;
+      const { error } = await sb.from("poll_votes").insert({ post_id: p.id, option_idx: i });
+      if (error) { toast(/duplicate|unique/i.test(error.message) ? "You already voted." : /policy|ended/i.test(error.message) ? "This poll has ended." : error.message); pollCache.delete(p.id); bt.disabled = false; return; }
+      c.mine = i; c.counts[i]++; c.t = Date.now(); redraw(); }; w.append(bt); } });
+  const ft = el("div", "pfootr"); ft.append(total + (total === 1 ? " vote" : " votes"), " \u00b7 ", ended ? "Final results" : timeLeft(c.poll.ends_at));
+  if (!show) { const pk = el("button", "swap", "Show results"); pk.type = "button"; pk.onclick = () => { c.peek = true; redraw(); }; ft.append(" \u00b7 ", pk); } w.append(ft); return w;
+}
+// threads
+const threadCache = new Map(); let threadQ = new Map(), threadTm = 0;
+function threadBtn(id, n) { const b = el("button", "thl"); b.type = "button"; b.append(icon("forum"), "Thread \u00b7 " + (n + 1) + " posts \u00b7 Show thread"); b.onclick = e => { e.stopPropagation(); go("post/" + id); }; return b; }
+function queueThread(id, host) {
+  if (threadsOff) return; const c = threadCache.get(id); if (c && Date.now() - c.t < 60000) { if (c.n) host.append(threadBtn(id, c.n)); return; }
+  if (!threadQ.has(id)) threadQ.set(id, new Set()); threadQ.get(id).add(host); clearTimeout(threadTm); threadTm = setTimeout(flushThreads, 40);
+}
+async function flushThreads() {
+  const q = threadQ; threadQ = new Map(); const ids = [...q.keys()]; if (!ids.length) return;
+  const { data, error } = await sb.from("posts").select("thread_root").in("thread_root", ids); if (error) { if (/thread_root|schema cache|column/i.test(error.message)) threadsOff = true; return; }
+  const n = {}; (data || []).forEach(r => n[r.thread_root] = (n[r.thread_root] || 0) + 1);
+  ids.forEach(id => { threadCache.set(id, { n: n[id] || 0, t: Date.now() }); if (n[id]) q.get(id).forEach(h => { if (h.isConnected && !h.firstChild) h.append(threadBtn(id, n[id])); }); });
+}
+// drafts (saved on this device)
+const draftKey = () => "fs_drafts_" + (session ? session.user.id : "anon");
+function loadDrafts() { try { const a = JSON.parse(safeStorage.getItem(draftKey()) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function saveDrafts(a) { safeStorage.setItem(draftKey(), JSON.stringify(a.slice(0, 30))); }
+function openDrafts(apply) { draftApply = apply; renderDrafts(); $("drafts").showModal(); }
+function renderDrafts() {
+  const box = $("draftsB"); box.innerHTML = ""; const arr = loadDrafts(); if (!arr.length) { box.append(el("div", "un", "No saved drafts yet. Use the draft button in the composer to save one.")); return; }
+  arr.forEach(d => { const r = el("div", "drow2"), t = el("div"), first = ((d.s.p && d.s.p[0]) || "").trim().slice(0, 140) || "(empty)";
+    t.append(el("div", "dsn", first), el("small", "", ago(d.at) + (d.s.p && d.s.p.length > 1 ? " \u00b7 thread of " + d.s.p.length : "") + (d.s.poll ? " \u00b7 poll" : "")));
+    const use = el("button", "pill ghost", "Use"), del = iconBtn("delete", "Delete draft", "dang");
+    use.onclick = () => { saveDrafts(loadDrafts().filter(x => x.id !== d.id)); if (draftApply) draftApply(d.s); $("drafts").close(); };
+    del.onclick = () => { saveDrafts(loadDrafts().filter(x => x.id !== d.id)); renderDrafts(); }; r.append(t, use, del); box.append(r); });
+}
+// export my data
+function downloadBlob(name, type, text) { const u = URL.createObjectURL(new Blob([text], { type })), a = document.createElement("a"); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
+async function downloadMyData(kind) {
+  const uid = session.user.id, stamp = new Date().toISOString().slice(0, 10), un = myName() || "me";
+  const pg = async mk => { let all = [], from = 0; for (let i = 0; i < 10; i++) { const r = await mk().range(from, from + 999); if (r.error) throw r.error; all = all.concat(r.data || []); if (!r.data || r.data.length < 1000) break; from += 1000; } return all; };
+  const posts2 = await pg(() => sb.from("posts").select("*").eq("user_id", uid).order("created_at", { ascending: false }));
+  if (kind === "csv") { const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"', cols = ["id", "created_at", "edited_at", "parent_id", "quote_of", "thread_root", "body"];
+    downloadBlob("fireside-posts-" + un + "-" + stamp + ".csv", "text/csv;charset=utf-8", "\ufeff" + cols.join(",") + "\n" + posts2.map(r => cols.map(k => q(r[k])).join(",")).join("\n")); return; }
+  const out = { app: "Fireside", exported_at: new Date().toISOString(), account: { id: uid, email: session.user.email, created_at: session.user.created_at }, profile, posts: posts2 };
+  const t = async (name, fn) => { try { const r = await fn(); out[name] = r.error ? { unavailable: r.error.message } : r.data; } catch (e) { out[name] = { unavailable: String(e.message || e) }; } };
+  await Promise.all([
+    t("likes", () => sb.from("likes").select("*").eq("user_id", uid).limit(5000)), t("reposts", () => sb.from("reposts").select("*").eq("user_id", uid).limit(5000)),
+    t("poll_votes", () => sb.from("poll_votes").select("*").eq("user_id", uid).limit(5000)), t("community_notes", () => sb.from("community_notes").select("*").eq("user_id", uid).limit(2000)),
+    t("community_note_ratings", () => sb.from("community_note_ratings").select("*").eq("user_id", uid).limit(5000)), t("blocked_user_ids", () => sb.from("blocks").select("blocked_id,created_at").eq("blocker_id", uid).limit(2000)),
+    t("following", () => sb.from("follows").select("following_id,created_at").eq("follower_id", uid).limit(5000)), t("followers", () => sb.from("follows").select("follower_id,created_at").eq("following_id", uid).limit(5000)),
+    t("messages_sent", () => sb.from("messages").select("*").eq("sender_id", uid).order("created_at", { ascending: true }).limit(5000)), t("notifications", () => sb.from("notifications").select("*").order("created_at", { ascending: false }).limit(1000))]);
+  try { const ids = [...(Array.isArray(out.following) ? out.following.map(x => x.following_id) : []), ...(Array.isArray(out.followers) ? out.followers.map(x => x.follower_id) : [])]; await profilesFor(ids);
+    const nm = id => PROF[id] ? "@" + PROF[id].username : id; if (Array.isArray(out.following)) out.following = out.following.map(x => ({ user: nm(x.following_id), since: x.created_at })); if (Array.isArray(out.followers)) out.followers = out.followers.map(x => ({ user: nm(x.follower_id), since: x.created_at })); } catch (e) {}
+  out.drafts_on_this_device = loadDrafts();
+  downloadBlob("fireside-data-" + un + "-" + stamp + ".json", "application/json", JSON.stringify(out, null, 2));
+}
+
 // ---------- reporting ----------
 const REPORT_REASONS = [["spam", "Spam or scam"], ["harassment", "Harassment or bullying"], ["hate", "Hate or slurs"], ["sexual", "Sexual or explicit content"], ["violence", "Threats or violence"],
   ["selfharm", "Self-harm or suicide concern"], ["impersonation", "Impersonation"], ["illegal", "Illegal activity"], ["other", "Something else"]];
@@ -1290,49 +1498,109 @@ function banner() {
 }
 
 
-function composer(parent) {
+function composer(parent, opts) {
+  opts = opts || {}; const quote = opts.quote || null, thr = !parent && !quote, uid = session ? session.user.id : "anon", scope = opts.scope || (parent ? "r:" + parent : "home"), AKEY = "fs_auto_" + uid + "_" + scope, MAXP = 10;
   const c = document.createElement("div"); c.className = "comp"; c.append(av(myName(), profile && profile.avatar, profile && profile.avatar_bg));
   const b = document.createElement("div"); b.className = "body";
-  b.innerHTML = `<textarea id="body" rows="2" placeholder="${parent ? "Post your reply" : "What's happening?"}" aria-label="Post text"></textarea>
+  b.innerHTML = `<textarea ${quote ? "" : 'id="body" '}rows="2" placeholder="${quote ? "Add a comment" : parent ? "Post your reply" : "What's happening?"}" aria-label="Post text"></textarea>
    <div class="prev md" id="pv" hidden></div>
+   <div class="qslot"></div>
+   <div class="pbuild" hidden></div>
+   <div class="parts"></div>
    <div class="ctools" id="ctools"></div>
    <div class="atts" id="atts"></div>
-   <div class="bar"><button class="ib" id="att" type="button" title="Attach" aria-label="Attach"><span class="ms">attach_file</span></button><button class="t" id="tg" type="button">Preview</button><span class="cnt" id="cnt"></span><button class="pill" id="send">${parent ? "Reply" : "Post"}</button></div>
+   <div class="bar"><button class="ib" id="att" type="button" title="Attach" aria-label="Attach"><span class="ms">attach_file</span></button><button class="ib" id="spl" type="button" title="Spoiler: hide text with ||like this||" aria-label="Spoiler"><span class="ms">visibility_off</span></button>${thr ? '<button class="ib" id="pol" type="button" title="Add a poll" aria-label="Add a poll"><span class="ms">poll</span></button><button class="ib" id="thr" type="button" title="Add another post (thread)" aria-label="Add to thread"><span class="ms">add_comment</span></button>' : ""}<button class="ib" id="drf" type="button" title="Drafts" aria-label="Drafts"><span class="ms">draft</span></button><span class="dsv"></span><button class="t" id="tg" type="button">Preview</button><span class="cnt" id="cnt"></span><button class="pill" id="send">${parent ? "Reply" : quote ? "Post" : "Post"}</button></div>
    <div class="msg" id="pMsg" role="alert"></div>`;
   c.append(b);
-  const ta = b.querySelector("#body"), pvw = b.querySelector("#pv"), cnt = b.querySelector("#cnt"), send = b.querySelector("#send"), tg = b.querySelector("#tg"); let flagged = false; const attach = [];
-  const upd = () => { const n = ta.value.length; cnt.textContent = n + "/" + MAX; cnt.className = "cnt" + (n > MAX ? " over" : ""); send.disabled = (!ta.value.trim() && !attach.length) || n > MAX || flagged;
-    ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 300) + "px"; };
-  tg.onclick = () => { pv = !pv; ta.hidden = pv; pvw.hidden = !pv; tg.textContent = pv ? "Edit" : "Preview";
-    if (pv) pvw.innerHTML = ta.value.trim() ? md(ta.value) : '<span style="color:var(--dim)">Nothing to preview.</span>'; };
-  ta.oninput = upd; upd(); modLive(ta, bad => { flagged = bad; b.querySelector("#pMsg").textContent = bad ? MOD_MSG : ""; upd(); });
+  const ta = b.querySelector("textarea"), pvw = b.querySelector("#pv"), cnt = b.querySelector("#cnt"), send = b.querySelector("#send"), tg = b.querySelector("#tg"), msg = b.querySelector("#pMsg"), dsv = b.querySelector(".dsv"), partsBox = b.querySelector(".parts"), pb = b.querySelector(".pbuild");
+  let flagged = false, pvv = false, curTa = ta, cont = null, pollOn = false, popts = ["", ""], pdur = "1d", loadingState = false, st = 0, dsT = 0; const attach = [], extra = [];
+  b.addEventListener("focusin", e => { if (e.target.tagName === "TEXTAREA") curTa = e.target; });
+  if (quote) b.querySelector(".qslot").append(quoteCard(quote, quote.id));
+  const autosize = t => { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 300) + "px"; };
+  const getState = () => ({ p: [ta.value, ...extra.map(x => x.ta.value)], poll: pollOn ? { o: popts.slice(), d: pdur } : null, att: attach.slice() });
+  const isEmpty = s => !s.p.some(x => x.trim()) && !s.att.length && !(s.poll && s.poll.o.some(x => x.trim()));
+  const schedSave = () => { if (loadingState || !session) return; clearTimeout(st); st = setTimeout(() => { const s = getState(); if (isEmpty(s)) safeStorage.removeItem(AKEY); else { safeStorage.setItem(AKEY, JSON.stringify(s)); dsv.textContent = "Draft saved"; clearTimeout(dsT); dsT = setTimeout(() => dsv.textContent = "", 1600); } }, 600); };
+  const renumber = () => extra.forEach((x, i) => x.w.querySelector(".plab").textContent = "Post " + (i + 2) + " of " + (extra.length + 1));
+  const upd = () => { const n = ta.value.length; cnt.textContent = n + "/" + MAX; cnt.className = "cnt" + (n > MAX ? " over" : "");
+    let ok = !!(ta.value.trim() || attach.length) && n <= MAX && !flagged;
+    if (quote && !ta.value.trim()) ok = false;
+    if (pollOn && (!ta.value.trim() || popts.filter(s => s.trim()).length < 2)) ok = false;
+    extra.forEach(x => { const l = x.ta.value.length; x.cn.textContent = l + "/" + MAX; if (!x.ta.value.trim() || l > MAX || x.flagged) ok = false; autosize(x.ta); });
+    send.disabled = !ok; autosize(ta); schedSave(); };
+  tg.onclick = () => { pvv = !pvv; ta.hidden = pvv; pvw.hidden = !pvv; tg.textContent = pvv ? "Edit" : "Preview";
+    if (pvv) pvw.innerHTML = ta.value.trim() ? md(ta.value) : '<span style="color:var(--dim)">Nothing to preview.</span>'; };
+  ta.oninput = upd; modLive(ta, bad => { flagged = bad; msg.textContent = bad ? MOD_MSG : ""; upd(); });
   const sup = helpBar(); sup.hidden = true; b.append(sup); ta.addEventListener("input", () => { sup.hidden = !supportHit(ta.value); });
   const tools = b.querySelector("#ctools"); tools.append(el("span", "clbl", "Text color"));
   TCOLORS.forEach(([k, hex]) => { const bt = el("button", "cdot"); bt.type = "button"; bt.title = "Color text " + k; bt.setAttribute("aria-label", "Color text " + k); bt.style.background = hex;
-    bt.onclick = () => { const a = ta.selectionStart, z = ta.selectionEnd, sel = ta.value.slice(a, z), ins = "[c=" + k + "]" + sel + "[/c]"; ta.setRangeText(ins, a, z, "end"); if (!sel) ta.setSelectionRange(a + ins.length - 4, a + ins.length - 4); ta.focus(); ta.dispatchEvent(new Event("input")); };
+    bt.onclick = () => { const t = curTa, a = t.selectionStart, z = t.selectionEnd, sel = t.value.slice(a, z), ins = "[c=" + k + "]" + sel + "[/c]"; t.setRangeText(ins, a, z, "end"); if (!sel) t.setSelectionRange(a + ins.length - 4, a + ins.length - 4); t.focus(); t.dispatchEvent(new Event("input")); };
     tools.append(bt); });
+  b.querySelector("#spl").onclick = () => { const t = curTa, a = t.selectionStart, z = t.selectionEnd, sel = t.value.slice(a, z); t.setRangeText("||" + sel + "||", a, z, "end"); if (!sel) t.setSelectionRange(a + 2, a + 2); t.focus(); t.dispatchEvent(new Event("input")); };
+  // attachments (YouTube)
   const atts = b.querySelector("#atts"), attBtn = b.querySelector("#att"), canYT = !!(profile && (profile.verified || profile.staff));
   const drawAtts = () => { atts.innerHTML = ""; attach.forEach((v, i) => { const w = el("div", "attitem"), x = iconBtn("close", "Remove attachment"); x.classList.add("attx"); x.onclick = () => { attach.splice(i, 1); drawAtts(); upd(); }; w.append(ytEmbed(v), x); atts.append(w); }); };
-  const ytPanel = () => { if (b.querySelector(".ytask")) return; if (attach.length >= 2) { b.querySelector("#pMsg").textContent = "You can attach up to 2 videos."; return; }
+  const ytPanel = () => { if (b.querySelector(".ytask")) return; if (attach.length >= 2) { msg.textContent = "You can attach up to 2 videos."; return; }
     const pn = el("div", "ytask"), inp = el("input"), ok = el("button", "pill", "Attach"), cx = el("button", "pill ghost", "Cancel"), em = el("div", "msg");
     inp.placeholder = "Paste a YouTube link"; inp.setAttribute("aria-label", "YouTube link"); pn.append(inp, ok, cx, em); atts.before(pn); inp.focus();
     const done = () => pn.remove(); cx.onclick = done;
     ok.onclick = () => { const v = ytIds(inp.value)[0]; if (!v) { em.textContent = "That doesn't look like a YouTube link."; return; } if (attach.some(a => a.id === v.id)) { em.textContent = "Already attached."; return; } attach.push(v); done(); drawAtts(); upd(); };
     inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); ok.click(); } if (e.key === "Escape") done(); }; };
   attBtn.onclick = e => { e.stopPropagation(); openAttachMenu(attBtn, canYT, ytPanel); };
-  const post = async () => { if (send.disabled) return; send.disabled = true;
-    const mE = b.querySelector("#pMsg"); if (await modBad(ta.value)) { flagged = true; mE.textContent = MOD_MSG; upd(); return; }
-    const row = parent ? { body: ta.value.trim(), parent_id: parent } : { body: ta.value.trim() };
-    if (attach.length) row.attachments = attach.map(v => ({ type: "youtube", id: v.id, t: v.t || 0 }));
-    const { data: ins, error } = await sb.from("posts").insert(row).select("id").single();
-    if (error) { mE.textContent = isModErr(error) ? MOD_MSG : (/attachments|posts_has_content/i.test(error.message) ? "Attachments need the latest fireside-setup.sql in Supabase." : error.message); upd(); return; }
-    ta.value = ""; mE.textContent = ""; attach.length = 0; drawAtts(); if (ins) freshId = ins.id; if (pv) tg.click(); upd(); const sl = parent ? "Reply" : "Post"; send.textContent = "\u2713 Posted"; send.classList.add("done"); setTimeout(() => { send.textContent = sl; send.classList.remove("done"); }, 1200); if (parent) { route(); loadPosts(); return; } await loadPosts();
-    if (ins && !posts.some(x => x.id === ins.id)) mE.textContent = "Posted, but the feed can't read it back. Run fireside-setup.sql in Supabase.";
+  // poll builder
+  const POLL_DUR = { "1h": 3600e3, "6h": 21600e3, "1d": 86400e3, "3d": 259200e3, "7d": 604800e3 }, POLL_LBL = { "1h": "1 hour", "6h": "6 hours", "1d": "1 day", "3d": "3 days", "7d": "7 days" };
+  const drawPoll = () => { pb.innerHTML = ""; pb.hidden = !pollOn; if (!pollOn) return;
+    const hd = el("div", "phd"), x = iconBtn("close", "Remove poll"); x.onclick = () => { pollOn = false; drawPoll(); upd(); }; hd.append(el("b", "", "Poll"), x); pb.append(hd);
+    popts.forEach((v, i) => { const r = el("div", "prow"), inp = el("input"); inp.maxLength = 80; inp.value = v; inp.placeholder = "Option " + (i + 1); inp.setAttribute("aria-label", "Poll option " + (i + 1)); inp.oninput = () => { popts[i] = inp.value; upd(); }; r.append(inp);
+      if (popts.length > 2) { const rm = iconBtn("close", "Remove option"); rm.onclick = () => { popts.splice(i, 1); drawPoll(); upd(); }; r.append(rm); } pb.append(r); });
+    const r2 = el("div", "row2"); if (popts.length < 4) { const ad = el("button", "swap", "+ Add option"); ad.type = "button"; ad.onclick = () => { popts.push(""); drawPoll(); upd(); }; r2.append(ad); }
+    const sel = el("select"); sel.setAttribute("aria-label", "Poll length"); Object.keys(POLL_DUR).forEach(k => { const o = el("option", "", POLL_LBL[k]); o.value = k; if (k === pdur) o.selected = true; sel.append(o); }); sel.onchange = () => { pdur = sel.value; schedSave(); };
+    r2.append(el("span", "", "Poll length"), sel); pb.append(r2); };
+  const polBtn = b.querySelector("#pol"); if (polBtn) polBtn.onclick = () => { pollOn = !pollOn; if (pollOn && !ta.value.trim()) ta.placeholder = "Ask a question\u2026"; drawPoll(); upd(); };
+  // thread parts
+  const addPart = txt => { if (extra.length >= MAXP - 1) { msg.textContent = "Threads can have up to " + MAXP + " posts."; return null; }
+    const w = el("div", "part"), t = el("textarea"), foot = el("div", "pfoot"), cn2 = el("span", "cnt"), rm = iconBtn("close", "Remove this post"), lab = el("span", "plab");
+    t.rows = 2; t.placeholder = "Add another post to the thread"; t.setAttribute("aria-label", "Thread post"); t.value = txt || ""; const x = { w, ta: t, cn: cn2, flagged: false }; extra.push(x);
+    t.oninput = upd; modLive(t, bad => { x.flagged = bad; msg.textContent = (bad || flagged || extra.some(y => y.flagged)) ? MOD_MSG : ""; upd(); });
+    rm.onclick = () => { extra.splice(extra.indexOf(x), 1); w.remove(); renumber(); upd(); };
+    foot.append(lab, cn2, rm); w.append(t, foot); partsBox.append(w); renumber(); upd(); return x; };
+  const thrBtn = b.querySelector("#thr"); if (thrBtn) thrBtn.onclick = () => { const x = addPart(); if (x) x.ta.focus(); };
+  // state / drafts
+  const setState = s => { loadingState = true; ta.value = (s.p && s.p[0]) || ""; extra.length = 0; partsBox.innerHTML = "";
+    if (thr) { (s.p || []).slice(1).forEach(t => addPart(t)); pollOn = !!s.poll; popts = pollOn ? (s.poll.o || ["", ""]).slice(0, 4) : ["", ""]; while (popts.length < 2) popts.push(""); pdur = pollOn && POLL_DUR[s.poll.d] ? s.poll.d : "1d"; } else pollOn = false;
+    attach.length = 0; (s.att || []).slice(0, 2).forEach(v => { if (v && /^[A-Za-z0-9_-]{11}$/.test(v.id || "")) attach.push({ id: v.id, t: +v.t || 0 }); }); drawAtts(); drawPoll(); loadingState = false; upd(); };
+  const resetAll = () => { loadingState = true; ta.value = ""; extra.length = 0; partsBox.innerHTML = ""; pollOn = false; popts = ["", ""]; attach.length = 0; drawAtts(); drawPoll(); cont = null; loadingState = false; safeStorage.removeItem(AKEY); upd(); };
+  b.querySelector("#drf").onclick = e => { e.stopPropagation(); const n = loadDrafts().length;
+    popMenu(e.currentTarget, [{ ico: "save", text: "Save as draft", off: isEmpty(getState()), fn: () => { const s = getState(); if (isEmpty(s)) return; const arr = loadDrafts(); arr.unshift({ id: Date.now() + Math.random().toString(36).slice(2, 6), at: new Date().toISOString(), s }); saveDrafts(arr); resetAll(); toast("Draft saved"); } },
+      { ico: "folder_open", text: "Open drafts", em: n ? String(n) : "", fn: () => openDrafts(setState) }]); };
+  try { const sv = JSON.parse(safeStorage.getItem(AKEY) || "null"); if (sv && sv.p && !isEmpty(sv)) { setState(sv); dsv.textContent = "Draft restored"; setTimeout(() => dsv.textContent = "", 2200); } } catch (e) {}
+  upd();
+  const friendly = e => isModErr(e) ? MOD_MSG : /attachments|posts_has_content/i.test(e.message) ? "Attachments need the latest fireside-setup.sql in Supabase." : /quote_of|thread_root|polls|poll_votes|poll_/i.test(e.message) ? "Run fireside-update-2.sql in Supabase to enable quotes, threads and polls." : e.message;
+  const post = async () => { if (send.disabled) return; send.disabled = true; msg.textContent = "";
+    const texts = [ta.value.trim(), ...extra.map(x => x.ta.value.trim())], po = pollOn ? popts.map(s => s.trim()).filter(Boolean) : null;
+    if (await modBad(texts.join("\n\n") + (po ? "\n\n" + po.join("\n") : ""))) { flagged = true; msg.textContent = MOD_MSG; upd(); return; }
+    let root = cont ? cont.root : null, prev = cont ? cont.prev : null, firstId = null, done = 0;
+    for (let i = 0; i < texts.length; i++) {
+      const row = { body: texts[i] }, first = i === 0 && !cont;
+      if (prev) { row.parent_id = prev; row.thread_root = root; } else if (parent) row.parent_id = parent;
+      if (first) { if (quote) row.quote_of = quote.id; if (attach.length) row.attachments = attach.map(v => ({ type: "youtube", id: v.id, t: v.t || 0 })); }
+      const { data: ins, error } = await sb.from("posts").insert(row).select("id").single();
+      if (error) { const em = friendly(error);
+        if (done) { const rest = texts.slice(i); loadingState = true; ta.value = rest[0]; extra.length = 0; partsBox.innerHTML = ""; rest.slice(1).forEach(t => addPart(t)); pollOn = false; attach.length = 0; drawAtts(); drawPoll(); loadingState = false; cont = { root, prev };
+          msg.textContent = "Posted " + done + " of " + texts.length + ". " + em + " Press Post to retry the rest."; loadPosts(); } else msg.textContent = em;
+        upd(); return; }
+      done++; if (first) firstId = ins.id; if (!root && texts.length > 1) root = ins.id; prev = ins.id;
+      if (first && po) { const pr = await sb.from("polls").insert({ post_id: ins.id, options: po, ends_at: new Date(Date.now() + POLL_DUR[pdur]).toISOString() });
+        if (pr.error) { await sb.from("posts").delete().eq("id", ins.id); msg.textContent = "Poll could not be created: " + friendly(pr.error); upd(); return; } }
+    }
+    const wasParent = !!parent; resetAll(); if (firstId) freshId = firstId; const sl = parent ? "Reply" : "Post"; send.textContent = "\u2713 Posted"; send.classList.add("done"); setTimeout(() => { send.textContent = sl; send.classList.remove("done"); }, 1200);
+    if (pvv) tg.click();
+    if (opts.onDone) { opts.onDone(firstId); return; }
+    if (wasParent) { route(); loadPosts(); return; } await loadPosts();
+    if (firstId && !posts.some(x => x.id === firstId)) msg.textContent = "Posted, but the feed can't read it back. Run fireside-setup.sql in Supabase.";
   };
   send.onclick = post; ta.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) post(); };
   return c;
 }
-
 
 let rstep = 0;
 function openAuth(m) { mode = m; rstep = 0; const up = m === "up", rs = m === "reset";
@@ -1392,6 +1660,7 @@ $("foot").append(legalBox("lg"));
 $("tAll").onclick = () => setTab("all"); $("tFol").onclick = () => setTab("following");
 const compose = () => { if (!session) { openAuth("in"); return; } go("home"); setTimeout(() => { const t = $("body"); if (t) t.focus(); }, 60); };
 $("nPost").onclick = $("fab").onclick = compose;
+$("draftsX").onclick = () => $("drafts").close(); $("qX").onclick = () => $("qdlg").close();
 
 (async function () {
   renderChip(); $("main").innerHTML = '<div class="sk"></div>'.repeat(3);
