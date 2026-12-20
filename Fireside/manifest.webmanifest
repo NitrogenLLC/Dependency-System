@@ -1,0 +1,51 @@
+{
+  "name": "Fireside",
+  "short_name": "Fireside",
+  "description": "Fireside, a text-first social network.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": [
+    "social"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New post",
+      "short_name": "Post",
+      "url": "./#home"
+    },
+    {
+      "name": "Messages",
+      "short_name": "Messages",
+      "url": "./#messages"
+    },
+    {
+      "name": "Notifications",
+      "short_name": "Alerts",
+      "url": "./#notifications"
+    }
+  ]
+}
