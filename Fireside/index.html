@@ -330,6 +330,20 @@ ins{background:rgba(91,229,132,.2);text-decoration:none;border-radius:3px}del{ba
 .anabars{display:flex;align-items:flex-end;gap:3px;height:80px;margin:10px 0 2px}.anabars i{flex:1;background:rgba(47,107,255,.65);border-radius:3px 3px 0 0;min-height:2px}.anacap{color:var(--dim);font-size:12px}
 .atop{padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.atop:hover{background:#0a0b0c}.atop small{color:var(--dim)}
 .bnrow{display:flex;align-items:center;gap:10px;margin:6px 0;color:var(--text)}.bnrow input{width:18px;height:18px}
+
+/* YouTube embeds: content warnings + guided attach flow */
+.yt.gated{aspect-ratio:auto;min-height:190px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1d2228,#07080a)}
+.ytgate{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px 18px}.ytgate .ms{font-size:34px;color:var(--dim)}
+.ytgt{font-weight:800;font-size:16px;overflow-wrap:anywhere}.ytgs{color:var(--dim);font-size:13px;max-width:340px}.ytgate .pill{margin-top:8px;height:36px}
+.ytflow{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;background:#08090a}
+.ytfh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}.ytfh .ib{margin-left:auto}
+.ytstep{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px}.ytstep.on{color:#fff;background:var(--blue);border-color:var(--blue)}.ytstep.done{color:#5be584;border-color:rgba(91,229,132,.5)}
+.ytfb h4{margin:0 0 4px;font-size:15px}.ytfb .hint{color:var(--dim);font-size:13px;margin:2px 0 8px}
+.ytfb input.yturl{width:100%;background:none;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:15px;color:var(--text);outline:0}.ytfb input.yturl:focus{border-color:var(--blue)}
+.yt.ytprev{max-width:320px;margin:8px 0}
+.ytq{margin:12px 0}.ytq>b{font-size:14px}.ytopt{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;cursor:pointer}.ytopt input{width:18px;height:18px;margin-top:2px;flex:none}.ytopt b{display:block;font-size:14px}.ytopt small{color:var(--dim);font-size:12px}
+.ytblock{border:1px solid rgba(255,45,61,.5);background:rgba(255,45,61,.08);border-radius:12px;padding:10px 12px;color:#ff9aa1;font-size:14px;margin:8px 0}
+.ytff{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 </style>
 
 </head>
@@ -542,11 +556,20 @@ function ytIds(text) {
     if (q) t = (+q[1] || 0) * 3600 + (+q[2] || 0) * 60 + (+q[3] || 0); out.push({ id: m[1], t: Math.min(t, 86400) }); }
   return out;
 }
-function ytEmbed(v) {
-  const box = el("div", "yt"), f = document.createElement("iframe");
+function ytFrame(v) {
+  const f = document.createElement("iframe");
   f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0" + (v.t ? "&start=" + v.t : ""); f.title = "YouTube video player"; f.loading = "lazy";
   f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
-  f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups"); box.append(f); return box;
+  f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups"); return f;
+}
+function ytEmbed(v) {
+  const w = el("div", "yt"), warn = Array.isArray(v.warn) ? v.warn.filter(k => YT_WARN[k]) : null;
+  const play = () => { w.innerHTML = ""; w.classList.remove("gated"); w.append(ytFrame(v)); };
+  if (warn && !warn.length) { play(); return w; }
+  w.classList.add("gated"); const g = el("div", "ytgate"), go2 = el("button", "pill ghost", warn ? "Click to watch anyway" : "Click to watch");
+  go2.type = "button"; go2.onclick = e => { e.stopPropagation(); play(); };
+  g.append(icon(warn ? "warning" : "visibility_off"), el("div", "ytgt", warn ? "This video may contain " + warnList(warn) : "This video hasn't been content-checked"),
+    el("div", "ytgs", warn ? "The person who shared it flagged this content." : "It was shared before content labels existed."), go2); w.append(g); return w;
 }
 function postEl(p, big) {
   const pr = p.profiles || {}, un = pr.username || "unknown", art = el("article", "post" + (big ? " big" : ""));
@@ -568,8 +591,8 @@ function postEl(p, big) {
       const { error } = await sb.from("posts").delete().eq("id", p.id); if (!error) { await loadPosts(); if (/^(profile|post)/.test(getRoute())) route(); } };
     const ab = ib("bar_chart", "View analytics"); ab.onclick = () => openAnalytics(p); grp.append(ab, eb, d); meta.append(grp); } else if (session) { const rb = iconBtn("flag", "Report post"), g2 = el("span", "ibs"); rb.onclick = () => openReport("post", p.id, "Report this post by @" + un); g2.append(rb); meta.append(g2); }
   const body = el("div", "md"); body.innerHTML = md(p.body); linkify(body); resolveMentions(body); const eh = el("div", "embeds"), drawEmbeds = () => { eh.innerHTML = ""; const have = new Set();
-    (Array.isArray(p.attachments) ? p.attachments : []).slice(0, 2).forEach(a => { if (a && a.type === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(a.id || "")) { have.add(a.id); eh.append(ytEmbed({ id: a.id, t: +a.t || 0 })); } });
-    if (pr.verified || pr.staff) ytIds(p.body).filter(v => !have.has(v.id)).slice(0, Math.max(0, 2 - have.size)).forEach(v => eh.append(ytEmbed(v))); }; drawEmbeds();
+    (Array.isArray(p.attachments) ? p.attachments : []).slice(0, 2).forEach(a => { if (a && a.type === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(a.id || "")) { have.add(a.id); eh.append(ytEmbed({ id: a.id, t: +a.t || 0, warn: Array.isArray(a.warn) ? a.warn : null })); } });
+    if ((pr.verified || pr.staff) && new Date(p.created_at) < YT_LEGACY) ytIds(p.body).filter(v => !have.has(v.id)).slice(0, Math.max(0, 2 - have.size)).forEach(v => eh.append(ytEmbed({ id: v.id, t: v.t, warn: null }))); }; drawEmbeds();
   const ns = el("div", "cnslot"), qs = el("div", "qslot"), ps = el("div", "pollslot"), ts = el("div", "thslot"), cs = el("div", "cchip"); c.append(meta, cs, body, qs, ps, eh); if (supportHit(p.body)) c.append(helpBar()); c.append(ts, ns, rxSlot(p), actions(p)); art.append(a, c); if (!big) queueNote(p.id, ns);
   if (p.community_id && p.community_id !== curCommId) queueComm(p.community_id, cs);
   { const mineP = session && p.user_id === session.user.id; if (viewObs && !mineP) { art.dataset.pid = p.id; viewObs.observe(art); } if (big && !mineP) trackPost(p.id, "open");
@@ -1650,6 +1673,46 @@ function bnSettings(f) {
   draw();
 }
 
+// ---------- YouTube content labels + guided attach flow ----------
+const YT_WARN = { violence: "violence", gore: "gore", blood: "blood", language: "strong language", scary: "scary or disturbing scenes", flashing: "flashing lights", drugs: "drugs or alcohol", selfharm: "self-harm or suicide topics" };
+const YT_Q = [["violence", "Violence", "Fighting, assault, weapons used on people"], ["gore", "Gore", "Graphic injury, death or dead bodies"], ["blood", "Blood", "Visible blood, even without gore"], ["language", "Strong language", "Frequent swearing or slurs"],
+  ["scary", "Scary or disturbing scenes", "Horror, jump scares, distressing events"], ["flashing", "Flashing lights", "Could affect people sensitive to flashing"], ["drugs", "Drugs or alcohol", "Use or promotion"], ["selfharm", "Self-harm or suicide", "Discussed or shown"]];
+const YT_LEGACY = Date.parse("2026-12-21T00:00:00Z");
+const warnList = ks => { const t = ks.map(k => YT_WARN[k]).filter(Boolean); return t.length < 2 ? t.join("") : t.length === 2 ? t.join(" and ") : t.slice(0, -1).join(", ") + " and " + t[t.length - 1]; };
+function ytFlow(onAttach, onClose) {
+  const box = el("div", "ytflow"), head = el("div", "ytfh"), body = el("div", "ytfb"), foot = el("div", "ytff"); box.append(head, body, foot); box.setAttribute("role", "group"); box.setAttribute("aria-label", "Embed a YouTube video");
+  let step = 0, vid = null, nsfw = null, none = false; const picked = new Set();
+  const nav = (back, txt, on, next) => { if (back) { const bk = el("button", "pill ghost", "Back"); bk.type = "button"; bk.onclick = () => { step--; draw(); }; foot.append(bk); } const n = el("button", "pill", txt); n.type = "button"; n.disabled = !on; n.onclick = next; foot.append(n); return n; };
+  const s1 = () => {
+    body.append(el("h4", "", "Paste a YouTube link"), el("div", "hint", "youtube.com, youtu.be, Shorts and live links all work. A start time like ?t=1m30s is kept."));
+    const inp = el("input", "yturl"), em = el("div", "msg"); inp.type = "url"; inp.placeholder = "https://www.youtube.com/watch?v=\u2026"; inp.setAttribute("aria-label", "YouTube link"); inp.value = vid ? vid.raw || "" : ""; body.append(inp, em);
+    const nx = nav(false, "Next", !!ytIds(inp.value).length, () => { const v = ytIds(inp.value)[0]; if (!v) return; vid = { id: v.id, t: v.t, raw: inp.value }; step = 1; draw(); });
+    inp.oninput = () => { const ok = !!ytIds(inp.value).length; nx.disabled = !ok; em.textContent = !ok && inp.value.trim() ? "That doesn't look like a YouTube link." : ""; };
+    inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (!nx.disabled) nx.click(); } if (e.key === "Escape") onClose(); }; setTimeout(() => inp.focus(), 0);
+  };
+  const s2 = () => {
+    body.append(el("h4", "", "What's in this video?"), el("div", "hint", "Be honest. Videos with sensitive content can still be shared, but viewers get a warning first. NSFW videos are not allowed."));
+    const pv = el("div", "yt ytprev"); pv.append(ytFrame(vid)); body.append(pv);
+    const q1 = el("div", "ytq"), blk = el("div", "ytblock", "NSFW videos aren't allowed on Fireside, so this one can't be embedded."), q2 = el("div", "ytq"), noneBox = el("input"); let nxt;
+    const sync = () => { blk.hidden = nsfw !== true; nxt.disabled = !(nsfw === false && (picked.size > 0 || none)); };
+    q1.append(el("b", "", "Is this video NSFW?"), el("div", "hint", "Sexual content, nudity or porn."));
+    [["No", false], ["Yes", true]].forEach(([l, val]) => { const r = el("label", "ytopt"), i = el("input"), t = el("div"); i.type = "radio"; i.name = "ytnsfw"; i.checked = nsfw === val; i.onchange = () => { nsfw = val; sync(); }; t.append(el("b", "", l)); r.append(i, t); q1.append(r); });
+    q2.append(el("b", "", "Does it contain any of these?"), el("div", "hint", "Select all that apply."));
+    YT_Q.forEach(([k, l, d]) => { const r = el("label", "ytopt"), i = el("input"), t = el("div"); i.type = "checkbox"; i.dataset.k = k; i.checked = picked.has(k);
+      i.onchange = () => { if (i.checked) { picked.add(k); none = false; noneBox.checked = false; } else picked.delete(k); sync(); }; t.append(el("b", "", l), el("small", "", d)); r.append(i, t); q2.append(r); });
+    { const r = el("label", "ytopt"), t = el("div"); noneBox.type = "checkbox"; noneBox.checked = none; noneBox.onchange = () => { none = noneBox.checked; if (none) { picked.clear(); q2.querySelectorAll("input[data-k]").forEach(x => { x.checked = false; }); } sync(); }; t.append(el("b", "", "None of these")); r.append(noneBox, t); q2.append(r); }
+    body.append(q1, blk, q2); nxt = nav(true, "Next", false, () => { step = 2; draw(); }); sync();
+  };
+  const s3 = () => {
+    const warn = [...picked], v = { id: vid.id, t: vid.t, warn }; body.append(el("h4", "", "Review"), el("div", "hint", warn.length ? "Viewers will see a warning first: This video may contain " + warnList(warn) + "." : "No warning will be shown. Viewers can watch right away."), ytEmbed(v));
+    const c = el("label", "ytopt"), i = el("input"); i.type = "checkbox"; c.append(i, el("div", "", "I confirm these answers are accurate and this video is not NSFW.")); body.append(c);
+    const ad = nav(true, "Attach video", false, () => { if (onAttach(v) !== false) onClose(); }); i.onchange = () => { ad.disabled = !i.checked; };
+  };
+  const draw = () => { head.innerHTML = ""; ["Link", "Content", "Review"].forEach((s, i) => head.append(el("span", "ytstep" + (i === step ? " on" : i < step ? " done" : ""), (i + 1) + ". " + s)));
+    const x = iconBtn("close", "Cancel"); x.onclick = onClose; head.append(x); body.innerHTML = ""; foot.innerHTML = ""; [s1, s2, s3][step](); };
+  draw(); return box;
+}
+
 // ---------- reporting ----------
 const REPORT_REASONS = [["spam", "Spam or scam"], ["harassment", "Harassment or bullying"], ["hate", "Hate or slurs"], ["sexual", "Sexual or explicit content"], ["violence", "Threats or violence"],
   ["selfharm", "Self-harm or suicide concern"], ["impersonation", "Impersonation"], ["illegal", "Illegal activity"], ["other", "Something else"]];
@@ -1700,7 +1763,7 @@ function reportCard(list) {
   head.append(el("span", "rtime", list.length + (list.length === 1 ? " report" : " reports") + " \u00b7 " + ago(r.created_at)));
   const ua = el("a", "", tu ? "@" + tu.username : "unknown"); ua.href = "#"; ua.onclick = e => { e.preventDefault(); if (tu) go("profile/" + tu.username); };
   who.append("Reported user: ", ua, "  \u00b7  Reported by: " + reporters); card.append(head, who, el("div", "rsnap", r.snapshot || "(empty)"));
-  if (Array.isArray(r.attachments) && r.attachments.length) card.append(el("div", "rdet", "Attached YouTube video: " + r.attachments.map(a => "youtu.be/" + a.id).join(", ")));
+  if (Array.isArray(r.attachments) && r.attachments.length) card.append(el("div", "rdet", "Attached YouTube video: " + r.attachments.map(a => "youtu.be/" + a.id + (Array.isArray(a.warn) ? (a.warn.length ? " [declared: " + a.warn.join(", ") + "]" : " [declared clear]") : " [not content-checked]")).join(", ")));
   list.filter(x => x.details).forEach(x => card.append(el("div", "rdet", "\u201c" + x.details + "\u201d \u2014 " + (PROF[x.reporter_id] ? "@" + PROF[x.reporter_id].username : "reporter"))));
   if (Array.isArray(r.context) && r.context.length) { const d = el("details", "rctx"); d.append(el("summary", "", "Conversation context (" + r.context.length + " earlier messages)"));
     r.context.forEach(c => d.append(el("div", "rdet", (PROF[c.sender] ? "@" + PROF[c.sender].username : "someone") + ": " + c.body))); card.append(d); }
@@ -1729,7 +1792,7 @@ function openAttachMenu(anchor, canYT, onYT) {
   document.querySelectorAll(".amenu").forEach(x => x.remove());
   const mn = el("div", "amenu"), item = (ico, text, on, soon, locked) => { const b = el("button", "ai"); b.type = "button"; b.append(icon(ico), el("span", "", text));
     if (soon) { b.disabled = true; b.append(el("em", "", "Coming soon")); } else if (locked) { b.disabled = true; b.title = "Only Verified accounts can attach videos"; b.append(el("em", "", "Verified only")); } else b.onclick = () => { mn.remove(); on(); }; return b; };
-  mn.append(item("smart_display", "Embed YouTube Video", onYT, false, !canYT), item("gif_box", "Attach GIF", null, true), item("image", "Attach an Image", null, true), item("videocam", "Attach a Video", null, true));
+  mn.append(item("smart_display", "Embed YouTube Video", onYT, false, false), item("gif_box", "Attach GIF", null, true), item("image", "Attach an Image", null, true), item("videocam", "Attach a Video", null, true));
   const r = anchor.getBoundingClientRect(); mn.style.left = Math.max(8, Math.min(r.left, innerWidth - 276)) + "px"; mn.style.top = (r.bottom + 6) + "px"; document.body.append(mn);
   setTimeout(() => document.addEventListener("click", function close(e) { if (!mn.contains(e.target)) { mn.remove(); document.removeEventListener("click", close); } }), 0);
 }
@@ -1821,14 +1884,10 @@ function composer(parent, opts) {
   else if (opts.community) tools.append(el("span", "clbl", "Posting in c/" + opts.community.slug));
   b.querySelector("#spl").onclick = () => { const t = curTa, a = t.selectionStart, z = t.selectionEnd, sel = t.value.slice(a, z); t.setRangeText("||" + sel + "||", a, z, "end"); if (!sel) t.setSelectionRange(a + 2, a + 2); t.focus(); t.dispatchEvent(new Event("input")); };
   // attachments (YouTube)
-  const atts = b.querySelector("#atts"), attBtn = b.querySelector("#att"), canYT = !!(profile && (profile.verified || profile.staff));
+  const atts = b.querySelector("#atts"), attBtn = b.querySelector("#att"), canYT = true;
   const drawAtts = () => { atts.innerHTML = ""; attach.forEach((v, i) => { const w = el("div", "attitem"), x = iconBtn("close", "Remove attachment"); x.classList.add("attx"); x.onclick = () => { attach.splice(i, 1); drawAtts(); upd(); }; w.append(ytEmbed(v), x); atts.append(w); }); };
-  const ytPanel = () => { if (b.querySelector(".ytask")) return; if (attach.length >= 2) { msg.textContent = "You can attach up to 2 videos."; return; }
-    const pn = el("div", "ytask"), inp = el("input"), ok = el("button", "pill", "Attach"), cx = el("button", "pill ghost", "Cancel"), em = el("div", "msg");
-    inp.placeholder = "Paste a YouTube link"; inp.setAttribute("aria-label", "YouTube link"); pn.append(inp, ok, cx, em); atts.before(pn); inp.focus();
-    const done = () => pn.remove(); cx.onclick = done;
-    ok.onclick = () => { const v = ytIds(inp.value)[0]; if (!v) { em.textContent = "That doesn't look like a YouTube link."; return; } if (attach.some(a => a.id === v.id)) { em.textContent = "Already attached."; return; } attach.push(v); done(); drawAtts(); upd(); };
-    inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); ok.click(); } if (e.key === "Escape") done(); }; };
+  const ytPanel = () => { if (b.querySelector(".ytflow")) return; if (attach.length >= 2) { msg.textContent = "You can attach up to 2 videos."; return; }
+    const fl = ytFlow(v => { if (attach.some(a => a.id === v.id)) { msg.textContent = "That video is already attached."; return false; } msg.textContent = ""; attach.push(v); drawAtts(); upd(); return true; }, () => fl.remove()); atts.before(fl); };
   attBtn.onclick = e => { e.stopPropagation(); openAttachMenu(attBtn, canYT, ytPanel); };
   // poll builder
   const POLL_DUR = { "1h": 3600e3, "6h": 21600e3, "1d": 86400e3, "3d": 259200e3, "7d": 604800e3 }, POLL_LBL = { "1h": "1 hour", "6h": "6 hours", "1d": "1 day", "3d": "3 days", "7d": "7 days" };
@@ -1851,7 +1910,7 @@ function composer(parent, opts) {
   // state / drafts
   const setState = s => { loadingState = true; ta.value = (s.p && s.p[0]) || ""; extra.length = 0; partsBox.innerHTML = "";
     if (thr) { (s.p || []).slice(1).forEach(t => addPart(t)); pollOn = !!s.poll; popts = pollOn ? (s.poll.o || ["", ""]).slice(0, 4) : ["", ""]; while (popts.length < 2) popts.push(""); pdur = pollOn && POLL_DUR[s.poll.d] ? s.poll.d : "1d"; } else pollOn = false;
-    attach.length = 0; (s.att || []).slice(0, 2).forEach(v => { if (v && /^[A-Za-z0-9_-]{11}$/.test(v.id || "")) attach.push({ id: v.id, t: +v.t || 0 }); }); drawAtts(); drawPoll(); loadingState = false; upd(); };
+    attach.length = 0; (s.att || []).slice(0, 2).forEach(v => { if (v && /^[A-Za-z0-9_-]{11}$/.test(v.id || "") && Array.isArray(v.warn)) attach.push({ id: v.id, t: +v.t || 0, warn: v.warn.filter(k => YT_WARN[k]) }); }); drawAtts(); drawPoll(); loadingState = false; upd(); };
   const resetAll = () => { loadingState = true; ta.value = ""; extra.length = 0; partsBox.innerHTML = ""; pollOn = false; popts = ["", ""]; attach.length = 0; drawAtts(); drawPoll(); cont = null; loadingState = false; safeStorage.removeItem(AKEY); upd(); };
   b.querySelector("#drf").onclick = e => { e.stopPropagation(); const n = loadDrafts().length;
     popMenu(e.currentTarget, [{ ico: "save", text: "Save as draft", off: isEmpty(getState()), fn: () => { const s = getState(); if (isEmpty(s)) return; const arr = loadDrafts(); arr.unshift({ id: Date.now() + Math.random().toString(36).slice(2, 6), at: new Date().toISOString(), s }); saveDrafts(arr); resetAll(); toast("Draft saved"); } },
@@ -1866,7 +1925,7 @@ function composer(parent, opts) {
     for (let i = 0; i < texts.length; i++) {
       const row = { body: texts[i] }, first = i === 0 && !cont;
       if (prev) { row.parent_id = prev; row.thread_root = root; } else if (parent) row.parent_id = parent;
-      if (first) { if (quote) row.quote_of = quote.id; if (attach.length) row.attachments = attach.map(v => ({ type: "youtube", id: v.id, t: v.t || 0 })); if (commId) row.community_id = commId; }
+      if (first) { if (quote) row.quote_of = quote.id; if (attach.length) row.attachments = attach.map(v => ({ type: "youtube", id: v.id, t: v.t || 0, warn: v.warn, v: 2 })); if (commId) row.community_id = commId; }
       const { data: ins, error } = await sb.from("posts").insert(row).select("id").single();
       if (error) { const em = friendly(error);
         if (done) { const rest = texts.slice(i); loadingState = true; ta.value = rest[0]; extra.length = 0; partsBox.innerHTML = ""; rest.slice(1).forEach(t => addPart(t)); pollOn = false; attach.length = 0; drawAtts(); drawPoll(); loadingState = false; cont = { root, prev };
