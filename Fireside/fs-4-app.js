@@ -94,9 +94,9 @@ function openMenu() {
   const m = $("menu"); if (!m.hidden) { m.hidden = true; return; } m.innerHTML = "";
   const add = (ic, text, fn, cls) => { const b = el("button", cls || ""); b.append(icon(ic), el("span", "", text)); b.onclick = () => { m.hidden = true; fn(); }; m.append(b); };
   if (session) { const h = el("div", "mh"), t = el("div"); t.append(el("b", "", dn(profile)), el("small", "", "@" + myName())); h.append(av(myName(), profile && profile.avatar, profile && profile.avatar_bg), t); m.append(h);
-    add("person", "View profile", () => go("profile")); add("groups", "Communities", () => go("communities")); add("insights", "Analytics", () => go("analytics")); add("tune", "Edit profile & settings", () => go("settings"));
+    add("person", "View profile", () => go("profile")); add("groups", "Camps", () => go("communities")); add("insights", "Analytics", () => go("analytics")); add("tune", "Edit profile & settings", () => go("settings"));
     if (profile && profile.staff) { m.append(document.createElement("hr")); add("shield_person", "Moderation", () => go("moderation")); } m.append(document.createElement("hr")); add("logout", "Log out @" + myName(), signOut, "out"); }
-  else { add("groups", "Communities", () => go("communities")); add("login", "Sign in", () => openAuth("in")); add("person_add", "Create account", () => openAuth("up")); }
+  else { add("groups", "Camps", () => go("communities")); add("login", "Sign in", () => openAuth("in")); add("person_add", "Create account", () => openAuth("up")); }
   m.append(legalBox("lg mlg"));
   m.hidden = false;
 }
@@ -204,7 +204,7 @@ function composer(parent, opts) {
       { ico: "folder_open", text: "Open drafts", em: n ? String(n) : "", fn: () => openDrafts(setState) }]); };
   try { const sv = JSON.parse(safeStorage.getItem(AKEY) || "null"); if (sv && sv.p && !isEmpty(sv)) { setState(sv); dsv.textContent = "Draft restored"; setTimeout(() => dsv.textContent = "", 2200); } } catch (e) {}
   upd();
-  const friendly = e => isModErr(e) ? MOD_MSG : /attachments|posts_has_content/i.test(e.message) ? "Attachments need the latest fireside-setup.sql in Supabase." : /quote_of|thread_root|polls|poll_votes|poll_|community_id/i.test(e.message) ? "Run fireside-update-2.sql in Supabase to enable quotes, threads and polls." : e.message;
+  const friendly = e => isModErr(e) ? MOD_MSG : /attachments|posts_has_content/i.test(e.message) ? "Attachments need the latest fireside-setup.sql in Supabase." : /quote_of|thread_root|polls|poll_votes|poll_|community_id/i.test(e.message) ? "Run fireside-update-2.sql in Supabase to enable quotes, threads and polls." : String(e.message).replace(/this community|the community/gi, "this camp");
   const post = async () => { if (send.disabled) return; send.disabled = true; msg.textContent = "";
     const texts = [ta.value.trim(), ...extra.map(x => x.ta.value.trim())], po = pollOn ? popts.map(s => s.trim()).filter(Boolean) : null;
     if (await modBad(texts.join("\n\n") + (po ? "\n\n" + po.join("\n") : ""))) { flagged = true; msg.textContent = MOD_MSG; upd(); return; }

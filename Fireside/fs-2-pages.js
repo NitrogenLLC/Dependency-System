@@ -347,7 +347,8 @@ const LEGAL = [["Terms of Service", "https://raw.githubusercontent.com/NitrogenL
   ["Privacy Policy", "https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/PrivacyPolicy.txt"],
   ["EULA", "https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/EndUserLicenseAgreement.txt"],
   ["AB043 Waiver", "https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/AB043_Waiver.txt"],
-  ["Fireside Acceptable Use", "https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Fireside/AcceptableUsePolicy.md"]];
+  ["Fireside Acceptable Use", "https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Fireside/AcceptableUsePolicy.md"],
+  ["AI Usage Disclosure", "https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/AI_Usage_Disclosure.md"]];
 const STATUS_URL = "https://nitrogen-webscout.framer.media/";
 const docCache = {};
 const MIRROR = u => { const m = /\/refs\/heads\/([^/]+)\/(.+)$/.exec(u); return m ? "https://cdn.jsdelivr.net/gh/NitrogenLLC/Dependency-System@" + m[1] + "/" + m[2] : ""; };
