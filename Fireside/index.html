@@ -428,6 +428,22 @@ ins{background:rgba(91,229,132,.2);text-decoration:none;border-radius:3px}del{ba
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script>
+/* =====================================================================================
+   FIRESIDE - MAINTENANCE NOTES (read before changing things)
+   Database: fireside-setup.sql, then fireside-update.sql, -2, -3, -4, -5 (in that order).
+   Keep in sync (client <-> SQL):
+     GAMES regexes      <-> profiles_game_accounts_ok        (update 1)
+     REACTS             <-> post_reactions emoji check       (update 3)
+     YT_WARN keys       <-> posts_attachments_validate       (update 4)
+     NOTE_TXT / NOTE_ICO / BN_TYPES <-> types sent by push_notification (update 3)
+   Rules:
+     - All user text goes through textContent, or md() (which is DOMPurify-sanitized). Never
+       put user text into innerHTML any other way.
+     - A new table keyed by post_id needs public.post_visible(post_id) in its policy/view (update 5).
+     - Cards are built by postEl(). Extra data loads in batches (queueNote/Poll/Rp/Rx/Comm/...),
+       so never fetch once per post.
+     - Changing sw.js? Bump its cache name V.
+   ===================================================================================== */
 const SUPABASE_URL = "https://uwmfhftvuooywawkkcxc.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_efjS1JKdBdtgFdXlgS2BZg_jnENKF5h";
 const LOGO = "data:image/png;base64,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", VB = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgaGVpZ2h0PSIyNHB4IiB3aWR0aD0iMjRweCIgZmlsbD0iIzAxODRmZSI+PHBhdGggZD0iTTguNiwyMi41TDYuNywxOS4zTDMuMSwxOC41bDAuMzUtMy43TDEsMTJMMy40NSw5LjJMMy4xLDUuNUw2LjcsNC43TDguNiwxLjVMMTIsMi45NUwxNS40LDEuNWwxLjksMy4ybDMuNiwwLjhMMjAuNTUsOS4yTDIzLDEybC0yLjQ1LDIuOGwwLjM1LDMuN2wtMy42LDAuOGwtMS45LDMuMkwxMiwyMS4wNUw4LjYsMjIuNVptMC44NS0yLjU1TDEyLDE4Ljg1bDIuNiwxLjFsMS40LTIuNGwyLjc1LTAuNjVMMTguNSwxNC4xTDIwLjM1LDEyTDE4LjUsOS44NWwwLjI1LTIuOEwxNiw2LjQ1bC0xLjQ1LTIuNEwxMiw1LjE1TDkuNCw0LjA1TDgsNi40NUw1LjI1LDcuMDVMNS41LDkuODVMMy42NSwxMkw1LjUsMTQuMUw1LjI1LDE2Ljk1TDgsMTcuNTVsMS40NSwyLjRaTTEyLDEyWm0tMS4wNSwzLjU1TDE2LjYsOS45TDE1LjIsOC40NUwxMC45NSwxMi43TDguOCwxMC42TDcuNCwxMmwzLjU1LDMuNTVaIi8+PC9zdmc+";
@@ -464,7 +480,9 @@ DOMPurify.addHook("afterSanitizeAttributes", n => { if (n.tagName === "A") { n.s
 const TCOLORS = [["red", "#ff5c6a"], ["orange", "#ff9a3c"], ["yellow", "#ffd166"], ["green", "#5be584"], ["blue", "#5b8cff"], ["purple", "#b794ff"], ["pink", "#ff7ac6"], ["gray", "#9aa0a6"]];
 const colorize = t => String(t).replace(/\[c=(red|orange|yellow|green|blue|purple|pink|gray)\]([\s\S]*?)\[\/c\]/gi, (m, k, x) => '<span class="tc-' + k.toLowerCase() + '">' + x + '</span>');
 const spoilize = t => String(t).split(/(```[\s\S]*?```|`[^`\n]*`)/g).map((s, i) => i % 2 ? s : s.replace(/\|\|(?=\S)([^\n]*?\S)\|\|/g, '<span class="spoil">$1</span>')).join("");
-const md = t => { try { return DOMPurify.sanitize(marked.parse(spoilize(colorize(t)), { breaks: true, gfm: true }), {
+const mdCache = new Map();
+const md = t => { let h = mdCache.get(t); if (h === undefined) { h = mdRaw(t); if (mdCache.size > 500) mdCache.delete(mdCache.keys().next().value); mdCache.set(t, h); } return h; };
+const mdRaw = t => { try { return DOMPurify.sanitize(marked.parse(spoilize(colorize(t)), { breaks: true, gfm: true }), {
   FORBID_TAGS: ["img","picture","video","audio","iframe","svg","style","form","input"], ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|#)/i }); }
   catch (e) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML.replace(/\n/g, "<br>"); } };
 const ago = d => { const s = (Date.now() - new Date(d)) / 1000;
@@ -526,6 +544,8 @@ function burst(node, kind) {
 }
 const live = { like: new Map(), reply: new Map(), follow: new Map(), rp: new Map(), rx: new Map() };
 function track(kind, id, node, fn) { const m = live[kind]; if (!m.has(id)) m.set(id, new Set()); m.get(id).add({ node, fn }); }
+// Drops listeners whose card has left the page. Call only after new cards are attached.
+function sweepLive() { Object.values(live).forEach(m => m.forEach((set, id) => { set.forEach(x => { if (!x.node.isConnected) set.delete(x); }); if (!set.size) m.delete(id); })); }
 function bump(kind, id, d) { const set = live[kind].get(id); if (!set) return; for (const x of [...set]) { if (!x.node.isConnected) set.delete(x); else x.fn(d); } }
 function actions(p) {
   const w = el("div", "acts"), n = el("span"), rn = el("span");
@@ -562,6 +582,7 @@ function ytFrame(v) {
   f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
   f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups"); return f;
 }
+// warn: [] = declared clear (plays), [..] = warning gate, null/missing = never checked (neutral gate).
 function ytEmbed(v) {
   const w = el("div", "yt"), warn = Array.isArray(v.warn) ? v.warn.filter(k => YT_WARN[k]) : null;
   const play = () => { w.innerHTML = ""; w.classList.remove("gated"); w.append(ytFrame(v)); };
@@ -571,6 +592,7 @@ function ytEmbed(v) {
   g.append(icon(warn ? "warning" : "visibility_off"), el("div", "ytgt", warn ? "This video may contain " + warnList(warn) : "This video hasn't been content-checked"),
     el("div", "ytgs", warn ? "The person who shared it flagged this content." : "It was shared before content labels existed."), go2); w.append(g); return w;
 }
+// Builds one post card. Also used by profile, search, thread and community views, so test those too.
 function postEl(p, big) {
   const pr = p.profiles || {}, un = pr.username || "unknown", art = el("article", "post" + (big ? " big" : ""));
   const a = av(dn(pr), pr.avatar, pr.avatar_bg); a.style.cursor = "pointer"; a.onclick = () => go("profile/" + un);
@@ -625,12 +647,21 @@ function postEl(p, big) {
 }
 const note = (h, t) => { const n = el("div", "note"); n.append(el("b", "", h), el("span", "", t)); return n; };
 function renderFeed() {
-  const f = $("feed"); if (!f) return; f.innerHTML = "";
+  const f = $("feed"); if (!f) return;
+  // IMPORTANT: rebuilding an <iframe> restarts its video. Cards with a video or an opened spoiler are reused and never moved.
+  const keyOf = p => p.id + "|" + (p._rp ? p._rp.user_id : ""), sigOf = p => JSON.stringify([p.body, p.edited_at, p.moderated_at, p.attachments]);
+  const keep = new Map([...f.children].filter(n => n._key && n.querySelector("iframe,.spoil.rev")).map(n => [n._key, n]));
+  const reuse = new Map(); const want = fl => fl.forEach(p => { const n = keep.get(keyOf(p)); if (n && n._sig === sigOf(p)) reuse.set(keyOf(p), n); });
+  { const l0 = feedTab === "following" && session ? fposts : posts; if (loaded && l0) want(l0); }
+  const kept = new Set(reuse.values()); [...f.children].forEach(n => { if (!kept.has(n)) n.remove(); });
   const fol = feedTab === "following" && session, list = fol ? fposts : posts;
   if (!loaded || list === null) { f.innerHTML = '<div class="sk"></div>'.repeat(3); return; }
-  if (degraded) { const d = el("div", "note err", "Likes and replies are off. Supabase said: " + degradedWhy + " \u2192 run the latest fireside-setup.sql, then refresh."); d.style.padding = "12px 16px"; f.append(d); }
+  if (degraded) { const d = el("div", "note err", "Likes and replies are off. Supabase said: " + degradedWhy + " \u2192 run the latest fireside-setup.sql, then refresh."); d.style.padding = "12px 16px"; f.prepend(d); }
   if (!list.length) { f.append(fol ? note("Nothing here yet", "Follow people to see their posts in this tab.") : note("No posts yet", "Be the first to start the conversation.")); return; }
-  list.forEach(p => f.append(postEl(p)));
+  let ref = kept.size ? [...f.children].find(n => kept.has(n)) : null;
+  list.forEach(p => { let n = reuse.get(keyOf(p)); if (!n) { n = postEl(p); n._key = keyOf(p); n._sig = sigOf(p); }
+    if (n === ref) ref = ref.nextSibling; else f.insertBefore(n, ref); });
+  sweepLive();
 }
 function renderSide() { fillTrends($("trends")); fillSuggest($("suggest"), 3); }
 async function withProfiles(list) {
@@ -644,13 +675,16 @@ async function withReplyCounts(list) { const ids = list.map(x => x.id); if (!ids
   (data || []).forEach(r => { if (!r.thread_root) c[r.parent_id] = (c[r.parent_id] || 0) + 1; }); list.forEach(x => x.replies = [{ count: c[x.id] || 0 }]); }
 async function loadMyLikes(list) { if (!session || !list.length) return;
   const { data } = await sb.from("likes").select("post_id").eq("user_id", session.user.id).in("post_id", list.map(x => x.id)); (data || []).forEach(r => myLikes.add(r.post_id)); }
+let loadSeq = 0, loadTm = 0;
+const loadPostsSoon = () => { clearTimeout(loadTm); loadTm = setTimeout(loadPosts, 500); };   // many realtime events -> one reload
 async function loadPosts() {
+  const seq = ++loadSeq;
   let res = await sb.from("posts").select(PSEL).is("parent_id", null).order("created_at", { ascending: false }).limit(100);
   degraded = false;
   if (res.error) { const res0 = res.error; res = await sb.from("posts").select("id,body,created_at,user_id").order("created_at", { ascending: false }).limit(100); degraded = !res.error; if (degraded) degradedWhy = res0.message; }
-  const { data, error } = res; loaded = true;
+  if (seq !== loadSeq) return; const { data, error } = res; loaded = true;
   if (error) { const f = $("feed"); if (f) { f.innerHTML = '<div class="note err"></div>'; f.firstChild.textContent = "Could not load posts [build 24]: " + error.message + " \u2192 Run fireside-setup.sql in Supabase (SQL Editor), then refresh."; } return; }
-  await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); posts = await mergeReposts(data.filter(x => !x.community_id)); renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
+  await Promise.all([withProfiles(data), loadMyLikes(data), withReplyCounts(data)]); const merged = await mergeReposts(data.filter(x => !x.community_id)); if (seq !== loadSeq) return; posts = merged; renderFeed(); renderSide(); if (getRoute().split("/")[0] === "search" && !q.trim()) route();
 }
 async function loadProfile() { profile = null; sugCache = null;
   if (session) { const { data } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle(); profile = data; } renderChip(); staffUI(); }
@@ -1218,7 +1252,8 @@ decorate(document.body);
 
 // ---------- community notes ----------
 let notesJump = false, notesOff = false, noteQ = new Map(), noteTm = null; const noteCache = new Map(), NOTE_MIN = 20, NOTE_MAX = 500, NOTE_TTL = 60000;
-const notesMissing = e => !!e && /relation|schema cache|community_notes|does not exist/i.test(e.message || "");
+// True only when a table/function is missing (SQL not run). Never match "violates row-level security ... relation".
+const notesMissing = e => !!e && /does not exist|schema cache|Could not find/i.test(e.message || "");
 const safeUrl = u => /^https?:\/\/[^\s]+$/i.test(u || "") ? u : "";
 function noteBox(n) {
   const b = el("div", "cnb"), h = el("div", "cnb-h"); h.append(icon("sticky_note_2"), "Readers added context");
@@ -1406,7 +1441,7 @@ async function downloadMyData(kind) {
   const uid = session.user.id, stamp = new Date().toISOString().slice(0, 10), un = myName() || "me";
   const pg = async mk => { let all = [], from = 0; for (let i = 0; i < 10; i++) { const r = await mk().range(from, from + 999); if (r.error) throw r.error; all = all.concat(r.data || []); if (!r.data || r.data.length < 1000) break; from += 1000; } return all; };
   const posts2 = await pg(() => sb.from("posts").select("*").eq("user_id", uid).order("created_at", { ascending: false }));
-  if (kind === "csv") { const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"', cols = ["id", "created_at", "edited_at", "parent_id", "quote_of", "thread_root", "body"];
+  if (kind === "csv") { const q = v => '"' + String(v == null ? "" : v).replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""') + '"', cols = ["id", "created_at", "edited_at", "parent_id", "quote_of", "thread_root", "body"];
     downloadBlob("fireside-posts-" + un + "-" + stamp + ".csv", "text/csv;charset=utf-8", "\ufeff" + cols.join(",") + "\n" + posts2.map(r => cols.map(k => q(r[k])).join(",")).join("\n")); return; }
   const out = { app: "Fireside", exported_at: new Date().toISOString(), account: { id: uid, email: session.user.email, created_at: session.user.created_at }, profile, posts: posts2 };
   const t = async (name, fn) => { try { const r = await fn(); out[name] = r.error ? { unavailable: r.error.message } : r.data; } catch (e) { out[name] = { unavailable: String(e.message || e) }; } };
@@ -1469,6 +1504,7 @@ async function openHistory(p) {
   cb.onchange = draw; draw(); box.append(tg, list);
 }
 // mentions
+// @-autocomplete. Uses capture-phase keydown so Enter picks a name before other handlers see it.
 function attachMentions(ta, host) {
   const pop = el("div", "mnpop"); pop.hidden = true; host.append(pop); let items = [], sel = 0, tmr = 0, seq = 0;
   const ctx = () => { const pos = ta.selectionStart, m = /(^|[^\w@&\/])@([A-Za-z]\w{0,28})?$/.exec(ta.value.slice(0, pos)); return m ? { q: m[2] || "", start: pos - (m[2] || "").length - 1, pos } : null; };
@@ -1595,7 +1631,7 @@ function openCommunityForm(ex, done) {
 let statsOff = false, statTm = 0; const seenStat = { view: new Set(), open: new Set(), click: new Set() }; let statQ = { view: new Set(), open: new Set(), click: new Set() };
 function trackPost(id, kind) { if (statsOff || seenStat[kind].has(id)) return; seenStat[kind].add(id); statQ[kind].add(id); clearTimeout(statTm); statTm = setTimeout(flushStats, 3000); }
 async function flushStats() { for (const k of ["view", "open", "click"]) { const ids = [...statQ[k]]; statQ[k] = new Set(); for (let i = 0; i < ids.length; i += 30) { const { error } = await sb.rpc("track_post", { ids: ids.slice(i, i + 30), kind: k }); if (error) { if (/function|schema cache|does not exist/i.test(error.message)) statsOff = true; break; } } } }
-const viewObs = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { const t = e.target; if (e.isIntersecting) { t._vt = setTimeout(() => { trackPost(t.dataset.pid, "view"); viewObs.unobserve(t); }, 1000); } else clearTimeout(t._vt); }), { threshold: 0.6 }) : null;
+const viewObs = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { const t = e.target; clearTimeout(t._vt); if (!t.isConnected) viewObs.unobserve(t); else if (e.isIntersecting) t._vt = setTimeout(() => { if (t.isConnected) trackPost(t.dataset.pid, "view"); viewObs.unobserve(t); }, 1000); }), { threshold: 0.6 }) : null;
 const anaTile = (k, v) => { const t = el("div", "anat"); t.append(el("b", "", v == null ? "\u2014" : String(v)), el("span", "", k)); return t; };
 function anaBars(days, key) { const max = Math.max(1, ...days.map(d => +d[key] || 0)), w = el("div", "anabars"); days.forEach(d => { const i = document.createElement("i"); i.style.height = Math.max(2, Math.round((+d[key] || 0) / max * 100)) + "%"; i.title = d.day + ": " + (d[key] || 0); w.append(i); }); return w; }
 async function openAnalytics(p) {
@@ -1627,7 +1663,7 @@ function notifText(n) { const m = n.meta || ""; return n.type === "reaction" ? "
 function notifRoute(n, ps, u) { if (n.type === "follow") return "profile/" + (u ? u.username : ""); if (/^community_/.test(n.type)) { if (n.type === "community_request") commManageOpen = true; return "community/" + n.meta; } if (n.type === "note" || n.type === "note_helpful") notesJump = true; return "post/" + ((ps && ps.parent_id) || n.post_id); }
 async function syncNotifs() { if (!session || syncOff || Date.now() - lastSync < 300000) return; lastSync = Date.now(); const { error } = await sb.rpc("sync_notifications"); if (error && /function|schema cache|does not exist/i.test(error.message)) syncOff = true; }
 async function renderNotifications() {
-  $("pTitle").textContent = "Notifications"; if (!session) return signInPrompt("to see your notifications."); const m = $("main"), my = ++rid; closeThread(); m.innerHTML = SK; lastSync = 0; await syncNotifs();
+  $("pTitle").textContent = "Notifications"; if (!session) return signInPrompt("to see your notifications."); const m = $("main"), my = ++rid; closeThread(); m.innerHTML = SK; lastSync = 0; syncNotifs();
   const { data, error } = await sb.from("notifications").select("*").order("created_at", { ascending: false }).limit(100); if (my !== rid) return; m.innerHTML = "";
   if (error) { m.append(note("Notifications need setup", "Run the latest fireside-setup.sql in Supabase.")); return; } if (!data.length) { m.append(note("Nothing yet", "Likes, replies, mentions, reposts, reactions and more will show up here.")); return; }
   await profilesFor(data.map(n => n.actor_id)); const pids = [...new Set(data.filter(n => n.post_id).map(n => n.post_id))], PM = {};
@@ -1652,6 +1688,8 @@ async function bnFire(title, body, route2, tag) {
   try { const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null; if (reg && reg.showNotification) { await reg.showNotification(title, opts); return; } } catch (e) {}
   try { const nt = new Notification(title, opts); nt.onclick = () => { window.focus(); go(route2); nt.close(); }; } catch (e) {}
 }
+// Browser alerts work only while the app is open somewhere. Closed-app push needs a server sending Web Push
+// (sw.js already has the "push" handler).
 async function bnShow(n) {
   const pr = bnPrefs(); if (!pr.on || !bnWants(pr, n.type) || !bnIdle()) return; await profilesFor([n.actor_id]); let snip = "";
   if (n.post_id) { const { data } = await sb.from("posts").select("body,parent_id").eq("id", n.post_id).maybeSingle(); if (data) snip = (data.body || "").replace(/\[\/?c(=[a-z]+)?\]/gi, "").replace(/\|\|[\s\S]*?\|\|/g, "\u2588\u2588\u2588").replace(/\s+/g, " ").trim().slice(0, 120); }
@@ -1674,6 +1712,7 @@ function bnSettings(f) {
 }
 
 // ---------- YouTube content labels + guided attach flow ----------
+// Keys are stored in the database: add new ones here AND in the SQL check; never rename old ones.
 const YT_WARN = { violence: "violence", gore: "gore", blood: "blood", language: "strong language", scary: "scary or disturbing scenes", flashing: "flashing lights", drugs: "drugs or alcohol", selfharm: "self-harm or suicide topics" };
 const YT_Q = [["violence", "Violence", "Fighting, assault, weapons used on people"], ["gore", "Gore", "Graphic injury, death or dead bodies"], ["blood", "Blood", "Visible blood, even without gore"], ["language", "Strong language", "Frequent swearing or slurs"],
   ["scary", "Scary or disturbing scenes", "Horror, jump scares, distressing events"], ["flashing", "Flashing lights", "Could affect people sensitive to flashing"], ["drugs", "Drugs or alcohol", "Use or promotion"], ["selfharm", "Self-harm or suicide", "Discussed or shown"]];
@@ -1842,6 +1881,8 @@ function banner() {
 }
 
 
+// New post / reply / quote / community post. opts: { quote, community, scope, onDone }. A new field on a post
+// must be added to: post(), getState()/setState() (drafts) and the reset.
 function composer(parent, opts) {
   opts = opts || {}; const quote = opts.quote || null, thr = !parent && !quote, uid = session ? session.user.id : "anon", scope = opts.scope || (parent ? "r:" + parent : "home"), AKEY = "fs_auto_" + uid + "_" + scope, MAXP = 10;
   const c = document.createElement("div"); c.className = "comp"; c.append(av(myName(), profile && profile.avatar, profile && profile.avatar_bg));
@@ -2020,7 +2061,7 @@ $("draftsX").onclick = () => $("drafts").close(); $("histX").onclick = () => $("
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "reports" }, () => onReport())
     .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, e => { const r = e.new || {}; if (/^community\//.test(getRoute()) && !r.parent_id) refreshCommFeed();
       if (e.eventType === "INSERT" && r.parent_id) { if (!(session && r.user_id === session.user.id)) bump("reply", r.parent_id, 1); return; }
-      loadPosts(); })
+      loadPostsSoon(); })
     .on("postgres_changes", { event: "*", schema: "public", table: "likes" }, e => { const r = (e.new && e.new.post_id) ? e.new : (e.old || {});
       if (!r.post_id || (session && r.user_id === session.user.id)) return; bump("like", r.post_id, e.eventType === "DELETE" ? -1 : 1); })
     .subscribe(st => { if (st === "SUBSCRIBED") { if (wasDown) { wasDown = false; if (curThread) curThread.catchUp(); refreshUnread(); refreshNotifs(); loadPosts(); } } else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT" || st === "CLOSED") wasDown = true; });
