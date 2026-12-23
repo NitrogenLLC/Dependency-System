@@ -2050,6 +2050,9 @@ $("aForgot").onclick = () => openAuth("reset");
 $("aCancel").onclick = () => $("auth").close();
 // IMPORTANT: keep the <form> + submit button (browsers use them to offer "Save password"); never let it reload the page.
 $("aForm").onsubmit = e => e.preventDefault();
+// Password managers prompt most reliably when a login is followed by a page load. Only reload if the
+// session can be stored, otherwise the reload would sign the user straight back out.
+function reloadSignedIn() { try { localStorage.setItem("fs_t", "1"); localStorage.removeItem("fs_t"); location.reload(); return true; } catch (e) { return false; } }
 async function saveLogin(id, password) { try { if (window.PasswordCredential) await navigator.credentials.store(new PasswordCredential({ id, password })); } catch (e) {} }
 $("aGo").onclick = async () => {
   const email = $("aEmail").value.trim(), password = $("aPass").value, msg = $("aMsg"); msg.textContent = ""; msg.style.color = ""; let res;
@@ -2070,7 +2073,7 @@ $("aGo").onclick = async () => {
     const u = await sb.auth.updateUser({ password });
     if (u.error) { msg.textContent = u.error.message; return; }
     await saveLogin(email, password);
-    await sb.rpc("mark_verified"); $("auth").close(); await loadProfile(); renderMain(); return;
+    await sb.rpc("mark_verified"); if (reloadSignedIn()) return; $("auth").close(); await loadProfile(); renderMain(); return;
   }
   if (mode === "up") { const username = $("aName").value.trim();
     if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) { msg.textContent = "Callsign must be 3-20 letters, numbers or _."; return; }
@@ -2078,7 +2081,7 @@ $("aGo").onclick = async () => {
     res = await sb.auth.signUp({ email, password, options: { data: { username }, ...(location.protocol.startsWith("http") ? { emailRedirectTo: location.origin + location.pathname } : {}) } });
     if (!res.error && !res.data.session) { msg.style.color = "var(--ok)"; msg.textContent = "Check your email to confirm, then sign in."; return; }
   } else res = await sb.auth.signInWithPassword({ email, password });
-  if (res.error) msg.textContent = res.error.message; else { await saveLogin(email, password); $("auth").close(); } };
+  if (res.error) msg.textContent = res.error.message; else { await saveLogin(email, password); if (!reloadSignedIn()) $("auth").close(); } };
 
 
 $("q").oninput = e => { q = e.target.value; if (getRoute().split("/")[0] !== "search") go("search"); else route(); };
