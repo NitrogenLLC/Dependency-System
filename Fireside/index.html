@@ -382,15 +382,17 @@ ins{background:rgba(91,229,132,.2);text-decoration:none;border-radius:3px}del{ba
 <dialog id="auth">
   <img alt="" data-logo width="44" height="44" style="border-radius:50%;margin-bottom:10px">
   <h2 id="aTitle">Sign in</h2><p id="aSub">Welcome back to the fire.</p>
-  <div id="nameWrap" hidden><label for="aName">Callsign (3-20 letters, numbers, _)</label><input id="aName" autocomplete="username" maxlength="20"></div>
-  <label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email">
+  <form id="aForm" method="post" action="#" novalidate>
+  <div id="nameWrap" hidden><label for="aName">Callsign (3-20 letters, numbers, _)</label><input id="aName" name="nickname" autocomplete="nickname" maxlength="20"></div>
+  <label for="aEmail">Email</label><input id="aEmail" name="username" type="email" autocomplete="username">
   <div id="codeWrap" hidden><label for="aCode">6-digit code from your email</label><input id="aCode" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"><button class="swap" id="aResend" type="button" style="margin-top:8px" hidden>Resend code</button></div>
-  <label for="aPass" id="aPassL">Password</label><input id="aPass" type="password" autocomplete="current-password">
+  <label for="aPass" id="aPassL">Password</label><input id="aPass" name="password" type="password" autocomplete="current-password">
   <button class="swap" id="aForgot" type="button" style="margin-top:10px">Forgot password?</button>
   <div class="msg" id="aMsg" role="alert"></div>
   <p class="tos">By continuing you agree to the <a href="#" data-doc="1" data-title="Terms of Service" data-url="https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/TermsOfService.txt">Terms of Service</a>, <a href="#" data-doc="1" data-title="Privacy Policy" data-url="https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Resources/Legal%20Documents/PrivacyPolicy.txt">Privacy Policy</a> and <a href="#" data-doc="1" data-title="Fireside Acceptable Use" data-url="https://raw.githubusercontent.com/NitrogenLLC/Dependency-System/refs/heads/main/Fireside/AcceptableUsePolicy.md">Acceptable Use</a>.</p>
   <div class="drow"><button class="swap" id="aSwap" type="button">Create an account</button>
-    <span><button class="pill ghost" type="button" id="aCancel">Cancel</button> <button class="pill" type="button" id="aGo">Sign in</button></span></div>
+    <span><button class="pill ghost" type="button" id="aCancel">Cancel</button> <button class="pill" type="submit" id="aGo">Sign in</button></span></div>
+  </form>
 </dialog>
 <dialog id="doc" aria-labelledby="docT">
   <div class="dhead"><h2 id="docT"></h2><button class="ib" id="docX" type="button" aria-label="Close"><span class="ms">close</span></button></div>
@@ -2046,6 +2048,9 @@ $("aResend").onclick = async () => { const email = $("aEmail").value.trim(), msg
 $("aSwap").onclick = () => openAuth(mode === "in" ? "up" : "in");
 $("aForgot").onclick = () => openAuth("reset");
 $("aCancel").onclick = () => $("auth").close();
+// IMPORTANT: keep the <form> + submit button (browsers use them to offer "Save password"); never let it reload the page.
+$("aForm").onsubmit = e => e.preventDefault();
+async function saveLogin(id, password) { try { if (window.PasswordCredential) await navigator.credentials.store(new PasswordCredential({ id, password })); } catch (e) {} }
 $("aGo").onclick = async () => {
   const email = $("aEmail").value.trim(), password = $("aPass").value, msg = $("aMsg"); msg.textContent = ""; msg.style.color = ""; let res;
   if (mode === "reset") {
@@ -2064,6 +2069,7 @@ $("aGo").onclick = async () => {
     if (v.error) { msg.textContent = v.error.message; return; }
     const u = await sb.auth.updateUser({ password });
     if (u.error) { msg.textContent = u.error.message; return; }
+    await saveLogin(email, password);
     await sb.rpc("mark_verified"); $("auth").close(); await loadProfile(); renderMain(); return;
   }
   if (mode === "up") { const username = $("aName").value.trim();
@@ -2072,7 +2078,7 @@ $("aGo").onclick = async () => {
     res = await sb.auth.signUp({ email, password, options: { data: { username }, ...(location.protocol.startsWith("http") ? { emailRedirectTo: location.origin + location.pathname } : {}) } });
     if (!res.error && !res.data.session) { msg.style.color = "var(--ok)"; msg.textContent = "Check your email to confirm, then sign in."; return; }
   } else res = await sb.auth.signInWithPassword({ email, password });
-  if (res.error) msg.textContent = res.error.message; else $("auth").close(); };
+  if (res.error) msg.textContent = res.error.message; else { await saveLogin(email, password); $("auth").close(); } };
 
 
 $("q").oninput = e => { q = e.target.value; if (getRoute().split("/")[0] !== "search") go("search"); else route(); };
