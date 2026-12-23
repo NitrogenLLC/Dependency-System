@@ -1,6 +1,6 @@
 // IMPORTANT: bump V whenever this file changes, or old caches linger.
 // Fireside service worker: app shell works offline; live data (Supabase) is never cached.
-const V = "fireside-v5", SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fireside.css?v=7", "fs-1-core.js?v=7", "fs-2-pages.js?v=7", "fs-3-social.js?v=7", "fs-4-app.js?v=7"];
+const V = "fireside-v6", SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
