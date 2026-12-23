@@ -1093,7 +1093,9 @@ document.addEventListener("click", e => { const a = e.target.closest && e.target
 function legalBox(cls) {
   const w = el("div", cls || "lg"), ext = (a, t, u) => { a.textContent = t; a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
   LEGAL.forEach(([t, u], i) => { if (i) w.append(" \u00b7 "); const a = el("a", "", t); a.href = "#"; a.dataset.doc = "1"; a.dataset.url = u; a.dataset.title = t; w.append(a); });
-  const st = el("div", "stl"); st.append("Service problems? ", ext(el("a"), "Check status", STATUS_URL)); w.append(st); return w;
+  const st = el("div", "stl"); st.append("Service problems? ", ext(el("a"), "Check status", STATUS_URL)); w.append(st);
+  // Community links: external pages, so they open in a new tab (not in the document viewer)
+  const hb = el("div", "stl"); hb.append(el("b", "", "Help Improve Fireside"), el("br"), ext(el("a"), "Suggest Features", "https://github.com/NitrogenLLC/Fireside/issues"), " \u00b7 ", ext(el("a"), "Join Official Fluxer Server", "https://fluxer.gg/Gv2NftVO")); w.append(hb); return w;
 }
 
 // ---------- text moderation (checked as you type; the database enforces it too) ----------
